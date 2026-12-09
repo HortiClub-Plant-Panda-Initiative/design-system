@@ -98,8 +98,7 @@ import {
   Tooltip,
   useToast,
   type DataTableColumn,
-  type OrderStatus,
-} from "../src/index.js";
+  type OrderStatus, OrderSummary } from "../src/index.js";
 
 function Block({ id, title, note, children }: { id: string; title: string; note: ReactNode; children: ReactNode }) {
   return (
@@ -892,6 +891,26 @@ function CategoryCards() {
   );
 }
 
+function SummaryDemo() {
+  return (
+    <Row label="Order summary: the lines, the total and the button. A saving is written in the success colour. Before an address is chosen the delivery line says so.">
+      <div className="demo-field demo-field--wide">
+        <OrderSummary
+          rows={[
+            { label: "Subtotal", value: <Price amount={4500} /> },
+            { label: "Coupon SPRING", value: "\u2212PKR 450", tone: "saving" },
+            { label: "Delivery", value: <Price amount={250} /> },
+          ]}
+          total={{ value: <Price amount={4300} /> }}
+        >
+          <Button block>Place order</Button>
+          <p className="demo-note">You pay cash when the plants arrive.</p>
+        </OrderSummary>
+      </div>
+    </Row>
+  );
+}
+
 function CartDemo() {
   const [lines, setLines] = useState([
     { id: "a", name: "Money plant", variant: "6 in", unitPrice: 800, quantity: 2 },
@@ -1553,6 +1572,9 @@ function Demo() {
       </Block>
       <Block id="cart" title="Cart line" note="One line of the cart. The stepper never goes below 1; the bin key removes the line and offers Undo.">
         <CartDemo />
+      </Block>
+      <Block id="order-summary" title="Order summary" note="The sums of an order on the cart, at checkout and on the order page: subtotal, saving, delivery, total, and the button that moves on.">
+        <SummaryDemo />
       </Block>
       <Block id="orders" title="Order card and order timeline" note="Decision 32B for the state label and 33A and 33B for the timeline. The state is always written in words, and the timeline tells screen readers which step is current.">
         <OrdersDemo />

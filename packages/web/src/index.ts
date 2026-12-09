@@ -11,6 +11,8 @@ export { THEME_STORAGE_KEY, themeInitScript } from "./theme-script.js";
 export type { ThemeToggleProps } from "./theme-toggle.js";
 export { Input, SearchBar, Textarea } from "./input.js";
 export { Gallery } from "./gallery.js";
+export { OrderSummary } from "./summary.js";
+export type { OrderSummaryProps, SummaryRow } from "./summary.js";
 export type { GalleryItem, GalleryProps } from "./gallery.js";
 export type { InputProps, SearchBarProps, SearchSuggestion, TextareaProps } from "./input.js";
 export { Select } from "./select.js";
