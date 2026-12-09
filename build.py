@@ -60,6 +60,9 @@ HEAD = """<!doctype html>
 <meta name="description" content="Nursery Panda design system: working draft.">
 <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
 <link rel="stylesheet" href="tokens/tokens.css">
 <link rel="stylesheet" href="site.css">
 <script>try{{var t=localStorage.getItem('np-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
@@ -71,6 +74,7 @@ HEAD = """<!doctype html>
     <a href="./"{c1}>Overview</a>
     <a href="logos.html"{c2}>Logo</a>
     <a href="mascot.html"{c6}>Mascot</a>
+    <a href="files.html"{c7}>Files</a>
     <a href="decisions.html"{c3}>Decisions 1</a>
     <a href="decisions2.html"{c4}>Decisions 2</a>
     <a href="decisions3.html"{c5}>Decisions 3</a>
@@ -88,7 +92,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "", c6=cur if page == "mascot" else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "", c6=cur if page == "mascot" else "", c7=cur if page == "files" else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -415,6 +419,81 @@ def build_mascot():
     h += FOOT
     open(os.path.join(SITE, "mascot.html"), "w").write(themed(h))
 
+
+FILES = [
+    ("Website and browser", "These go on the customer and vendor websites. The favicon is the seal alone, so a browser tab gets the most pixels.", [
+        ("favicon.svg", "Favicon, vector", "Modern browsers", "tile"),
+        ("favicon.ico", "Favicon, 16, 32 and 48 px", "Older browsers and bookmarks", "tile"),
+        ("favicon-32.png", "Favicon PNG, 32 px", "Tab and bookmark bar", "tile"),
+        ("apple-touch-icon-180.png", "Home screen icon, 180 px", "iPhone and iPad web shortcut", "plain"),
+        ("icon-192.png", "Web app icon, 192 px", "Web manifest", "plain"),
+        ("icon-512.png", "Web app icon, 512 px", "Web manifest", "plain"),
+        ("icon-512-maskable.png", "Maskable web app icon, 512 px", "Android home screen, any shape", "plain"),
+    ]),
+    ("Customer app", "Seal only. The customer app is the plain seal; the other two apps add a corner badge.", [
+        ("ios-customer-1024.png", "iOS App Store, 1024 px", "No transparency, no rounded corners: the store rounds it", "plain"),
+        ("play-customer-512.png", "Google Play, 512 px", "Play Console", "plain"),
+        ("android-adaptive-background-432.png", "Android adaptive background", "Shared by all three apps", "plain"),
+        ("android-customer-foreground-432.png", "Android adaptive foreground", "Inside the safe zone, so any launcher shape works", "grid"),
+        ("android-customer-monochrome-432.png", "Android themed icon", "One colour with transparency, tinted by the phone", "grid"),
+    ]),
+    ("Vendor app", "Seal with the store badge, bottom right.", [
+        ("ios-vendor-1024.png", "iOS App Store, 1024 px", "No transparency, no rounded corners", "plain"),
+        ("play-vendor-512.png", "Google Play, 512 px", "Play Console", "plain"),
+        ("android-vendor-foreground-432.png", "Android adaptive foreground", "Seal and badge both inside the safe zone", "grid"),
+        ("android-vendor-monochrome-432.png", "Android themed icon", "Badge is cut out of the seal", "grid"),
+    ]),
+    ("Rider app", "Seal with the truck badge, bottom right.", [
+        ("ios-rider-1024.png", "iOS App Store, 1024 px", "No transparency, no rounded corners", "plain"),
+        ("play-rider-512.png", "Google Play, 512 px", "Play Console", "plain"),
+        ("android-rider-foreground-432.png", "Android adaptive foreground", "Seal and badge both inside the safe zone", "grid"),
+        ("android-rider-monochrome-432.png", "Android themed icon", "Badge is cut out of the seal", "grid"),
+    ]),
+    ("One-colour logos", "For print, stamps, embroidery, a single-colour sign, or any ground where the full-colour logo does not fit. Text is outlined, so no font is needed. Forest for light grounds, ink for black print, cream for dark or forest grounds.", [
+        ("onecolour/seal-forest.svg", "Seal, forest", "Light grounds", "tile"),
+        ("onecolour/seal-ink.svg", "Seal, ink", "Black print", "tile"),
+        ("onecolour/seal-cream.svg", "Seal, cream", "Dark and forest grounds", "dark"),
+        ("onecolour/lockup-heritage-forest.svg", "Logo across, forest", "Light grounds", "tile"),
+        ("onecolour/lockup-heritage-ink.svg", "Logo across, ink", "Black print", "tile"),
+        ("onecolour/lockup-heritage-cream.svg", "Logo across, cream", "Dark and forest grounds", "dark"),
+        ("onecolour/lockup-stacked-heritage-forest.svg", "Logo stacked, forest", "Light grounds", "tile"),
+        ("onecolour/lockup-stacked-heritage-ink.svg", "Logo stacked, ink", "Black print", "tile"),
+        ("onecolour/lockup-stacked-heritage-cream.svg", "Logo stacked, cream", "Dark and forest grounds", "dark"),
+    ]),
+]
+
+def build_files():
+    h = head("Nursery Panda files", "files")
+    h += """<main id="main"><div class="wrap">
+  <div class="head"><h1>Files</h1>
+  <p class="lede">Every icon and one-colour logo exported for step 2.3, ready to download. The full-colour logos are on the <a href="logos.html">Logo</a> page and the six mascot poses on the <a href="mascot.html">Mascot</a> page. Tell me if any of these should change; the checklist ticks only when you say they are final.</p></div>"""
+    for title, note, items in FILES:
+        h += f'<section class="sec" style="padding-top:28px"><h2>{title}</h2><p class="sub">{note}</p><div class="file-grid">'
+        for fn, name, use, kind in items:
+            path = os.path.join(SITE, "icons", fn)
+            kb = os.path.getsize(path) / 1024
+            size = f"{kb:.0f} KB" if kb >= 10 else f"{kb:.1f} KB"
+            dim = ""
+            if fn.endswith(".png"):
+                from PIL import Image
+                with Image.open(path) as im:
+                    dim = f"{im.size[0]} x {im.size[1]} px, "
+            h += (f'<article class="file"><div class="ft ft-{kind}" data-theme="{'dark' if kind == 'dark' else 'light'}"><img src="icons/{fn}" alt="{name}" loading="lazy"></div>'
+                  f'<h3>{name}</h3><p class="sm">{use}</p>'
+                  f'<p class="sm"><a href="icons/{fn}" download>{os.path.basename(fn)}</a> ({dim}{size})</p></article>')
+        h += "</div></section>"
+    h += """<section class="sec" style="padding-top:28px"><h2>Rules for using the icons</h2>
+  <ul class="plain">
+    <li>iOS and Google Play icons are square and opaque. The stores round the corners themselves, so never round them in the file.</li>
+    <li>The Android foreground and themed files keep the seal and badge inside the central 61 percent of the canvas, so circle, squircle and square launchers all show the whole mark.</li>
+    <li>The seal always sits on cream in the full-colour icons. The one-colour files are the only place the seal appears without its green fill.</li>
+    <li>Not produced yet: the iOS dark and tinted icon variants. They are optional and are made when the apps are built (Phases 6 to 8).</li>
+  </ul></section>
+</div></main>
+"""
+    h += FOOT
+    open(os.path.join(SITE, "files.html"), "w").write(themed(h))
+
 def build_decisions():
     h = head("Nursery Panda design decisions, batch 1", "decisions")
     h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
@@ -444,4 +523,5 @@ if __name__ == "__main__":
         for k in lk.WORDMARKS:
             open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
             open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
-    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); build_mascot(); print("built")
+    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); build_mascot(); build_files()
+    import shutil; shutil.copy(os.path.join(SITE, "icons", "favicon.ico"), os.path.join(SITE, "favicon.ico")); print("built")
