@@ -106,8 +106,15 @@
   box-shadow: none;
 }
 
-/* Reduced motion: the fill fades in instead of sliding. */
+/* Reduced motion: the fill fades in instead of sliding, and the button no longer springs when pressed or focused. */
 @media (prefers-reduced-motion: reduce) {
+  .np-button {
+    transition: color var(--np-duration-fast) var(--np-ease-standard);
+  }
+  .np-button:active:not(:disabled) {
+    transform: none;
+    transition-duration: 0s;
+  }
   .np-button::before {
     transform: none;
     opacity: 0;

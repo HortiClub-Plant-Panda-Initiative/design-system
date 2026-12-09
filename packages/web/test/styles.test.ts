@@ -62,3 +62,13 @@ describe("styles.css uses only design tokens", () => {
     for (const m of css.matchAll(/font-family:\s*([^;]+);/g)) expect(m[1]).toMatch(/^var\(--np-/);
   });
 });
+
+describe("reduced motion", () => {
+  it("takes the spring out of the button's press and focus movement", () => {
+    // Found in step 3.4: with reduced motion on, buttons still moved on a 300 ms spring (only the fill sweep was handled).
+    const reduce = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce) {", css.indexOf(".np-button::before")));
+    const block = reduce.slice(0, reduce.indexOf(".np-button::before"));
+    expect(block).toMatch(/\.np-button\s*\{\s*transition:\s*color/);
+    expect(block).toMatch(/\.np-button:active:not\(:disabled\)\s*\{\s*transform:\s*none/);
+  });
+});
