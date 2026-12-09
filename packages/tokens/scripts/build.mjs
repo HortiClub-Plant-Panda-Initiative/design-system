@@ -1,8 +1,8 @@
 // One command regenerates every output: pnpm build
 //   dist/tokens.css      CSS custom properties (web)
 //   dist/tailwind.css    Tailwind v4 theme (web)
-//   dist/native.js/.d.ts typed theme object (React Native)
-//   dist/format.js/.d.ts formatPrice
+//   dist/native.js/.cjs/.d.ts typed theme object (React Native)
+//   dist/format.js/.cjs/.d.ts formatPrice
 //   dist/tokens.json     every token with provenance
 //   dist/allowed.json    the allowed vocabulary, read by the design-system check (2.15)
 // A copy of the CSS and JSON also lands in the style-guide site (site/tokens/) so it is served and always current.
@@ -19,6 +19,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const PKG = join(here, "..");
 export const SITE_TOKENS = join(PKG, "..", "..", "site", "tokens");
 
+// CommonJS twins of the two JavaScript outputs, so Jest and any require() consumer work without extra config.
+export function toCjs(esm) {
+  const names = [...esm.matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]);
+  return `${esm.replace(/^export (const|function) /gm, "$1 ")}\nmodule.exports = { ${names.join(", ")} };\n`;
+}
+
 export function build({ outDir = join(PKG, "dist"), siteDir = SITE_TOKENS } = {}) {
   const tokens = loadTokens();
   const native = emitNative(tokens);
@@ -28,7 +34,9 @@ export function build({ outDir = join(PKG, "dist"), siteDir = SITE_TOKENS } = {}
     "tailwind.css": emitTailwind(tokens),
     "native.js": native.js,
     "native.d.ts": native.dts,
+    "native.cjs": toCjs(native.js),
     "format.js": fmt.js,
+    "format.cjs": toCjs(fmt.js),
     "format.d.ts": fmt.dts,
     "tokens.json": emitTokensJson(tokens),
     "allowed.json": emitAllowed(tokens),

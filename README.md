@@ -3,6 +3,7 @@
 Living style guide for Nursery Panda. Served at design.nurserypanda.com and not indexed by search engines.
 
 ## What is here
+- `packages/web/` React components for the web (Button so far) and `packages/native/` the same for React Native; both read only the tokens (step 2.9)
 - `packages/tokens/` the design tokens: JSON in `src/` is the one source of truth, `pnpm build` generates CSS variables, a Tailwind v4 theme, a React Native theme, `formatPrice` and `allowed.json` (see below)
 - `site/` the static pages (overview, logo options), fonts and logo SVGs
 - `gen_marks.py` round 1 logo marks, `gen_marks2.py` round 2 emblem and mascot, `gen_wordmark.py` turns the script fonts in `fonts-src/` (SIL OFL, licences included) into SVG outlines, `lockups.py` composes emblem + wordmark + by-line
@@ -48,3 +49,19 @@ Web use: `@import "tailwindcss"; @import "<package>/tokens.css"; @import "<packa
 Not yet in the tokens: the Urdu font for the rider app (decision 14B, needed in Phase 6).
 
 CI (`.github/workflows/tokens.yml`) runs the build, fails if `site/tokens` is stale, then runs the tests.
+
+## Packages and how apps use them (step 2.9)
+Three packages are published to GitHub Packages under the scope `@horticlub-plant-panda-initiative`: `tokens`, `web` and `native`. Pushing a tag such as `v0.1.0` runs `.github/workflows/publish.yml`, which builds, tests and publishes with the workflow's own token. The tag and the three `package.json` versions must agree.
+
+Web app (Next or Vite):
+```
+@import "@horticlub-plant-panda-initiative/tokens/tokens.css";
+@import "@horticlub-plant-panda-initiative/web/styles.css";
+```
+```tsx
+import { Button } from "@horticlub-plant-panda-initiative/web";
+<Button variant="secondary">Details</Button>
+```
+Expo app: wrap the app once in `NpThemeProvider` (light by default, `mode="system"` follows the phone), load `Inter_600SemiBold` and the other Expo font faces named in `tokens/native`, then `import { Button } from "@horticlub-plant-panda-initiative/native"`. The native package ships ES modules and CommonJS, so Metro and Jest need no extra config.
+
+Installing from the registry needs a token that can read packages; see the Notion tracker, step 2.9, for the current state of that.

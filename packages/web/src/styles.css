@@ -1,0 +1,121 @@
+/* Nursery Panda web components. Every value is a design token (--np-*), so a change to the tokens reaches
+   every app. Load tokens.css first. Light and dark come from data-theme on the page or any panel. */
+
+/* ---- Button: sticker look (2C), fill sweep on hover (15C), hard shadow on focus (17B) ---- */
+.np-button {
+  --np-button-bg: var(--np-action);
+  --np-button-fg: var(--np-on-action);
+  --np-button-sweep: var(--np-sweep);
+  --np-button-sweep-fg: var(--np-on-sweep);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
+  min-height: var(--np-size-control);
+  padding: 0 var(--np-space-5);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-button-bg);
+  color: var(--np-button-fg);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+  letter-spacing: var(--np-text-label-tracking);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--np-shadow-sticker-sm);
+  transition:
+    transform var(--np-duration-lively) var(--np-ease-spring),
+    box-shadow var(--np-duration-lively) var(--np-ease-spring),
+    color var(--np-duration-fast) var(--np-ease-standard);
+}
+
+.np-button--secondary {
+  --np-button-bg: var(--np-surface);
+  --np-button-fg: var(--np-fg);
+  --np-button-sweep: var(--np-surface-2);
+  --np-button-sweep-fg: var(--np-fg);
+}
+
+.np-button--warm {
+  --np-button-bg: var(--np-warm);
+  --np-button-fg: var(--np-on-warm);
+}
+
+.np-button--large {
+  min-height: var(--np-size-control-large);
+  font-family: var(--np-text-rider-label-family);
+  font-size: var(--np-text-rider-label-size);
+  font-weight: var(--np-text-rider-label-weight);
+  line-height: var(--np-text-rider-label-lh);
+  letter-spacing: var(--np-text-rider-label-tracking);
+}
+
+.np-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.np-button > svg {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+
+/* The sweep: a fill that slides in from the left. */
+.np-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--np-button-sweep);
+  transform: translateX(-101%);
+  transition: transform var(--np-duration-lively) var(--np-ease-spring);
+}
+
+@media (hover: hover) {
+  .np-button:hover:not(:disabled)::before {
+    transform: none;
+  }
+  .np-button:hover:not(:disabled) {
+    color: var(--np-button-sweep-fg);
+  }
+}
+
+.np-button:active:not(:disabled) {
+  transform: scale(var(--np-scale-press));
+  transition-duration: var(--np-duration-press);
+}
+
+.np-button:focus-visible {
+  outline: 0;
+  box-shadow: var(--np-shadow-focus-button);
+  transform: translate(calc(var(--np-distance-nudge) * -1), calc(var(--np-distance-nudge) * -1));
+}
+
+.np-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Reduced motion: the fill fades in instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .np-button::before {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--np-duration-fast) var(--np-ease-standard);
+  }
+  @media (hover: hover) {
+    .np-button:hover:not(:disabled)::before {
+      opacity: 1;
+    }
+  }
+}

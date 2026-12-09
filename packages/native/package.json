@@ -1,0 +1,44 @@
+{
+  "name": "@horticlub-plant-panda-initiative/native",
+  "version": "0.1.0",
+  "description": "Nursery Panda React Native components. Values come only from the design tokens.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HortiClub-Plant-Panda-Initiative/design-system.git",
+    "directory": "packages/native"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/esm/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@horticlub-plant-panda-initiative/tokens": "^0.1.0",
+    "react": "^19.0.0",
+    "react-native": ">=0.80.0"
+  },
+  "devDependencies": {
+    "@horticlub-plant-panda-initiative/tokens": "workspace:*",
+    "@types/react": "^19.2.5",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "typescript": "^7.0.2",
+    "vitest": "^4.0.18",
+    "esbuild": "^0.25.0"
+  }
+}

@@ -60,7 +60,7 @@ export function buildNative({ list, byPath }) {
   const space = {};
   for (const t of list.filter((x) => x.path.startsWith("space."))) space[t.segments.slice(1).join(".")] = px(t.value);
 
-  const reduced = { distance: { rise: 0, lift: 0 }, scale: { press: 1, pressSmall: 1 } };
+  const reduced = { distance: { rise: 0, lift: 0, nudge: 0 }, scale: { press: 1, pressSmall: 1 } };
   const lightColors = colorsFor("light");
   const darkColors = colorsFor("dark");
   const lightShadow = shadowFor("light");

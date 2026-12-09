@@ -1,0 +1,47 @@
+{
+  "name": "@horticlub-plant-panda-initiative/web",
+  "version": "0.1.0",
+  "description": "Nursery Panda React components for the web. Styles come only from the design tokens.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HortiClub-Plant-Panda-Initiative/design-system.git",
+    "directory": "packages/web"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@horticlub-plant-panda-initiative/tokens": "^0.1.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@horticlub-plant-panda-initiative/tokens": "workspace:*",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
+    "@types/react": "^19.2.5",
+    "jsdom": "^27.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.0.18"
+  }
+}

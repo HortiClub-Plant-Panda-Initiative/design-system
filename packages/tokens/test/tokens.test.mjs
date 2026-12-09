@@ -138,7 +138,7 @@ test("shadows carry the mode colour in both CSS blocks, so a dark panel inside a
 test("reduced motion removes travel and overshoot", () => {
   const css = buildToTemp().files["tokens.css"];
   const rm = css.match(/prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/)[1];
-  for (const v of ["--np-distance-rise: 0px", "--np-distance-lift: 0px", "--np-scale-press: 1", "--np-ease-spring: var(--np-ease-standard)"]) assert.ok(rm.includes(v), v);
+  for (const v of ["--np-distance-rise: 0px", "--np-distance-lift: 0px", "--np-distance-nudge: 0px", "--np-scale-press: 1", "--np-ease-spring: var(--np-ease-standard)"]) assert.ok(rm.includes(v), v);
 });
 
 test("allowed.json lists the vocabulary the design-system check needs", () => {
@@ -160,4 +160,17 @@ test("formatPrice follows decision 13C: PKR, a space, commas, no decimals", asyn
   assert.equal(formatPrice(999.6), "PKR 1,000");
   assert.equal(formatPrice(-450), "-PKR 450");
   assert.throws(() => formatPrice(NaN), TypeError);
+});
+
+test("the CommonJS twins carry the same values as the ES modules", async () => {
+  const { createRequire } = await import("node:module");
+  const require = createRequire(import.meta.url);
+  const esmNative = await import("../dist/native.js");
+  const cjsNative = require("../dist/native.cjs");
+  assert.deepStrictEqual(cjsNative.tokens, esmNative.tokens);
+  assert.deepStrictEqual(Object.keys(cjsNative).sort(), Object.keys(esmNative).sort());
+  const esmFormat = await import("../dist/format.js");
+  const cjsFormat = require("../dist/format.cjs");
+  assert.equal(cjsFormat.formatPrice(1200), esmFormat.formatPrice(1200));
+  assert.equal(cjsFormat.formatPrice(1200), "PKR 1,200");
 });

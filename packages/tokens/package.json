@@ -2,7 +2,6 @@
   "name": "@horticlub-plant-panda-initiative/tokens",
   "version": "0.1.0",
   "description": "Nursery Panda design tokens: CSS variables, Tailwind v4 theme and React Native theme, generated from one set of JSON files.",
-  "private": true,
   "type": "module",
   "license": "UNLICENSED",
   "files": [
@@ -13,10 +12,14 @@
     "./tailwind.css": "./dist/tailwind.css",
     "./native": {
       "types": "./dist/native.d.ts",
+      "import": "./dist/native.js",
+      "require": "./dist/native.cjs",
       "default": "./dist/native.js"
     },
     "./format": {
       "types": "./dist/format.d.ts",
+      "import": "./dist/format.js",
+      "require": "./dist/format.cjs",
       "default": "./dist/format.js"
     },
     "./tokens.json": "./dist/tokens.json",
@@ -30,5 +33,13 @@
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HortiClub-Plant-Panda-Initiative/design-system.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }

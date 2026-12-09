@@ -108,6 +108,15 @@
             "decision": "16A"
           }
         }
+      },
+      "nudge": {
+        "$value": "1px",
+        "$description": "How far a focused button or field moves up and left, as its focus shadow appears.",
+        "$extensions": {
+          "np": {
+            "decision": "17B"
+          }
+        }
       }
     },
     "scale": {

@@ -94,7 +94,7 @@ export function emitCss({ list, byPath }) {
 
   const lg = byPath.get("breakpoint.lg").value;
   const ind = (arr) => arr.map((l) => (l ? "  " + l : l)).join("\n");
-  const rm = ["--np-distance-rise: 0px;", "--np-distance-lift: 0px;", "--np-scale-press: 1;", "--np-scale-press-small: 1;", "--np-ease-spring: var(--np-ease-standard);"];
+  const rm = ["--np-distance-rise: 0px;", "--np-distance-lift: 0px;", "--np-distance-nudge: 0px;", "--np-scale-press: 1;", "--np-scale-press-small: 1;", "--np-ease-spring: var(--np-ease-standard);"];
   return (
     HEADER +
     `\n:root {\n${ind(root)}\n}\n` +

@@ -122,6 +122,7 @@
   --np-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --np-distance-rise: 14px;
   --np-distance-lift: 3px;
+  --np-distance-nudge: 1px;
   --np-scale-press: 0.96;
   --np-scale-press-small: 0.93;
   --np-stagger: 50ms;
@@ -290,6 +291,7 @@
   :root {
     --np-distance-rise: 0px;
     --np-distance-lift: 0px;
+    --np-distance-nudge: 0px;
     --np-scale-press: 1;
     --np-scale-press-small: 1;
     --np-ease-spring: var(--np-ease-standard);
