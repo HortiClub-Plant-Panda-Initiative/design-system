@@ -48,14 +48,11 @@ def face(dark_bg=False, leaf=("#5FB04F", "#1F6B47"), leaf2=("#9ED34F", "#2F8A55"
             g += f'<circle cx="{cx}" cy="60" r="25" fill="none" stroke="{rim}" stroke-opacity=".5" stroke-width="2"/>'
         g += f'<circle cx="{cx}" cy="62" r="14.5" fill="url(#{f_ear})"/>'
         g += f'<path d="M{cx - 17 * sx} 52 A22 22 0 0 {1 if sx > 0 else 0} {cx - 3 * sx} 38" stroke="#4E7466" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>'
-    # head with cheek tufts
-    head = ("M100 47 C136 47 166 62 176 92 C180 104 179 113 176 121 L182 126 L174 130 "
-            "C169 151 148 167 122 171 C112 175 88 175 78 171 C52 167 31 151 26 130 L18 126 L24 121 "
-            "C21 113 20 104 24 92 C34 62 64 47 100 47Z")
+    # head: one smooth outline, no cheek tufts
+    head = ("M100 47 C136 47 166 62 176 92 C180 104 179 120 174 130 "
+            "C169 151 148 167 122 171 C112 175 88 175 78 171 C52 167 31 151 26 130 "
+            "C21 120 20 104 24 92 C34 62 64 47 100 47Z")
     g += f'<path d="{head}" fill="url(#{f_fur})"/>'
-    # fur flicks on forehead and cheeks
-    flick = "#C7D4CB"
-    g += f'<path d="M30 128 C36 132 42 133 48 132 M170 128 C164 132 158 133 152 132" stroke="{flick}" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".9"/>'
     # chin shadow
     g += f'<path d="M62 160 C80 172 120 172 138 160 C124 169 76 169 62 160Z" fill="#C7D4CB" opacity=".7"/>'
     # eye patches
@@ -169,7 +166,7 @@ def mascot(dark=False):
         b += f'<path d="M{px - 8} 196 V202 M{px} 198 V204 M{px + 8} 196 V202" stroke="{CREAM}" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>'
     if dark:
         b += '</g>'
-    return svg("0 0 260 276" if dark else "0 26 260 250", defs, b, "Nursery Panda mascot")
+    return svg("-8 10 276 276" if dark else "4 28 252 253", defs, b, "Nursery Panda mascot")
 
 if __name__ == "__main__":
     import sys

@@ -36,10 +36,14 @@ def mini_ui(extra=""):
   </div>
 </div>"""
 
+CHOSEN = {"1C", "2C", "3B", "4B", "5A", "6A", "7A"}  # Junaid, 9 Dec 2026, 12:44 PM PKT
+
 def optcard(label, title, desc, body, rec=False, note=""):
-    tag = '<span class="tag pick">My pick</span>' if rec else ""
+    chosen = label in CHOSEN
+    tag = '<span class="tag pick">Chosen</span>' if chosen else ""
     n = f'<p class="desc">{html.escape(note)}</p>' if note else ""
-    return f'<div class="optcard"><h3>{label}. {html.escape(title)} {tag}</h3><p class="desc">{html.escape(desc)}</p>{body}{n}</div>'
+    cls = "optcard chosen" if chosen else "optcard"
+    return f'<div class="{cls}"><h3>{label}. {html.escape(title)} {tag}</h3><p class="desc">{html.escape(desc)}</p>{body}{n}</div>'
 
 def section(num, title, plan, intro, cards, cols=3):
     return f'''<section class="opt" id="d{num}"><div class="wrap">
@@ -76,7 +80,7 @@ def icon_set(kind):
 
 # ---------- 6: no-photo tiles ----------
 def ph_a():
-    return f'<div class="ph">{both(m2.mascot(False).replace("<svg ", "<svg class=\"phs\" ", 1), m2.mascot(True).replace("<svg ", "<svg class=\"phs\" ", 1))}</div>'
+    return f'<div class="ph">{both(m2.mascot(False).replace("<svg ", "<svg class=\"phs mas\" ", 1), m2.mascot(True).replace("<svg ", "<svg class=\"phs mas\" ", 1))}</div>'
 
 def ph_b():
     return '''<div class="ph"><svg class="phs line" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -89,10 +93,35 @@ def ph_c():
            f'<g fill="currentColor"><g transform="translate(10 22)">{leaf}</g><g transform="translate(30 38) rotate(180)">{leaf}</g></g></pattern></defs><rect width="200" height="150" fill="url(#lp)"/></svg>')
     return f'<div class="ph">{pat}<span class="mono">N</span></div>'
 
+
+def badge_tile(name):
+    t = tile("a")
+    if not name:
+        return t
+    parts = ""
+    for tag, a in ICONS[name]:
+        at = " ".join(f'{k}="{v}"' for k, v in a.items())
+        parts += f"<{tag} {at}/>"
+    badge = ('<circle cx="75" cy="75" r="17" fill="#0F3D2E" stroke="#FFF8EC" stroke-width="3"/>'
+             f'<g transform="translate(63.5 63.5) scale(.96)" fill="none" stroke="#B8E04A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{parts}</g>')
+    head, _, _ = t.rpartition("</svg>")
+    return head + badge + "</svg>"
+
+def app_family():
+    figs = ""
+    for name, label in ((None, "Nursery Panda"), ("store", "Nursery Panda Vendor"), ("truck", "Nursery Panda Rider")):
+        figs += f'<figure><div class="fv" style="width:72px;height:72px">{badge_tile(name)}</div><span class="appname">{label}</span></figure>'
+    return f'''<section class="opt" id="d5b"><div class="wrap"><div class="opts c1"><div class="optcard chosen-soft">
+  <h3>The three app icons, one family <span class="tag pick">Proposal</span></h3>
+  <p class="desc">Customer, vendor and rider are three separate apps. All three use the chosen seal, so the brand is the same everywhere. The vendor and rider apps add a small badge in the corner, so a person who has two of them on one phone can tell them apart at a glance. The rider app is the launch app. Customer and vendor apps come later in the plan.</p>
+  <div class="fav-row">{figs}</div>
+  <p class="desc">Nothing to pick unless you want a change. This becomes the app icon set in step 2.3.</p>
+</div></div></div></section>'''
+
 def page():
     h = '<main id="main"><div class="wrap"><div class="head">'
     h += '<h1>Decisions, batch 1</h1>'
-    h += '<p class="lede">Seven decisions, answered in one reply. Every option below is live, so switch Light and Dark at the top to see both. Reply like <b>1A 2B 3B 4B 5A 6A 7B</b>, or say what to change in any of them.</p></div></div>'
+    h += '<p class="lede"><b>Answered on 9 Dec: 1C, 2C, 3B, 4B, 5A, 6A, 7A.</b> The chosen option in each group is marked. The other options stay on this page as the record. The three app icons under decision 5 are a small follow-up proposal.</p></div></div>'
 
     # 1 shape and density
     c = ""
@@ -133,7 +162,8 @@ def page():
     c += optcard("5A", "Seal", "The round emblem on a cream tile. Same mark as the logo, so it is the easiest to recognise.", icon_set("a"), rec=True)
     c += optcard("5B", "Face on sprout", "The panda face on a sprout-green tile with forest leaves. Bright and friendly.", icon_set("b"))
     c += optcard("5C", "Face on forest", "The panda face on a deep forest tile with sprout leaves. The strongest contrast on a home screen.", icon_set("c"), note="Closest in idea to Foodpanda's flat panda face, so people may read it as a copy.")
-    h += section(5, "Favicon and app icon", "2.3", "The small mark used in browser tabs and on phone home screens, shown at 16 px, 32 px and 60 px, plus the Android round mask.", c)
+    h += section(5, "Favicon and app icon", "2.3", "Two different things. The favicon is the small icon in a browser tab for the customer and vendor websites. The app icon is the home-screen icon of each mobile app. Shown at 16 px, 32 px and 60 px, plus the Android round mask.", c)
+    h += app_family()
 
     # 6 placeholder
     c = ""

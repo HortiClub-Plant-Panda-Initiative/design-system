@@ -97,10 +97,10 @@ def build_index():
   </div>
   <div class="ask">
     <div>
-      <h2>Decisions needed: batch 1</h2>
-      <p>Seven decisions on one page: shape, shadows, motion, icons, favicon, the no-photo tile and dark mode at launch. Reply with a letter for each.</p>
+      <h2>Batch 1 answered, batch 2 next</h2>
+      <p>All seven batch 1 decisions are locked below. The one open item is a small proposal for the three app icons.</p>
     </div>
-    <a class="btn primary" href="decisions.html">Open decisions</a>
+    <a class="btn primary" href="decisions.html">See batch 1</a>
   </div>
 </div>
 
@@ -111,11 +111,18 @@ def build_index():
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Voice C, calm expert.</b> <span class="d">Facts first, then the next step. The sample copy below is stricter than the first draft because A and B read as generic.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Colours: Fresh Grove.</b> <span class="d">Forest, sprout, terracotta, cream and ink. The five hex values stay. Light and dark roles are designed together below.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Fonts.</b> <span class="d">Bricolage Grotesque for headings. Inter for body text and buttons.</span></div></li>
-    <li><time datetime="2026-12-09">9 Dec</time><div><b>Light and dark designed together.</b> <span class="d">Every token has a light and a dark value from the start. <span class="tag open">Open</span> Whether dark mode ships at launch.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Light and dark designed together.</b> <span class="d">Every token has a light and a dark value from the start. Both modes ship together at launch, so every screen is checked twice.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Wordmark: Y, heritage swash.</b> <span class="d">A bold serif with calligraphic swash capitals and a sprout growing from the last letter, with "by HortiClub" between two fine rules.</span></div></li>
-    <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo direction.</b> <span class="d">A (the emblem) is the logo and B (the panda in the pot) is the mascot. The name gets a hand-lettered script, not a plain font. Wordmark style is open.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo direction.</b> <span class="d">A (the emblem) is the logo and B (the panda in the pot) is the mascot. The name gets a hand-lettered script, not a plain font.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Terracotta is for light mode only.</b> <span class="d">It looks wrong on dark backgrounds, so dark mode has no terracotta text, buttons or accents. Dark mode uses sprout and cream for warm moments.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo brief.</b> <span class="d">Several real options, shown visually. A "by HortiClub" line in the lockup. The three HortiClub logos are reference only and are not copied.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Shape and density: crisp and compact.</b> <span class="d">Small corners, 44 px controls, tighter space.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Depth: sticker.</b> <span class="d">A 2 px dark border and a hard offset shadow, 2 px dividers.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Motion: lively.</b> <span class="d">200 to 350 ms with a springy overshoot. Reduced-motion settings fall back to plain fades.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Icons: regular outline.</b> <span class="d">2 px line with rounded ends (Lucide, ISC licence).</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Favicon and app icon: the seal.</b> <span class="d">The round emblem on a cream tile. The three app icons are a family built on it (proposal on the decisions page).</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>No-photo tile: the mascot.</b> <span class="d">The panda in the pot, centred, on a soft tint.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo cleanup.</b> <span class="d">The pointed white cheek tufts were removed from the emblem and the mascot. The head is one smooth outline.</span></div></li>
   </ol>
 </div></section>
 
