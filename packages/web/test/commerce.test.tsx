@@ -74,6 +74,28 @@ describe("PlantCard", () => {
     }
   });
 
+  it("says Adding while a request is on its way, then Added once it works", async () => {
+    let finish: () => void = () => {};
+    const onAdd = vi.fn(() => new Promise<void>((resolve) => (finish = resolve)));
+    render(<PlantCard name="Money plant" variants={sizes} onAdd={onAdd} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add to cart" }));
+    expect(screen.getByRole("button", { name: "Adding" })).toBeDisabled();
+    // a second press while waiting does nothing
+    await userEvent.click(screen.getByRole("button", { name: "Adding" }));
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    finish();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Added" })).toBeInTheDocument());
+  });
+
+  it("goes back to Add to cart, not Added, when adding fails", async () => {
+    const onAdd = vi.fn(() => Promise.reject(new Error("Cart is for another nursery")));
+    render(<PlantCard name="Money plant" variants={sizes} onAdd={onAdd} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add to cart" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Add to cart" })).toBeEnabled());
+    expect(screen.queryByRole("button", { name: "Added" })).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("");
+  });
+
   it("shows Out of stock and disables Add when the only size is gone", () => {
     render(<PlantCard name="Snake plant" variants={[{ value: "6in", label: "6 in", price: 900, outOfStock: true }]} onAdd={() => {}} />);
     expect(screen.getByRole("button", { name: "Out of stock" })).toBeDisabled();

@@ -50,9 +50,13 @@ export interface PlantCardProps {
   variants: PlantVariant[];
   defaultVariant?: string | undefined;
   onVariantChange?: ((value: string) => void) | undefined;
-  /** Called with the chosen variant value when the person presses Add to cart. */
-  onAdd: (variant: string) => void;
-  labels?: { add?: string; added?: string; outOfStock?: string; size?: string; addedAnnouncement?: string };
+  /**
+   * Called with the chosen variant value when the person presses Add to cart. Return a promise when adding takes a request:
+   * the card says Adding while it waits and Added only when it resolves. If it rejects the card goes back to Add to cart,
+   * so show the reason yourself, for example in a toast.
+   */
+  onAdd: (variant: string) => void | Promise<void>;
+  labels?: { add?: string; adding?: string; added?: string; outOfStock?: string; size?: string; addedAnnouncement?: string };
   className?: string | undefined;
 }
 
@@ -63,15 +67,32 @@ export function PlantCard({ name, href, image, imageAlt, tags, variants, default
   const first = variants.find((v) => !v.outOfStock) ?? variants[0];
   const [chosen, setChosen] = useState(defaultVariant ?? first?.value ?? "");
   const [added, setAdded] = useState(false);
+  const [adding, setAdding] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      clearTimeout(timer.current);
+    };
+  }, []);
   const variant = variants.find((v) => v.value === chosen) ?? first;
   if (!variant) return null;
   const off = discountPercent(variant.originalPrice, variant.price);
-  const text = { add: "Add to cart", added: "Added", outOfStock: "Out of stock", size: "Size", addedAnnouncement: `${name} added to cart`, ...labels };
+  const text = { add: "Add to cart", adding: "Adding", added: "Added", outOfStock: "Out of stock", size: "Size", addedAnnouncement: `${name} added to cart`, ...labels };
 
-  const add = () => {
-    onAdd(variant.value);
+  const add = async () => {
+    if (adding) return;
+    setAdding(true);
+    try {
+      await onAdd(variant.value);
+    } catch {
+      if (mounted.current) setAdding(false);
+      return;
+    }
+    if (!mounted.current) return;
+    setAdding(false);
     setAdded(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setAdded(false), ADDED_MS);
@@ -120,12 +141,14 @@ export function PlantCard({ name, href, image, imageAlt, tags, variants, default
         <Button
           block
           className={cx("np-card__control", "np-plant-card__add")}
-          disabled={variant.outOfStock}
-          onClick={add}
+          disabled={variant.outOfStock || adding}
+          onClick={() => void add()}
           {...(added ? { "data-added": "" } : {})}
         >
           {variant.outOfStock ? (
             text.outOfStock
+          ) : adding ? (
+            text.adding
           ) : added ? (
             <>
               <Check aria-hidden="true" />
