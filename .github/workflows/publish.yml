@@ -1,10 +1,14 @@
 name: publish
 
-# Publishes the three packages to GitHub Packages when a version tag is pushed (git tag v0.1.0 && git push --tags).
-# It uses the workflow's own GITHUB_TOKEN, so no secret has to be set up for publishing.
+# Publishes the three packages to GitHub Packages when a push to main changes a package version (a release is
+# a version bump, all three packages move together). Versions already in the registry are skipped, so a
+# re-run is safe. It uses the workflow's own GITHUB_TOKEN, so no secret has to be set up for publishing.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths:
+      - "packages/*/package.json"
+      - ".github/workflows/publish.yml"
   workflow_dispatch:
 
 permissions:
@@ -26,13 +30,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm test
-      - name: Tag and package versions must agree
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: The three packages must carry the same version
         run: |
-          tag="${GITHUB_REF_NAME#v}"
-          for p in tokens web native; do
+          t=$(node -p "require('./packages/tokens/package.json').version")
+          for p in web native; do
             v=$(node -p "require('./packages/$p/package.json').version")
-            [ "$v" = "$tag" ] || { echo "packages/$p is $v but the tag is $tag"; exit 1; }
+            [ "$v" = "$t" ] || { echo "packages/$p is $v but tokens is $t"; exit 1; }
           done
       - name: Publish (versions already in the registry are skipped)
         run: pnpm -r publish --no-git-checks

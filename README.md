@@ -51,7 +51,7 @@ Not yet in the tokens: the Urdu font for the rider app (decision 14B, needed in 
 CI (`.github/workflows/tokens.yml`) runs the build, fails if `site/tokens` is stale, then runs the tests.
 
 ## Packages and how apps use them (step 2.9)
-Three packages are published to GitHub Packages under the scope `@horticlub-plant-panda-initiative`: `tokens`, `web` and `native`. Pushing a tag such as `v0.1.0` runs `.github/workflows/publish.yml`, which builds, tests and publishes with the workflow's own token. The tag and the three `package.json` versions must agree.
+Three packages are published to GitHub Packages under the scope `@horticlub-plant-panda-initiative`: `tokens`, `web` and `native`. A release is a version bump: change `version` in all three `package.json` files and merge to `main`. `.github/workflows/publish.yml` then builds, tests and publishes with the workflow's own token, and skips versions that are already published. (Tags cannot be pushed from Claude's cloud environment, so the workflow does not wait for one.)
 
 Web app (Next or Vite):
 ```
