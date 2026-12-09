@@ -225,6 +225,15 @@
   filter: grayscale(1);
 }
 
+/* ---- Category card: cover photo, name, how many items ---- */
+.np-category-card__count {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+
 /* ---- Cart item: photo, name and size, quantity and remove, line price ---- */
 .np-cart-item {
   display: grid;

@@ -1,4 +1,4 @@
-import { Check, Clock, Leaf, MapPin, Sprout, Store, Trash } from "lucide-react";
+import { Check, Clock, Leaf, MapPin, Package, Sprout, Store, Trash } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, IconButton } from "./button.js";
 import { ChipGroup, ChipGroupItem } from "./chip.js";
@@ -154,7 +154,7 @@ export interface NurseryCardProps {
   distanceKm?: number | undefined;
   etaMinutes?: number | undefined;
   /** How many plants and products the nursery lists. */
-  plantCount?: number | undefined;
+  itemCount?: number | undefined;
   rating?: number | undefined;
   reviewCount?: number | undefined;
   closed?: boolean | undefined;
@@ -162,9 +162,9 @@ export interface NurseryCardProps {
   className?: string | undefined;
 }
 
-/** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and plant count are known. */
-export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, etaMinutes, plantCount, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
-  const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || plantCount !== undefined;
+/** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and item count are known. */
+export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
+  const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || itemCount !== undefined;
   return (
     <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
       <Photo src={image} alt={imageAlt} fallback={<Store aria-hidden="true" />} ratio="wide">
@@ -198,13 +198,48 @@ export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, eta
                 {etaMinutes} min
               </li>
             ) : null}
-            {plantCount !== undefined ? (
+            {itemCount !== undefined ? (
               <li>
-                <Leaf aria-hidden="true" />
-                {plantCount} {plantCount === 1 ? "plant" : "plants"}
+                <Package aria-hidden="true" />
+                {itemCount} {itemCount === 1 ? "item" : "items"}
               </li>
             ) : null}
           </ul>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+export interface CategoryCardProps {
+  name: string;
+  href?: string | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  /** How many plants and products are in the category. */
+  itemCount?: number | undefined;
+  className?: string | undefined;
+}
+
+/** A category to browse: a cover photo, the name and how many items it holds. The photo is a tinted block with a sprout until the category has one. */
+export function CategoryCard({ name, href, image, imageAlt, itemCount, className }: CategoryCardProps) {
+  return (
+    <article className={cx("np-card", "np-category-card", href && "np-card--interactive", className)}>
+      <Photo src={image} alt={imageAlt} fallback={<Sprout aria-hidden="true" />} ratio="wide" />
+      <div className="np-card__body">
+        <h3 className="np-card__title">
+          {href ? (
+            <a className="np-card__link" href={href}>
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        {itemCount !== undefined ? (
+          <p className="np-category-card__count">
+            {itemCount} {itemCount === 1 ? "item" : "items"}
+          </p>
         ) : null}
       </div>
     </article>

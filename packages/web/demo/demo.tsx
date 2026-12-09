@@ -13,6 +13,7 @@ import {
   Breadcrumb,
   Button,
   CartItem,
+  CategoryCard,
   Checkbox,
   Chip,
   ChipGroup,
@@ -834,7 +835,21 @@ function NurseryCards() {
           <NurseryCard name="Green Corner Nursery" href="#nursery-cards" area="Gulberg" distanceKm={2.4} etaMinutes={35} rating={4.6} reviewCount={120} />
           <NurseryCard name="Shalimar Plant House" href="#nursery-cards" area="Madina Town" distanceKm={6.1} etaMinutes={55} rating={4.1} reviewCount={38} closed />
           <NurseryCard name="Bagh-e-Jinnah Garden Shop" href="#nursery-cards" area="Civil Lines" distanceKm={3.8} etaMinutes={45} />
-          <NurseryCard name="A nursery with only its plant count known" href="#nursery-cards" plantCount={5} />
+          <NurseryCard name="A nursery with only its item count known" href="#nursery-cards" itemCount={5} />
+        </Grid>
+      </div>
+    </Row>
+  );
+}
+
+function CategoryCards() {
+  return (
+    <Row label="Category cards: a cover photo, the name and how many items. With no photo yet, a tinted block with a sprout.">
+      <div className="demo-grid-wrap">
+        <Grid cols={2} colsMd={3} colsLg={4} gap="4">
+          <CategoryCard name="Indoor plants" href="#category-cards" itemCount={12} image="" />
+          <CategoryCard name="Flowering plants" href="#category-cards" itemCount={4} />
+          <CategoryCard name="Soil and tools" href="#category-cards" itemCount={1} />
         </Grid>
       </div>
     </Row>
@@ -1492,6 +1507,7 @@ function Demo() {
       </Block>
       <Block id="nursery-cards" title="Nursery card" note="Decision 29A: the photo leads. The card shows what customers use to choose a nursery: rating, area, distance and delivery time.">
         <NurseryCards />
+        <CategoryCards />
       </Block>
       <Block id="cart" title="Cart line" note="One line of the cart. The stepper never goes below 1; the bin key removes the line and offers Undo.">
         <CartDemo />

@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CartItem, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
+import { CartItem, CategoryCard, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const sizes = [
@@ -119,17 +119,17 @@ describe("NurseryCard", () => {
     expect(screen.getByText("Closed now")).toBeInTheDocument();
   });
 
-  it("shows only what is known: no area, distance or time, just the plant count", async () => {
-    const { container } = render(<NurseryCard name="Green Corner Nursery" href="/nurseries/green-corner" plantCount={5} />);
-    expect(screen.getByText("5 plants")).toBeInTheDocument();
+  it("shows only what is known: no area, distance or time, just the item count", async () => {
+    const { container } = render(<NurseryCard name="Green Corner Nursery" href="/nurseries/green-corner" itemCount={5} />);
+    expect(screen.getByText("5 items")).toBeInTheDocument();
     expect(screen.queryByText(/km/)).toBeNull();
     expect(screen.queryByText(/min/)).toBeNull();
     expect(await a11yProblems(container)).toEqual([]);
   });
 
-  it("says plant, not plants, for one", () => {
-    render(<NurseryCard name="Small Nursery" plantCount={1} />);
-    expect(screen.getByText("1 plant")).toBeInTheDocument();
+  it("says item, not items, for one", () => {
+    render(<NurseryCard name="Small Nursery" itemCount={1} />);
+    expect(screen.getByText("1 item")).toBeInTheDocument();
   });
 
   it("draws no empty list when nothing about the nursery is known", () => {
@@ -140,6 +140,22 @@ describe("NurseryCard", () => {
   it("leaves out the rating when there is none", () => {
     const { container } = render(<NurseryCard name="New Nursery" area="DHA" distanceKm={5} etaMinutes={50} />);
     expect(container.querySelector(".np-rating")).toBeNull();
+  });
+});
+
+describe("CategoryCard", () => {
+  it("opens the category from its name and says how many items it holds", async () => {
+    const { container } = render(<CategoryCard name="Indoor plants" href="/lahore/search?category=indoor-plants" itemCount={12} />);
+    expect(screen.getByRole("link", { name: "Indoor plants" })).toHaveAttribute("href", "/lahore/search?category=indoor-plants");
+    expect(screen.getByText("12 items")).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("shows a tinted block when the category has no photo, and no count when it is not known", () => {
+    const { container } = render(<CategoryCard name="Soil and tools" />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector(".np-photo__empty")).not.toBeNull();
+    expect(container.querySelector(".np-category-card__count")).toBeNull();
   });
 });
 
