@@ -147,7 +147,7 @@ def mascot(dark=False):
     b += f'<path d="M180 200 C214 204 240 184 246 150 C216 146 188 164 180 200Z" fill="url(#{leafR})"/>'
     b += '<path d="M184 196 C202 186 224 170 238 152" stroke="#0F3D2E" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
     # head (chin hidden behind the pot)
-    b += f'<g transform="translate(30 4)">{fb}</g>'
+    b += f'<g transform="translate(30 27)">{fb}</g>'
     # pot body
     b += f'<path d="M62 206 H198 L184 254 Q182 262 172 262 H88 Q78 262 76 254Z" fill="url(#{pot_g})"/>'
     b += '<path d="M76 206 H98 L90 262 H88 Q78 262 76 254Z" fill="#FFB38C" opacity=".35"/>'
@@ -169,7 +169,7 @@ def mascot(dark=False):
         b += f'<path d="M{px - 8} 196 V202 M{px} 198 V204 M{px + 8} 196 V202" stroke="{CREAM}" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>'
     if dark:
         b += '</g>'
-    return svg("0 0 260 276", defs, b, "Nursery Panda mascot")
+    return svg("0 0 260 276" if dark else "0 26 260 250", defs, b, "Nursery Panda mascot")
 
 if __name__ == "__main__":
     import sys

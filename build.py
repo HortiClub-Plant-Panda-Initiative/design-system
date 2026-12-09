@@ -3,6 +3,7 @@ import os, html
 import gen_marks as g
 import gen_marks2 as m2
 import lockups as lk
+import decisions as dc
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -50,7 +51,8 @@ HEAD = """<!doctype html>
   <a class="brand" href="./" aria-label="Nursery Panda design system home">{brand}<span>Nursery Panda design</span></a>
   <nav aria-label="Pages">
     <a href="./"{c1}>Overview</a>
-    <a href="logos.html"{c2}>Logo options</a>
+    <a href="logos.html"{c2}>Logo</a>
+    <a href="decisions.html"{c3}>Decisions</a>
   </nav>
   <div class="toggle" role="group" aria-label="Theme">
     <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
@@ -65,7 +67,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -95,10 +97,10 @@ def build_index():
   </div>
   <div class="ask">
     <div>
-      <h2>Decision needed: pick the wordmark</h2>
-      <p>Round 2 of the logo is on the next page. A is the logo and B is the mascot, both redrawn with more detail. The name is now hand-lettered, in three styles with "by HortiClub" under it. Say which style to keep.</p>
+      <h2>Decisions needed: batch 1</h2>
+      <p>Seven decisions on one page: shape, shadows, motion, icons, favicon, the no-photo tile and dark mode at launch. Reply with a letter for each.</p>
     </div>
-    <a class="btn primary" href="logos.html">Open logo round 2</a>
+    <a class="btn primary" href="decisions.html">Open decisions</a>
   </div>
 </div>
 
@@ -110,6 +112,7 @@ def build_index():
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Colours: Fresh Grove.</b> <span class="d">Forest, sprout, terracotta, cream and ink. The five hex values stay. Light and dark roles are designed together below.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Fonts.</b> <span class="d">Bricolage Grotesque for headings. Inter for body text and buttons.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Light and dark designed together.</b> <span class="d">Every token has a light and a dark value from the start. <span class="tag open">Open</span> Whether dark mode ships at launch.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Wordmark: Y, heritage swash.</b> <span class="d">A bold serif with calligraphic swash capitals and a sprout growing from the last letter, with "by HortiClub" between two fine rules.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo direction.</b> <span class="d">A (the emblem) is the logo and B (the panda in the pot) is the mascot. The name gets a hand-lettered script, not a plain font. Wordmark style is open.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Terracotta is for light mode only.</b> <span class="d">It looks wrong on dark backgrounds, so dark mode has no terracotta text, buttons or accents. Dark mode uses sprout and cream for warm moments.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo brief.</b> <span class="d">Several real options, shown visually. A "by HortiClub" line in the lockup. The three HortiClub logos are reference only and are not copied.</span></div></li>
@@ -288,7 +291,7 @@ def build_logos_r2():
     h += """<main id="main"><div class="wrap">
   <div class="head">
     <h1>Logo round 2</h1>
-    <p class="lede">A is the logo and B is the mascot, as you picked, both redrawn with more detail. The name is now hand-lettered in a script, with "by HortiClub" under it. Three script styles are below. The emblem and mascot are the same in all three.</p>
+    <p class="lede"><b>Locked on 9 Dec: wordmark Y, heritage swash.</b> A is the logo and B is the mascot. The mascot now sits lower so its chin tucks behind the pot rim. The other two wordmark styles stay on this page for the record.</p>
   </div>
 </div>
 <section class="opt"><div class="wrap">
@@ -297,7 +300,7 @@ def build_logos_r2():
     for i, k in enumerate(lk.WORDMARKS):
         name, good, risk = WM_NOTES[k]
         letter = "WXY"[i]
-        h += f"""  <div class="opt-head" style="margin-top:34px"><h2 style="font-size:1.5rem">{letter}. {html.escape(name)}</h2></div>
+        h += f"""  <div class="opt-head" style="margin-top:34px"><h2 style="font-size:1.5rem">{letter}. {html.escape(name)}{' <span class="tag pick">Chosen</span>' if k == 'heritage' else ''}</h2></div>
   <div class="rows2">
     <div class="panel pl wide">{lk.lockup_h(k, False).replace('<svg ', '<svg class="lk" ', 1)}</div>
     <div class="panel pd wide">{lk.lockup_h(k, True).replace('<svg ', '<svg class="lk" ', 1)}</div>
@@ -332,9 +335,9 @@ def build_logos_r2():
 </div></section>
 <section class="opt"><div class="wrap">
   <div class="rec">
-    <h2>Recommendation: the brush script</h2>
-    <p>It is the most alive of the three and the closest to the signature feel you asked for. Pick the heritage swash instead if you want the name to stay easy to read at small sizes. Reply with a letter (W, X or Y), plus anything to change in the emblem or the mascot. Up to three rounds are planned before the logo is locked.</p>
-    <div class="stack"><div class="panel pl wide" style="padding:24px 32px;width:min(100%,420px)">""" + lk.lockup_v("brush", False).replace('<svg ', '<svg class="lk" ', 1) + """</div></div>
+    <h2>Locked: heritage swash</h2>
+    <p>The name is set in the heritage swash with a sprout growing from the last letter. Next is the favicon and app icon (decision 5 on the <a href="decisions.html#d5">decisions page</a>). Tell me anything to change in the emblem or the mascot.</p>
+    <div class="stack"><div class="panel pl wide" style="padding:24px 32px;width:min(100%,420px)">""" + lk.lockup_v("heritage", False).replace('<svg ', '<svg class="lk" ', 1) + """</div></div>
     <p style="color:var(--muted)"><a href="logos-round-1.html">Round 1</a> is kept for reference.</p>
   </div>
 </div></section>
@@ -342,6 +345,11 @@ def build_logos_r2():
 """
     h += FOOT
     open(os.path.join(SITE, "logos.html"), "w").write(h)
+
+def build_decisions():
+    h = head("Nursery Panda design decisions, batch 1", "decisions")
+    h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
+    open(os.path.join(SITE, "decisions.html"), "w").write(h)
 
 if __name__ == "__main__":
     g_main = os.path.join(SITE, "logos"); os.makedirs(g_main, exist_ok=True)
@@ -356,4 +364,4 @@ if __name__ == "__main__":
         for k in lk.WORDMARKS:
             open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
             open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
-    build_index(); build_logos_r1(); build_logos_r2(); print("built")
+    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); print("built")
