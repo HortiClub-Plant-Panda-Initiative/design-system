@@ -22,7 +22,7 @@ export interface GalleryProps {
   sizes?: string | undefined;
   /** Shown when there are no photos. */
   emptyLabel?: string | undefined;
-  labels?: { previous?: string; next?: string; show?: (n: number, total: number) => string; video?: string } | undefined;
+  labels?: { previous?: string; next?: string; show?: (n: number, total: number) => string; showVideo?: (n: number, total: number) => string; video?: string } | undefined;
   className?: string | undefined;
 }
 
@@ -36,6 +36,7 @@ export function Gallery({ items, label, sizes, emptyLabel = "No photo yet", labe
     previous: "Previous photo",
     next: "Next photo",
     show: (n: number, total: number) => `Show photo ${n} of ${total}`,
+    showVideo: (n: number, total: number) => `Show video ${n} of ${total}`,
     video: "Video",
     ...labels,
   };
@@ -100,7 +101,7 @@ export function Gallery({ items, label, sizes, emptyLabel = "No photo yet", labe
         <ul className="np-gallery__thumbs">
           {items.map((thumb, i) => (
             <li key={`${i}-${thumb.src}`} className="np-gallery__thumb-item">
-              <button type="button" className="np-gallery__thumb np-ring" aria-label={text.show(i + 1, total)} aria-current={i === at ? "true" : undefined} onClick={() => setIndex(i)}>
+              <button type="button" className="np-gallery__thumb np-ring" aria-label={thumb.type === "video" ? text.showVideo(i + 1, total) : text.show(i + 1, total)} aria-current={i === at ? "true" : undefined} onClick={() => setIndex(i)}>
                 {thumb.type === "video" ? <span className="np-gallery__thumb-video">{text.video}</span> : <img src={thumb.thumbSrc ?? thumb.src} alt="" loading="lazy" decoding="async" />}
               </button>
             </li>

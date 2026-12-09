@@ -86,7 +86,7 @@ describe("Gallery", () => {
     await userEvent.click(screen.getByRole("button", { name: "Next photo" }));
     expect(screen.getByRole("img", { name: "Monstera, leaf close up" })).toHaveAttribute("loading", "lazy");
     expect(screen.getByRole("button", { name: "Show photo 2 of 3" })).toHaveAttribute("aria-current", "true");
-    await userEvent.click(screen.getByRole("button", { name: "Show photo 3 of 3" }));
+    await userEvent.click(screen.getByRole("button", { name: "Show video 3 of 3" }));
     expect(screen.getByLabelText("Monstera in bloom").tagName).toBe("VIDEO");
     expect(screen.getByLabelText("Monstera in bloom")).not.toHaveAttribute("autoplay");
     await userEvent.click(screen.getByRole("button", { name: "Next photo" }));
