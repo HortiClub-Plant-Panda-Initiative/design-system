@@ -5,8 +5,9 @@ name: publish
 # so a re-run is safe.
 #
 # Authentication is npm trusted publishing: GitHub's OIDC identity (id-token: write), no stored token. npm only
-# allows trusted publishing for a package that already exists, so the very first release of a package reads the
-# optional NPM_TOKEN secret. Once every package has a trusted publisher on npmjs.com, delete that secret.
+# allows trusted publishing for a package that already exists, so the first release of a package needed the
+# NPM_TOKEN secret. It is now only a fallback: each package is tried without a token first, and the log says
+# PUBLISHED ... without a token or TRUSTED PUBLISHING DID NOT WORK for each one.
 #
 # Each package is packed with pnpm first (it rewrites workspace:* to real versions) and the tarball is published
 # with npm (the npm CLI is what speaks trusted publishing).
@@ -47,10 +48,9 @@ jobs:
           done
       - name: Publish (versions already on npm are skipped)
         env:
-          FIRST_RELEASE_TOKEN: ${{ secrets.NPM_TOKEN }}
+          FALLBACK_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -n "${FIRST_RELEASE_TOKEN:-}" ]; then export NODE_AUTH_TOKEN="$FIRST_RELEASE_TOKEN"; fi
           mkdir -p /tmp/tarballs
           for p in tokens web native; do
             name=$(node -p "require('./packages/$p/package.json').name")
@@ -60,5 +60,16 @@ jobs:
               continue
             fi
             (cd "packages/$p" && pnpm pack --pack-destination /tmp/tarballs)
-            npm publish "/tmp/tarballs/nurserypanda-$p-$version.tgz" --access public
+            tarball="/tmp/tarballs/nurserypanda-$p-$version.tgz"
+            # First choice: trusted publishing (no token). The token is only a fallback for a package
+            # that has no trusted publisher yet.
+            if npm publish "$tarball" --access public; then
+              echo "PUBLISHED $name@$version without a token (trusted publishing)"
+            elif [ -n "${FALLBACK_TOKEN:-}" ]; then
+              echo "TRUSTED PUBLISHING DID NOT WORK for $name, retrying with NPM_TOKEN"
+              NODE_AUTH_TOKEN="$FALLBACK_TOKEN" npm publish "$tarball" --access public
+              echo "PUBLISHED $name@$version with the NPM_TOKEN fallback"
+            else
+              exit 1
+            fi
           done
