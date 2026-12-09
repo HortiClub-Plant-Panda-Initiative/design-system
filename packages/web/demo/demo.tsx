@@ -1,7 +1,9 @@
-import { CircleX, Heart, Leaf, Package, Search, ShoppingBag, ShoppingCart, Truck } from "lucide-react";
+import { CircleX, Download, Ellipsis, Heart, Leaf, MapPin, Package, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash2, Truck } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Accordion,
+  AccordionItem,
   Avatar,
   Badge,
   Button,
@@ -9,11 +11,29 @@ import {
   Chip,
   ChipGroup,
   ChipGroupItem,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTrigger,
   Divider,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTrigger,
   Field,
   IconButton,
   Input,
   Link,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuTrigger,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
   Progress,
   QuantityStepper,
   Radio,
@@ -27,8 +47,15 @@ import {
   Spinner,
   StatusLabel,
   Switch,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Tag,
   Textarea,
+  ToastProvider,
+  Tooltip,
+  useToast,
 } from "../src/index.js";
 
 function Block({ id, title, note, children }: { id: string; title: string; note: ReactNode; children: ReactNode }) {
@@ -452,6 +479,213 @@ function Loading() {
   );
 }
 
+function TabsDemo() {
+  return (
+    <Row label="Tabs: arrow keys move between them, and the row scrolls sideways on a narrow phone">
+      <div className="demo-field demo-field--wide">
+        <Tabs defaultValue="details">
+          <TabsList aria-label="Plant information">
+            <TabsTrigger value="details">Details</TabsTrigger>
+            <TabsTrigger value="reviews">Reviews</TabsTrigger>
+            <TabsTrigger value="care">Care</TabsTrigger>
+            <TabsTrigger value="delivery">Delivery</TabsTrigger>
+          </TabsList>
+          <TabsContent value="details">
+            <p className="demo-note">Money plant, 6 in pot. Grows well in bright, indirect light and stays under 60 cm indoors.</p>
+          </TabsContent>
+          <TabsContent value="reviews">
+            <Rating value={4.6} count={120} />
+          </TabsContent>
+          <TabsContent value="care">
+            <p className="demo-note">Water once the top 2 cm of soil is dry, about once a week.</p>
+          </TabsContent>
+          <TabsContent value="delivery">
+            <p className="demo-note">Delivered in 2 to 3 days. Packed upright in a paper sleeve.</p>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </Row>
+  );
+}
+
+function AccordionDemo() {
+  return (
+    <Row label="Accordion: one open at a time, or all closed">
+      <div className="demo-field demo-field--wide">
+        <Accordion type="single" collapsible defaultValue="water">
+          <AccordionItem value="water" title="How often do I water it?">
+            Once a week in summer and every two weeks in winter. Check that the top 2 cm of soil is dry first.
+          </AccordionItem>
+          <AccordionItem value="light" title="How much light does it need?">
+            Bright, indirect light. A spot near an east or north window suits it.
+          </AccordionItem>
+          <AccordionItem value="pets" title="Is it safe for pets?">
+            The leaves can upset a cat or dog if chewed. Keep it out of reach.
+          </AccordionItem>
+        </Accordion>
+      </div>
+    </Row>
+  );
+}
+
+function DialogDemo() {
+  const { toast } = useToast();
+  return (
+    <>
+      <Row label="Dialog: centred here, a sheet at the bottom below 768 px wide">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="secondary">
+              <Trash2 aria-hidden="true" />
+              Remove plant
+            </Button>
+          </DialogTrigger>
+          <DialogContent
+            title="Remove from cart?"
+            description="Money plant, 6 in will leave your cart. You can add it again from the plant page."
+            footer={
+              <>
+                <DialogClose asChild>
+                  <Button onClick={() => toast({ title: "Removed from cart", action: { label: "Undo", onClick: () => toast({ title: "Back in your cart", tone: "success" }) } })}>Remove</Button>
+                </DialogClose>
+                <DialogClose asChild>
+                  <Button variant="secondary">Keep it</Button>
+                </DialogClose>
+              </>
+            }
+          />
+        </Dialog>
+      </Row>
+      <Row label="Drawers: filters from the right, a menu from the left">
+        <Drawer>
+          <DrawerTrigger asChild>
+            <Button variant="secondary">
+              <SlidersHorizontal aria-hidden="true" />
+              Filters
+            </Button>
+          </DrawerTrigger>
+          <DrawerContent
+            title="Filters"
+            description="Narrow the plants you see."
+            footer={
+              <DrawerClose asChild>
+                <Button>Show 24 plants</Button>
+              </DrawerClose>
+            }
+          >
+            <div className="demo-stack-wide">
+              <ChipGroup type="multiple" aria-label="Light">
+                <ChipGroupItem value="low">Low light</ChipGroupItem>
+                <ChipGroupItem value="bright">Bright light</ChipGroupItem>
+                <ChipGroupItem value="sun">Full sun</ChipGroupItem>
+              </ChipGroup>
+              <Divider />
+              <Checkbox label="Pet safe" />
+              <Checkbox label="In stock only" defaultChecked />
+            </div>
+          </DrawerContent>
+        </Drawer>
+        <Drawer>
+          <DrawerTrigger asChild>
+            <Button variant="secondary">Menu</Button>
+          </DrawerTrigger>
+          <DrawerContent title="Menu" side="left">
+            <div className="demo-stack-wide">
+              <Link href="#drawers">Plants</Link>
+              <Link href="#drawers">Nurseries</Link>
+              <Link href="#drawers">Your orders</Link>
+            </div>
+          </DrawerContent>
+        </Drawer>
+      </Row>
+    </>
+  );
+}
+
+function MenuDemo() {
+  return (
+    <Row label="Menu: a panel here, a sheet with big rows below 768 px wide">
+      <Menu>
+        <MenuTrigger asChild>
+          <IconButton label="More actions for order 1024">
+            <Ellipsis aria-hidden="true" />
+          </IconButton>
+        </MenuTrigger>
+        <MenuContent>
+          <MenuLabel>Order 1024</MenuLabel>
+          <MenuItem icon={<Truck aria-hidden="true" />}>Track order</MenuItem>
+          <MenuItem icon={<Download aria-hidden="true" />} disabled>
+            Download receipt
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem icon={<Trash2 aria-hidden="true" />} destructive>
+            Cancel order
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+    </Row>
+  );
+}
+
+function TipsAndPopovers() {
+  return (
+    <>
+      <Row label="Tooltip: hover or focus the icons. It never holds anything a person needs on a phone.">
+        <Tooltip content="Save to wishlist">
+          <IconButton label="Save to wishlist">
+            <Heart aria-hidden="true" />
+          </IconButton>
+        </Tooltip>
+        <Tooltip content="Search plants" side="bottom">
+          <IconButton label="Search plants">
+            <Search aria-hidden="true" />
+          </IconButton>
+        </Tooltip>
+      </Row>
+      <Row label="Popover: a panel that holds more than a menu">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="secondary">
+              <MapPin aria-hidden="true" />
+              Deliver to Gulberg
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent aria-label="Delivery address">
+            <div className="demo-stack-wide">
+              <p className="demo-note">Gulberg III, Faisalabad. Delivery takes 2 to 3 days.</p>
+              <PopoverClose asChild>
+                <Button size="default">Use this address</Button>
+              </PopoverClose>
+            </div>
+          </PopoverContent>
+        </Popover>
+      </Row>
+    </>
+  );
+}
+
+function ToastDemo() {
+  const { toast } = useToast();
+  return (
+    <Row label="Toast: bottom of the screen, Undo gives eight seconds, then it goes. Swipe down on a phone to dismiss.">
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast({ title: "Added to cart", description: "Money plant, 6 in", tone: "success", action: { label: "Undo", onClick: () => toast({ title: "Removed from cart" }) } })
+        }
+      >
+        Add to cart
+      </Button>
+      <Button variant="secondary" onClick={() => toast({ title: "Could not place the order", description: "Check your connection and try again.", tone: "danger" })}>
+        Show an error
+      </Button>
+      <Button variant="secondary" onClick={() => toast({ title: "Your rider is 5 minutes away", tone: "info" })}>
+        Show information
+      </Button>
+    </Row>
+  );
+}
+
 function Demo() {
   return (
     <>
@@ -490,6 +724,22 @@ function Demo() {
       <Block id="loading" title="Skeleton, spinner and progress" note="Skeletons hold the shape of content that is coming. Spinners are for work with no known length. Progress shows how far along something is. With reduced motion switched on, the shimmer stops and the spinner fades instead of turning.">
         <Loading />
       </Block>
+      <Block id="tabs" title="Tabs" note="Switch between views of the same thing. The chosen tab has a thick underline and darker text, not colour alone.">
+        <TabsDemo />
+      </Block>
+      <Block id="accordion" title="Accordion" note="Questions that open to show the answer. The title is a real heading, so the level is set where you use it.">
+        <AccordionDemo />
+      </Block>
+      <Block id="drawers" title="Dialog and drawer" note="Both trap the keyboard focus, close with Escape, and give focus back to the button that opened them. Dialogs become a sheet at the bottom on phones. Open Remove plant and press Remove to see a toast with Undo.">
+        <DialogDemo />
+      </Block>
+      <Block id="menus" title="Menu, tooltip and popover" note="Menus follow decision 20B. Tooltips label icon buttons for mouse and keyboard users. Popovers hold small panels such as an address picker.">
+        <MenuDemo />
+        <TipsAndPopovers />
+      </Block>
+      <Block id="toasts" title="Toast" note="Short messages in the same words as the button that caused them. Screen readers hear them without moving focus.">
+        <ToastDemo />
+      </Block>
       <Block id="validation" title="Form with validation" note="Press Place order on the empty form. Errors appear under each field when you submit, then clear as you correct them.">
         <ValidationForm />
       </Block>
@@ -498,4 +748,9 @@ function Demo() {
 }
 
 const root = document.getElementById("demo-root");
-if (root) createRoot(root).render(<Demo />);
+if (root)
+  createRoot(root).render(
+    <ToastProvider>
+      <Demo />
+    </ToastProvider>,
+  );

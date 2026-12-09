@@ -90,3 +90,8 @@
   border-radius: var(--np-radius-card);
   background: var(--np-surface);
 }
+.demo-stack-wide {
+  display: grid;
+  gap: var(--np-space-3);
+  justify-items: start;
+}

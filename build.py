@@ -500,7 +500,7 @@ def build_components():
     h = h.replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="components/components.css">\n<link rel="stylesheet" href="components/demo.css">')
     h += """<main id="main"><div class="wrap">
   <div class="head"><h1>Web components</h1>
-  <p class="lede">Step 2.10, tier 1. These are the real components from the <code>@horticlub-plant-panda-initiative/web</code> package, not pictures of them: click, type, press Tab and the arrow keys, switch Light and Dark above, and narrow the window below 768 px wide to see dropdowns become bottom sheets. Parts 1 and 2 of 4: buttons, links, form controls, chips, badges, avatar, rating and loading pieces. Overlays, navigation and layout follow.</p></div>
+  <p class="lede">Step 2.10, tier 1. These are the real components from the <code>@horticlub-plant-panda-initiative/web</code> package, not pictures of them: click, type, press Tab and the arrow keys, switch Light and Dark above, and narrow the window below 768 px wide to see dropdowns become bottom sheets. Parts 1 to 3 of 4: buttons, links, form controls, chips, badges, avatar, rating, loading pieces, tabs, accordion, dialog, drawer, menu, tooltip, popover and toast. Layout pieces follow.</p></div>
   <noscript><p class="lede">This page needs JavaScript to show the live components.</p></noscript>
   <div id="demo-root"></div>
 </div></main>

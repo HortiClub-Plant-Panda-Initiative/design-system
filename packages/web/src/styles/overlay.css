@@ -1,0 +1,290 @@
+/* ---- Shared: scrim behind dialogs and drawers ---- */
+.np-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--np-z-dialog);
+  background: var(--np-scrim);
+  animation: np-fade-in var(--np-duration-base) var(--np-ease-standard);
+}
+.np-overlay[data-state="closed"] {
+  animation: np-fade-out var(--np-duration-base) var(--np-ease-standard) forwards;
+}
+@keyframes np-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes np-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- Dialog (decision 21B): centred on computers, a sheet at the bottom on phones ---- */
+.np-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--np-z-dialog);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-3);
+  width: min(calc(100% - var(--np-space-8)), var(--np-layout-dialog-max));
+  height: fit-content;
+  max-height: calc(100% - var(--np-space-8));
+  margin: auto;
+  overflow-y: auto;
+  padding: var(--np-space-5);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker-lg);
+  animation: np-pop var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-dialog:focus {
+  outline: 0;
+}
+.np-dialog[data-state="closed"],
+.np-drawer[data-state="closed"] {
+  animation: np-fade-out var(--np-duration-base) var(--np-ease-standard) forwards;
+}
+.np-dialog__header,
+.np-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+}
+.np-dialog__title,
+.np-drawer__title {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+  letter-spacing: var(--np-text-h3-tracking);
+}
+.np-dialog__description,
+.np-drawer__description {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+.np-dialog__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--np-size-control);
+  height: var(--np-size-control);
+  margin: calc(var(--np-space-2) * -1) calc(var(--np-space-2) * -1) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--np-radius-control);
+  background: transparent;
+  color: var(--np-fg);
+  cursor: pointer;
+  transition: transform var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-dialog__close > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+@media (hover: hover) {
+  .np-dialog__close:hover {
+    background: var(--np-tint);
+  }
+}
+.np-dialog__close:active {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-dialog__footer,
+.np-drawer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--np-space-3);
+  padding-top: var(--np-space-2);
+}
+@media (max-width: 767.98px) {
+  .np-dialog {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 85%;
+    margin: 0;
+    padding-bottom: var(--np-space-6);
+    border-bottom: 0;
+    border-radius: var(--np-radius-sheet) var(--np-radius-sheet) 0 0;
+    animation: np-sheet var(--np-duration-reveal) var(--np-ease-spring);
+  }
+  .np-dialog__footer {
+    flex-direction: column;
+  }
+  .np-dialog__footer > * {
+    width: 100%;
+  }
+}
+
+/* ---- Drawer: slides in from the side ---- */
+.np-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: var(--np-z-dialog);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-3);
+  width: min(var(--np-layout-drawer), 100%);
+  padding: var(--np-space-5);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-drawer--right {
+  right: 0;
+  border-left: var(--np-border-sticker) solid var(--np-border);
+  box-shadow: calc(var(--np-space-2) * -1) 0 0 0 var(--np-shadow-ink);
+  animation: np-drawer-in-right var(--np-duration-reveal) var(--np-ease-spring);
+}
+.np-drawer--left {
+  left: 0;
+  border-right: var(--np-border-sticker) solid var(--np-border);
+  box-shadow: var(--np-space-2) 0 0 0 var(--np-shadow-ink);
+  animation: np-drawer-in-left var(--np-duration-reveal) var(--np-ease-spring);
+}
+.np-drawer:focus {
+  outline: 0;
+}
+.np-drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.np-drawer__footer {
+  flex-direction: column;
+}
+.np-drawer__footer > * {
+  width: 100%;
+}
+@keyframes np-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes np-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---- Menu panel (decision 20B). The phone sheet version is in field.css, shared with Select. ---- */
+.np-menu__content,
+.np-popover {
+  z-index: var(--np-z-menu);
+  box-sizing: border-box;
+  min-width: var(--np-layout-menu-min);
+  max-height: var(--radix-popper-available-height);
+  overflow-y: auto;
+  padding: var(--np-space-1);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker);
+  transform-origin: var(--radix-popper-transform-origin);
+  animation: np-pop var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-popover {
+  padding: var(--np-space-4);
+  max-width: min(var(--np-layout-dialog-max), calc(100vw - var(--np-space-4) * 2));
+}
+.np-popover:focus {
+  outline: 0;
+}
+.np-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  min-height: var(--np-size-control);
+  padding: 0 var(--np-space-3);
+  border-radius: var(--np-radius-chip);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-weight-medium);
+  cursor: pointer;
+  outline: 0;
+  user-select: none;
+}
+.np-menu__item > svg {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-menu__item[data-highlighted] {
+  background: var(--np-tint);
+}
+.np-menu__item--destructive {
+  color: var(--np-danger);
+}
+.np-menu__item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.np-menu__label {
+  padding: var(--np-space-2) var(--np-space-3) var(--np-space-1);
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+  font-weight: var(--np-weight-semibold);
+}
+.np-menu__separator {
+  height: var(--np-border-divider);
+  margin: var(--np-space-1) calc(var(--np-space-1) * -1);
+  background: var(--np-line);
+}
+
+/* Phone: the menu becomes a sheet with big rows (decision 20B). The wrapper and scrim rules are in field.css, shared with Select. */
+@media (max-width: 767.98px) {
+  .np-menu__content {
+    width: 100%;
+    max-height: 70vh;
+    padding: var(--np-space-3) var(--np-space-3) var(--np-space-6);
+    border-bottom: 0;
+    border-radius: var(--np-radius-sheet) var(--np-radius-sheet) 0 0;
+    animation: np-sheet var(--np-duration-reveal) var(--np-ease-spring);
+  }
+  .np-menu__item {
+    min-height: var(--np-size-control-large);
+    font-size: var(--np-text-rider-body-size);
+  }
+}
+
+/* ---- Tooltip: the inverse colours of the page ---- */
+.np-tooltip {
+  z-index: var(--np-z-toast);
+  box-sizing: border-box;
+  max-width: var(--np-layout-menu-min);
+  padding: var(--np-space-1) var(--np-space-2);
+  border-radius: var(--np-radius-control);
+  background: var(--np-fg);
+  color: var(--np-bg);
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+  font-weight: var(--np-weight-medium);
+  line-height: var(--np-text-caption-lh);
+  animation: np-fade-in var(--np-duration-fast) var(--np-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-overlay,
+  .np-dialog,
+  .np-drawer,
+  .np-menu__content,
+  .np-popover,
+  .np-tooltip {
+    animation: none;
+  }
+}

@@ -1,0 +1,83 @@
+/* ---- Accordion: questions that open to show the answer ---- */
+.np-accordion {
+  border-top: var(--np-border-divider) solid var(--np-line);
+}
+.np-accordion__item {
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+}
+.np-accordion__heading {
+  margin: 0;
+  font-size: inherit;
+}
+.np-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--np-size-row);
+  padding: var(--np-space-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--np-fg);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+  text-align: left;
+  cursor: pointer;
+}
+.np-accordion__trigger > svg {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  transition: transform var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-accordion__trigger[data-state="open"] > svg {
+  transform: rotate(180deg);
+}
+.np-accordion__trigger:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: var(--np-border-ring-offset);
+}
+.np-accordion__content {
+  overflow: hidden;
+}
+.np-accordion__content[data-state="open"] {
+  animation: np-accordion-open var(--np-duration-lively) var(--np-ease-standard);
+}
+.np-accordion__content[data-state="closed"] {
+  animation: np-accordion-close var(--np-duration-base) var(--np-ease-standard);
+}
+.np-accordion__body {
+  padding: 0 0 var(--np-space-4);
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+@keyframes np-accordion-open {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes np-accordion-close {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-accordion__content[data-state] {
+    animation: none;
+  }
+  .np-accordion__trigger > svg {
+    transition: none;
+  }
+}

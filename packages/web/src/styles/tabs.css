@@ -1,0 +1,56 @@
+/* ---- Tabs: a row of labels with an underline on the chosen one ---- */
+.np-tabs {
+  min-width: 0;
+}
+.np-tabs__list {
+  display: flex;
+  gap: var(--np-space-1);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.np-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+.np-tabs__trigger {
+  flex: none;
+  box-sizing: border-box;
+  min-height: var(--np-size-control);
+  margin-bottom: calc(var(--np-border-divider) * -1);
+  padding: 0 var(--np-space-4);
+  border: 0;
+  border-bottom: calc(var(--np-border-sticker) * 2) solid transparent;
+  background: transparent;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--np-duration-fast) var(--np-ease-standard),
+    border-color var(--np-duration-fast) var(--np-ease-standard),
+    background-color var(--np-duration-fast) var(--np-ease-standard);
+}
+@media (hover: hover) {
+  .np-tabs__trigger:hover:not([data-state="active"]) {
+    background: var(--np-tint);
+    color: var(--np-fg);
+  }
+}
+.np-tabs__trigger[data-state="active"] {
+  border-bottom-color: var(--np-action);
+  color: var(--np-fg);
+}
+.np-tabs__trigger:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: calc(var(--np-border-ring) * -1);
+}
+.np-tabs__content {
+  padding-top: var(--np-space-4);
+}
+.np-tabs__content:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: var(--np-border-ring-offset);
+}
