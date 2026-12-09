@@ -670,7 +670,7 @@ def d44():
               '<span class="sm">Always starts light. People switch to dark in Settings.</span>', "pg")
     c = stage('<b>Choose a look</b><div class="seg" data-seg role="group" aria-label="Theme"><button type="button" aria-pressed="false">Light</button><button type="button" aria-pressed="false">Dark</button><button type="button" aria-pressed="false">Match phone</button></div>'
               '<span class="sm">Asked once on first launch.</span>', "pg")
-    return grp(44, "Which look people get first", "2.1", "Light and dark both ship. This decides which one a new user sees.",
+    return grp(44, "Which look people get first", "2.6", "Light and dark both ship. This decides which one a new user sees.",
                opt("44A", "Match the phone", "Follows the phone's setting. Changeable in Settings.", a, rec=True, note="Nobody is surprised. A phone set to dark at night gets dark.")
                + opt("44B", "Light first", "Always opens in light until someone changes it.", b, note="The brand's main look is the first impression. Dark users must find the switch.")
                + opt("44C", "Ask on first launch", "A short choice before the first screen.", c, note="Respectful, but one more step before anyone sees a plant."))
@@ -820,7 +820,7 @@ PARTS = [
     (15, "Part 2. How things feel when you use them", "Steps 2.6 and 2.10. Decisions 15 to 24: buttons, cards, focus, fields, small controls, menus, dialogs, messages, loading and add to cart.", [d15, d16, d17, d18, d19, d20, d21, d22, d23, d24]),
     (25, "Part 3. Movement across the page", "Step 2.6. Decisions 25 to 28: page changes, content appearing, the header and scrollbars.", [d25, d26, d27, d28]),
     (29, "Part 4. How components and layouts look", "Steps 2.7 and 2.11 to 2.14. Decisions 29 to 41.", [d29, d30, d31, d32, d33, d34, d35, d36, d37, d38, d39, d40, d41]),
-    (42, "Part 5. Rider app and phone apps", "Steps 2.1 and 2.12. Decisions 42 to 45.", [d42, d43, d44, d45]),
+    (42, "Part 5. Rider app and phone apps", "Steps 2.6 and 2.12. Decisions 42 to 45.", [d42, d43, d44, d45]),
 ]
 
 STEP_ROWS = [
