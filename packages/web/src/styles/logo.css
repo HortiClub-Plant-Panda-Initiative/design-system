@@ -1,0 +1,34 @@
+/* ---- Logo wordmark and skip link ---- */
+.np-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--np-size-control);
+  border-radius: var(--np-radius-chip);
+  color: var(--np-fg);
+  font-family: var(--np-font-head);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-weight-extrabold);
+  letter-spacing: var(--np-text-h3-tracking);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.np-logo__accent {
+  color: var(--np-action);
+}
+.np-skip-link {
+  position: absolute;
+  top: var(--np-space-2);
+  left: var(--np-space-2);
+  z-index: var(--np-z-toast);
+  padding: var(--np-space-3) var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  font-weight: var(--np-weight-semibold);
+  transform: translateY(-200%);
+}
+.np-skip-link:focus {
+  transform: none;
+}

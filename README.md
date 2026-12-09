@@ -53,7 +53,7 @@ CI (`.github/workflows/tokens.yml`) runs the build, fails if `site/tokens` is st
 ## Packages and how apps use them (step 2.9)
 Three packages are published to the public npm registry under the organisation scope `@nurserypanda`: `tokens`, `web` and `native`. A release is a version bump: change `version` in all three `package.json` files and merge to `main`. `.github/workflows/publish.yml` then builds, tests, packs each package with pnpm (which turns `workspace:*` into real versions) and publishes the tarballs with npm. Versions already on npm are skipped. (Tags cannot be pushed from Claude's cloud environment, so the workflow does not wait for one.)
 
-Publishing uses npm trusted publishing: GitHub proves to npm which repository and workflow is publishing, so no token is needed. Each package's trusted publisher is set on npmjs.com (package, Settings, Trusted Publisher): organisation `HortiClub-Plant-Panda-Initiative`, repository `design-system`, workflow `publish.yml`. The very first release of each package (0.3.0) used a one-off `NPM_TOKEN` repository secret, because npm only lets a package use trusted publishing once it exists. The workflow still reads that secret as a fallback, and its log says for every package whether it published without a token or fell back. Delete the secret once every package has published without it; it expires on 16 Dec 2026 anyway.
+Publishing uses npm trusted publishing: GitHub proves to npm which repository and workflow is publishing, so no token is needed. Each package's trusted publisher is set on npmjs.com (package, Settings, Trusted Publisher): organisation `HortiClub-Plant-Panda-Initiative`, repository `design-system`, workflow `publish.yml`. The very first release of each package (0.3.0) used a one-off `NPM_TOKEN` repository secret, because npm only lets a package use trusted publishing once it exists. The workflow still reads that secret as a fallback, and its log says for every package whether it published without a token or fell back. Release 0.3.2 published all three packages without a token, so the `NPM_TOKEN` secret can be deleted (it expires on 16 Dec 2026 anyway).
 
 Web app (Next or Vite):
 ```
@@ -72,4 +72,4 @@ Native components so far (step 2.12): Button, IconButton, Text, Heading, Icon, F
 
 Order states, their words and the step rules are one shared file (`tokens/commerce`), so the web and native timelines cannot disagree.
 
-Installing from the registry needs a token that can read packages; see the Notion tracker, step 2.9, for the current state of that.
+The packages are public, so installing them needs no token.

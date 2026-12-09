@@ -44,6 +44,8 @@ export { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "./drawer.js";
 export type { DrawerContentProps } from "./drawer.js";
 export { ToastProvider, useToast } from "./toast.js";
 export type { ToastOptions } from "./toast.js";
+export { Logo, SkipLink } from "./logo.js";
+export type { LogoProps, SkipLinkProps } from "./logo.js";
 export { Heading, Text } from "./typography.js";
 export type { HeadingLevel, HeadingLook, HeadingProps, TextProps, TextTone, TextVariant } from "./typography.js";
 export { Container, Grid, Stack } from "./layout.js";

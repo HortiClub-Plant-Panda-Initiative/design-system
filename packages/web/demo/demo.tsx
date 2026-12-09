@@ -41,6 +41,7 @@ import {
   Input,
   LineChart,
   Link,
+  Logo,
   MapFrame,
   MapMarker,
   CityPicker,
@@ -1396,9 +1397,25 @@ function PasswordThemeDemo() {
   );
 }
 
+function LogoDemo() {
+  return (
+    <>
+      <Row label="Logo: the name in the display face, a link to the home page. The drawing is still open.">
+        <Logo href="#logo" />
+      </Row>
+      <Row label="Skip link: hidden until the keyboard reaches it. Press Tab at the top of the page to see it.">
+        <Text variant="small" tone="muted">The first Tab press on any page shows it in the top left corner.</Text>
+      </Row>
+    </>
+  );
+}
+
 function Demo() {
   return (
     <>
+      <Block id="logo" title="Logo and skip link" note="The wordmark for the header and footer, and the link that lets a keyboard user jump past the header.">
+        <LogoDemo />
+      </Block>
       <Block id="password-theme" title="Password field and theme switch" note="The password key is words, not an icon, so it reads the same in every language setting. The theme switch remembers the choice and starts from the phone's own light or dark setting.">
         <PasswordThemeDemo />
       </Block>
