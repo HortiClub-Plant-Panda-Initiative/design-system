@@ -3,10 +3,11 @@
 //   dist/tailwind.css    Tailwind v4 theme (web)
 //   dist/native.js/.cjs/.d.ts typed theme object (React Native)
 //   dist/format.js/.cjs/.d.ts formatPrice
+//   dist/commerce.js/.cjs/.d.ts discount sum, order states and timeline steps (hand-written in src/commerce.js)
 //   dist/tokens.json     every token with provenance
 //   dist/allowed.json    the allowed vocabulary, read by the design-system check (2.15)
 // A copy of the CSS and JSON also lands in the style-guide site (site/tokens/) so it is served and always current.
-import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, copyFileSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadTokens } from "./lib/tokens.mjs";
@@ -29,6 +30,7 @@ export function build({ outDir = join(PKG, "dist"), siteDir = SITE_TOKENS } = {}
   const tokens = loadTokens();
   const native = emitNative(tokens);
   const fmt = emitFormat(tokens);
+  const commerceJs = readFileSync(join(PKG, "src", "commerce.js"), "utf8");
   const files = {
     "tokens.css": emitCss(tokens),
     "tailwind.css": emitTailwind(tokens),
@@ -38,6 +40,9 @@ export function build({ outDir = join(PKG, "dist"), siteDir = SITE_TOKENS } = {}
     "format.js": fmt.js,
     "format.cjs": toCjs(fmt.js),
     "format.d.ts": fmt.dts,
+    "commerce.js": commerceJs,
+    "commerce.cjs": toCjs(commerceJs),
+    "commerce.d.ts": readFileSync(join(PKG, "src", "commerce.d.ts"), "utf8"),
     "tokens.json": emitTokensJson(tokens),
     "allowed.json": emitAllowed(tokens),
   };

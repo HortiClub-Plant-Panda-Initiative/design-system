@@ -76,6 +76,7 @@ HEAD = """<!doctype html>
     <a href="mascot.html"{c6}>Mascot</a>
     <a href="files.html"{c7}>Files</a>
     <a href="components.html"{c8}>Components</a>
+    <a href="native.html"{c9}>Phone components</a>
     <a href="decisions.html"{c3}>Decisions 1</a>
     <a href="decisions2.html"{c4}>Decisions 2</a>
     <a href="decisions3.html"{c5}>Decisions 3</a>
@@ -93,7 +94,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "", c6=cur if page == "mascot" else "", c7=cur if page == "files" else "", c8=cur if page == "components" else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "", c6=cur if page == "mascot" else "", c7=cur if page == "files" else "", c8=cur if page == "components" else "", c9=cur if page == "native" else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -509,6 +510,20 @@ def build_components():
     h += FOOT
     open(os.path.join(SITE, "components.html"), "w").write(themed(h))
 
+def build_native():
+    h = head("Nursery Panda phone components", "native")
+    h = h.replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="native/demo.css">')
+    h += """<main id="main"><div class="wrap">
+  <div class="head"><h1>Phone components</h1>
+  <p class="lede">These are the real React Native components from the <code>@horticlub-plant-panda-initiative/native</code> package, drawn in your browser by react-native-web. They share the colours, sizes, words and order rules of the web components, so a screen looks the same on a phone and on a computer. Switch Light and Dark above and press the buttons. This page shows layout, colours, roles and labels. Touch feel, vibration, native pull to refresh and the notch are checked on a real phone when the apps are built (Phases 6 to 8).</p></div>
+  <noscript><p class="lede">This page needs JavaScript to show the live components.</p></noscript>
+  <div id="native-root"></div>
+</div></main>
+<script src="native/demo.js" defer></script>
+"""
+    h += FOOT
+    open(os.path.join(SITE, "native.html"), "w").write(themed(h))
+
 def build_decisions():
     h = head("Nursery Panda design decisions, batch 1", "decisions")
     h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
@@ -538,5 +553,5 @@ if __name__ == "__main__":
         for k in lk.WORDMARKS:
             open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
             open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
-    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); build_mascot(); build_files(); build_components()
+    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); build_mascot(); build_files(); build_components(); build_native()
     import shutil; shutil.copy(os.path.join(SITE, "icons", "favicon.ico"), os.path.join(SITE, "favicon.ico")); print("built")

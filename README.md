@@ -64,4 +64,10 @@ import { Button } from "@horticlub-plant-panda-initiative/web";
 ```
 Expo app: wrap the app once in `NpThemeProvider` (light by default, `mode="system"` follows the phone), load `Inter_600SemiBold` and the other Expo font faces named in `tokens/native`, then `import { Button } from "@horticlub-plant-panda-initiative/native"`. The native package ships ES modules and CommonJS, so Metro and Jest need no extra config.
 
+The native package needs these peer packages in the app: `react-native-svg` (mascot, sparkline), `lucide-react-native` (icons), `react-native-safe-area-context` (notch and home bar; wrap the app in its `SafeAreaProvider`). For vibration, wrap the app in `HapticsProvider adapter={expoHaptics(Haptics)}` with `expo-haptics`; without it nothing vibrates. For toasts, wrap the app once in `ToastProvider`.
+
+Native components so far (step 2.12): Button, IconButton, Text, Heading, Icon, Field, Input, Textarea, SearchBar, Checkbox, Radio, RadioTile, Switch, QuantityStepper, Chip, ChipGroup, Badge, Tag, StatusLabel, Avatar, Rating, RatingInput, Skeleton, Spinner, Progress, Divider, Sheet, Dialog, ActionSheet, Toast, Tabs, Accordion, Stack, Row, Screen, ScreenHeader, BottomTabBar, Price, PlantCard, NurseryCard, CartItem, OrderCard, OrderStatusLabel, OrderTimeline, StatCard, Sparkline, Banner, EmptyState, ErrorState, Mascot, MapFrame, MapMarker, AddressPanel. Not in the native package: bar and line charts, data table, header, footer, side menu, breadcrumb and pagination. Those are for computers and are web only. The phone preview page is https://design.nurserypanda.com/native.html.
+
+Order states, their words and the step rules are one shared file (`tokens/commerce`), so the web and native timelines cannot disagree.
+
 Installing from the registry needs a token that can read packages; see the Notion tracker, step 2.9, for the current state of that.

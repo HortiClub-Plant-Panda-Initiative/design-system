@@ -1,0 +1,138 @@
+import { CircleAlert, CircleCheck, CircleQuestionMark, Info, TriangleAlert, WifiOff, X, type LucideIcon } from "lucide-react-native";
+import type { ReactNode } from "react";
+import { View } from "react-native";
+import { SvgXml } from "react-native-svg";
+import { IconButton } from "./controls.js";
+import { size, space, statusColors, sticker, themes } from "./core.js";
+import { Icon } from "./icon.js";
+import { MASCOT_DRAWINGS } from "./mascot-data.js";
+import { Text } from "./text.js";
+import { useNpTheme } from "./theme.js";
+
+export type MascotPose = "happy" | "empty-cart" | "error" | "loading" | "order-done" | "delivering";
+
+export interface MascotProps {
+  pose: MascotPose;
+  /** Height in points. Default is three avatar-large steps. The width follows the drawing. */
+  height?: number | undefined;
+  /** Leave empty when the words beside the mascot say everything. */
+  label?: string | undefined;
+}
+
+/** The panda in one of its six poses. The light or dark drawing is chosen by the theme. */
+export function Mascot({ pose, height = size.avatarLg * 3, label }: MascotProps) {
+  const theme = useNpTheme();
+  const drawing = MASCOT_DRAWINGS[`${pose}-${theme.name}`];
+  if (!drawing) return null;
+  const width = (drawing.width / drawing.height) * height;
+  return (
+    <View {...(label ? { role: "img" as const, "aria-label": label } : { "aria-hidden": true, importantForAccessibility: "no-hide-descendants" as const })}>
+      <SvgXml xml={drawing.xml} width={width} height={height} />
+    </View>
+  );
+}
+
+interface StateText {
+  title: string;
+  description?: string | undefined;
+  /** A button that moves the person on, such as Browse plants. */
+  action?: ReactNode;
+}
+
+export interface EmptyStateProps extends StateText {
+  /** Which pose to show. The empty cart is the default. */
+  pose?: MascotPose | undefined;
+}
+
+/** Nothing here yet (decision 36C): the mascot, one line on what is missing, and the next step. */
+export function EmptyState({ title, description, action, pose = "empty-cart" }: EmptyStateProps) {
+  return (
+    <View style={{ alignItems: "center", gap: space["3"], paddingVertical: space["6"], paddingHorizontal: space["4"] }}>
+      <Mascot pose={pose} />
+      <Text variant="h3" role="heading" aria-level={2} style={{ textAlign: "center" }}>
+        {title}
+      </Text>
+      {description ? (
+        <Text tone="muted" style={{ textAlign: "center" }}>
+          {description}
+        </Text>
+      ) : null}
+      {action ? <View style={{ marginTop: space["2"], alignSelf: "stretch", flexDirection: "row", justifyContent: "center" }}>{action}</View> : null}
+    </View>
+  );
+}
+
+export type ErrorKind = "offline" | "failed" | "not-found";
+
+const ERROR_PRESETS: Record<ErrorKind, { icon: LucideIcon; title: string; description: string }> = {
+  offline: { icon: WifiOff, title: "You are offline", description: "Check your connection and try again." },
+  failed: { icon: CircleAlert, title: "This did not load", description: "The problem is on our side. Try again in a moment." },
+  "not-found": { icon: CircleQuestionMark, title: "We could not find that page", description: "It may have moved. Go back to the home page." },
+};
+
+export interface ErrorStateProps extends Partial<StateText> {
+  /** A ready-made icon and wording. Anything you pass as title or description replaces the preset. */
+  kind?: ErrorKind | undefined;
+  icon?: LucideIcon | undefined;
+}
+
+/** Something went wrong (decision 36C): a small icon and plain words, never the mascot, so it never looks like the panda caused it. */
+export function ErrorState({ kind = "failed", title, description, icon, action }: ErrorStateProps) {
+  const preset = ERROR_PRESETS[kind];
+  const theme = useNpTheme();
+  return (
+    <View role="alert" style={{ alignItems: "center", gap: space["3"], paddingVertical: space["6"], paddingHorizontal: space["4"] }}>
+      <View style={{ width: size.avatarLg, height: size.avatarLg, alignItems: "center", justifyContent: "center", ...sticker(theme.name, { radius: "round", shadow: "sm", fill: "surface2" }) }}>
+        <Icon icon={icon ?? preset.icon} size="lg" />
+      </View>
+      <Text variant="h3" role="heading" aria-level={2} style={{ textAlign: "center" }}>
+        {title ?? preset.title}
+      </Text>
+      <Text tone="muted" style={{ textAlign: "center" }}>
+        {description ?? preset.description}
+      </Text>
+      {action ? <View style={{ marginTop: space["2"], alignSelf: "stretch", flexDirection: "row", justifyContent: "center" }}>{action}</View> : null}
+    </View>
+  );
+}
+
+export type BannerTone = "info" | "success" | "warning" | "danger";
+const BANNER_ICON: Record<BannerTone, LucideIcon> = { info: Info, success: CircleCheck, warning: TriangleAlert, danger: CircleAlert };
+
+export interface BannerProps {
+  tone?: BannerTone | undefined;
+  /** The short headline, for example "Delivery is slower today". */
+  title?: string | undefined;
+  /** One or two lines that say what to do or what to expect. */
+  children?: ReactNode;
+  /** A button under the text. */
+  action?: ReactNode;
+  /** Adds a close key. Leave out for a banner that must stay. */
+  onDismiss?: (() => void) | undefined;
+  dismissLabel?: string | undefined;
+}
+
+/** A message that sits in the screen. Icon and words always carry the meaning. Danger interrupts screen readers; the rest wait their turn. */
+export function Banner({ tone = "info", title, children, action, onDismiss, dismissLabel = "Dismiss" }: BannerProps) {
+  const theme = useNpTheme();
+  const { tint } = statusColors(theme.name, tone);
+  const c = themes[theme.name].colors;
+  return (
+    <View
+      role={tone === "danger" ? "alert" : "status"}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: space["3"], padding: space["4"], ...sticker(theme.name, { radius: "card", shadow: "none" }), backgroundColor: tint }}
+    >
+      <Icon icon={BANNER_ICON[tone]} />
+      <View style={{ flex: 1, gap: space["1"] }}>
+        {title ? <Text variant="label">{title}</Text> : null}
+        {typeof children === "string" ? <Text variant="small">{children}</Text> : children}
+        {action ? <View style={{ marginTop: space["2"] }}>{action}</View> : null}
+      </View>
+      {onDismiss ? (
+        <IconButton label={dismissLabel} variant="secondary" onPress={onDismiss} style={{ width: size.controlSmall, height: size.controlSmall, backgroundColor: c.surface }}>
+          <Icon icon={X} size="sm" />
+        </IconButton>
+      ) : null}
+    </View>
+  );
+}

@@ -1,0 +1,46 @@
+// Pure rules that every app shares: the words and tone of each order state, how far an order has got, and the discount sum.
+// Web and native both import this module, so a label or a step can only change in one place.
+
+/** Whole-number discount, for example 20 for 20% off. 0 when there is no discount. */
+export function discountPercent(original, amount) {
+  if (!original || original <= amount) return 0;
+  return Math.round(((original - amount) / original) * 100);
+}
+
+/** The four steps of a delivery, in order. A cancelled order is not a step: it ends the flow. */
+export const ORDER_FLOW = ["placed", "packing", "on-the-way", "delivered"];
+
+/** The word and tone of each order state (decision 32B). Icons are drawn by each platform's own icon set. */
+export const ORDER_STATUS_META = {
+  placed: { label: "Placed", tone: "neutral" },
+  packing: { label: "Packing", tone: "warning" },
+  "on-the-way": { label: "On the way", tone: "info" },
+  delivered: { label: "Delivered", tone: "success" },
+  cancelled: { label: "Cancelled", tone: "danger" },
+};
+
+/** What each step of the timeline is called (decision 33A). */
+export const ORDER_STEP_LABEL = {
+  placed: "Order placed",
+  packing: "Packed",
+  "on-the-way": "On the way",
+  delivered: "Delivered",
+};
+
+/**
+ * Which steps to draw and how far the order has got. A cancelled order shows only the steps it got through
+ * (placed, plus any step that has a time), then Cancelled.
+ */
+export function timelineSteps(status, times) {
+  const cancelled = status === "cancelled";
+  const steps = cancelled ? ORDER_FLOW.filter((step) => step === "placed" || (times && times[step])) : ORDER_FLOW;
+  const reached = cancelled ? steps.length : ORDER_FLOW.indexOf(status);
+  return { steps, reached, cancelled };
+}
+
+/** done, now or next for the step at an index. A delivered order has no step that is still now. */
+export function stepState(index, reached, status) {
+  if (index < reached) return "done";
+  if (index === reached) return status === "delivered" ? "done" : "now";
+  return "next";
+}

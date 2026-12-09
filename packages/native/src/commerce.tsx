@@ -1,0 +1,448 @@
+import { discountPercent, ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@horticlub-plant-panda-initiative/tokens/commerce";
+import { formatPrice } from "@horticlub-plant-panda-initiative/tokens/format";
+import { Check, ChevronDown, ChevronUp, CircleCheck, Clock, House, MapPin, Minus, Package, ShoppingBag, Sprout, Trash, Truck, X, type LucideIcon } from "lucide-react-native";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Image, View, type StyleProp, type ViewStyle } from "react-native";
+import { Button } from "./button.js";
+import { ChipGroup, ChipGroupItem, IconButton, QuantityStepper } from "./controls.js";
+import { border, radius, size, space, sticker, themes } from "./core.js";
+import { Rating, StatusLabel, Tag } from "./display.js";
+import { Icon } from "./icon.js";
+import { PressableScale } from "./press.js";
+import { Text } from "./text.js";
+import { useNpTheme } from "./theme.js";
+
+export { discountPercent };
+export type { OrderStatus };
+
+/* ---------------------------------------------------------------- Price */
+
+export interface PriceProps {
+  amount: number;
+  /** The price before the discount. Shown struck through. */
+  original?: number | undefined;
+  size?: "default" | "large" | undefined;
+}
+
+/** "PKR 1,200" (decision 13C), with the old price struck through when there is a discount. */
+export function Price({ amount, original, size: s = "default" }: PriceProps) {
+  const was = original !== undefined && original > amount;
+  const spoken = was ? `${formatPrice(amount)}, was ${formatPrice(original)}` : formatPrice(amount);
+  return (
+    <View accessible role="group" aria-label={spoken} style={{ flexDirection: "row", alignItems: "baseline", gap: space["2"], flexWrap: "wrap" }}>
+      <Text variant={s === "large" ? "h2" : "label"} aria-hidden>
+        {formatPrice(amount)}
+      </Text>
+      {was ? (
+        <Text variant="small" tone="subtle" aria-hidden style={{ textDecorationLine: "line-through" }}>
+          {formatPrice(original)}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+/* ---------------------------------------------------------------- Photo helper */
+
+function Photo({ uri, label, ratio }: { uri?: string | undefined; label?: string | undefined; ratio: number }) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  return (
+    <View style={{ aspectRatio: ratio, backgroundColor: c.surface2, borderBottomWidth: border.sticker, borderBottomColor: c.border }}>
+      {uri ? <Image source={{ uri }} accessibilityLabel={label ?? ""} accessibilityIgnoresInvertColors resizeMode="cover" style={{ width: "100%", height: "100%" }} /> : null}
+    </View>
+  );
+}
+
+const CARD_RATIO = 4 / 3;
+const WIDE_RATIO = 16 / 9;
+
+function cardStyle(theme: ReturnType<typeof useNpTheme>["name"]): ViewStyle {
+  return { overflow: "hidden", ...sticker(theme, { radius: "card", shadow: "md" }) };
+}
+
+/* ---------------------------------------------------------------- PlantCard */
+
+export interface PlantVariant {
+  /** Stable id, for example "6in". */
+  value: string;
+  /** What the chip says, for example "6 in". */
+  label: string;
+  price: number;
+  /** Price before the discount. */
+  originalPrice?: number | undefined;
+  outOfStock?: boolean | undefined;
+}
+
+export interface PlantCardProps {
+  name: string;
+  /** Opens the plant's screen. The size chips and the Add button work on their own. */
+  onPress?: (() => void) | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  /** Care facts such as "Pet friendly". */
+  tags?: string[] | undefined;
+  /** One or more sizes. With one, the size chips are hidden. */
+  variants: PlantVariant[];
+  defaultVariant?: string | undefined;
+  onVariantChange?: ((value: string) => void) | undefined;
+  /** Called with the chosen variant value when the person presses Add to cart. */
+  onAdd: (variant: string) => void;
+  labels?: { add?: string; added?: string; outOfStock?: string; size?: string } | undefined;
+  style?: StyleProp<ViewStyle>;
+}
+
+const ADDED_MS = 2000;
+
+/** Decision 30D: the size picker is part of the card, so a plant goes in the cart from the grid. Add to cart turns into Added for two seconds. */
+export function PlantCard({ name, onPress, image, imageAlt, tags, variants, defaultVariant, onVariantChange, onAdd, labels, style }: PlantCardProps) {
+  const theme = useNpTheme();
+  const text = { add: "Add to cart", added: "Added", outOfStock: "Out of stock", size: "Size", ...labels };
+  const [chosen, setChosen] = useState(defaultVariant ?? variants.find((v) => !v.outOfStock)?.value ?? variants[0]?.value ?? "");
+  const [justAdded, setJustAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const variant = variants.find((v) => v.value === chosen) ?? variants[0];
+  if (!variant) return null;
+  const off = discountPercent(variant.originalPrice, variant.price);
+  return (
+    <View style={[cardStyle(theme.name), style]}>
+      <PressableScale scale="none" role="link" aria-label={name} disabled={!onPress} onPress={onPress}>
+        <Photo uri={image} label={imageAlt ?? name} ratio={CARD_RATIO} />
+        <View style={{ padding: space["4"], gap: space["2"] }}>
+          <Text variant="h3" role="heading" aria-level={3}>
+            {name}
+          </Text>
+          {tags?.length ? (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space["2"] }}>
+              {tags.map((t) => (
+                <Tag key={t}>{t}</Tag>
+              ))}
+            </View>
+          ) : null}
+        </View>
+      </PressableScale>
+      <View style={{ paddingHorizontal: space["4"], paddingBottom: space["4"], gap: space["3"] }}>
+        {variants.length > 1 ? (
+          <ChipGroup
+            label={text.size}
+            value={chosen}
+            onValueChange={(v) => {
+              if (!v) return;
+              setChosen(v);
+              onVariantChange?.(v);
+            }}
+          >
+            {variants.map((v) => (
+              <ChipGroupItem key={v.value} value={v.value} disabled={v.outOfStock}>
+                {v.label}
+              </ChipGroupItem>
+            ))}
+          </ChipGroup>
+        ) : null}
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["2"] }}>
+          <Price amount={variant.price} original={variant.originalPrice} />
+          {off > 0 ? <Tag tone="warm">{`${off}% off`}</Tag> : null}
+        </View>
+        <Button
+          block
+          variant={justAdded ? "secondary" : "primary"}
+          disabled={variant.outOfStock}
+          onPress={() => {
+            onAdd(variant.value);
+            setJustAdded(true);
+            clearTimeout(timer.current);
+            timer.current = setTimeout(() => setJustAdded(false), ADDED_MS);
+          }}
+          aria-live="polite"
+        >
+          {variant.outOfStock ? text.outOfStock : justAdded ? <AddedLabel label={text.added} /> : text.add}
+        </Button>
+      </View>
+    </View>
+  );
+}
+
+function AddedLabel({ label }: { label: string }) {
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: space["2"] }}>
+      <Icon icon={Sprout} />
+      <Text variant="label">{label}</Text>
+    </View>
+  );
+}
+
+/* ---------------------------------------------------------------- NurseryCard */
+
+export interface NurseryCardProps {
+  name: string;
+  onPress?: (() => void) | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  /** Neighbourhood, never a full address. */
+  area: string;
+  distanceKm: number;
+  etaMinutes: number;
+  rating?: number | undefined;
+  reviewCount?: number | undefined;
+  closed?: boolean | undefined;
+  closedLabel?: string | undefined;
+  style?: StyleProp<ViewStyle>;
+}
+
+/** Decision 29A: the photo leads. Rating, area, distance and delivery time are what customers use to choose a nursery. */
+export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", style }: NurseryCardProps) {
+  const theme = useNpTheme();
+  const km = `${distanceKm.toFixed(1)} km`;
+  return (
+    <PressableScale scale="default" role="link" aria-label={`${name}, ${area}, ${km}, ${etaMinutes} minutes${closed ? `, ${closedLabel}` : ""}`} disabled={!onPress} onPress={onPress} style={[cardStyle(theme.name), style]}>
+      <Photo uri={image} label={imageAlt ?? name} ratio={WIDE_RATIO} />
+      <View style={{ padding: space["4"], gap: space["2"] }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["2"] }}>
+          <Text variant="h3" role="heading" aria-level={3} style={{ flex: 1 }}>
+            {name}
+          </Text>
+          {closed ? <Tag>{closedLabel}</Tag> : null}
+        </View>
+        {rating !== undefined ? <Rating value={rating} size="sm" {...(reviewCount !== undefined ? { count: reviewCount } : {})} /> : null}
+        <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: space["3"] }}>
+          <Meta icon={MapPin} text={`${area}, ${km}`} />
+          <Meta icon={Clock} text={`${etaMinutes} min`} />
+        </View>
+      </View>
+    </PressableScale>
+  );
+}
+
+function Meta({ icon, text }: { icon: LucideIcon; text: string }) {
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: space["1"] }}>
+      <Icon icon={icon} size="sm" tone="muted" />
+      <Text variant="small" tone="muted">
+        {text}
+      </Text>
+    </View>
+  );
+}
+
+/* ---------------------------------------------------------------- CartItem */
+
+export interface CartItemProps {
+  name: string;
+  /** For example "6 in". */
+  variant?: string | undefined;
+  image?: string | undefined;
+  unitPrice: number;
+  quantity: number;
+  onQuantityChange: (quantity: number) => void;
+  onRemove: () => void;
+  max?: number | undefined;
+  removeLabel?: string | undefined;
+  onPress?: (() => void) | undefined;
+}
+
+/** One line of the cart: photo, name and size, stepper and line price. The stepper never goes below 1; the bin key removes the line. */
+export function CartItem({ name, variant, image, unitPrice, quantity, onQuantityChange, onRemove, max, removeLabel, onPress }: CartItemProps) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  return (
+    <View style={{ flexDirection: "row", gap: space["3"], padding: space["3"], ...sticker(theme.name, { radius: "card", shadow: "sm" }) }}>
+      <PressableScale scale="none" role="link" aria-label={name} disabled={!onPress} onPress={onPress} style={{ width: size.avatarLg * 1.5, height: size.avatarLg * 1.5, overflow: "hidden", borderRadius: radius.control, borderWidth: border.sticker, borderColor: c.border, backgroundColor: c.surface2 }}>
+        {image ? <Image source={{ uri: image }} accessibilityLabel="" resizeMode="cover" style={{ width: "100%", height: "100%" }} /> : null}
+      </PressableScale>
+      <View style={{ flex: 1, gap: space["2"] }}>
+        <View style={{ flexDirection: "row", alignItems: "flex-start", gap: space["2"] }}>
+          <View style={{ flex: 1 }}>
+            <Text variant="label" numberOfLines={2}>
+              {name}
+            </Text>
+            {variant ? (
+              <Text variant="small" tone="muted">
+                {variant}
+              </Text>
+            ) : null}
+          </View>
+          <IconButton label={removeLabel ?? `Remove ${name} from cart`} variant="ghost" onPress={onRemove}>
+            <Icon icon={Trash} />
+          </IconButton>
+        </View>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: space["2"], rowGap: space["2"] }}>
+          <QuantityStepper value={quantity} onValueChange={onQuantityChange} min={1} {...(max !== undefined ? { max } : {})} label={name} />
+          <View style={{ alignItems: "flex-end", marginLeft: "auto" }}>
+            <Price amount={unitPrice * quantity} />
+            {quantity > 1 ? (
+              <Text variant="caption" tone="muted">{`${formatPrice(unitPrice)} each`}</Text>
+            ) : null}
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+/* ---------------------------------------------------------------- Orders */
+
+const STATUS_ICON: Record<OrderStatus, LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: CircleCheck, cancelled: X };
+
+/** The sticker label for an order state (decision 32B). The words and tones come from the shared rules. */
+export function OrderStatusLabel({ status }: { status: OrderStatus }) {
+  const info = ORDER_STATUS_META[status];
+  return (
+    <StatusLabel tone={info.tone} icon={STATUS_ICON[status]}>
+      {info.label}
+    </StatusLabel>
+  );
+}
+
+export interface OrderCardProps {
+  orderNumber: string;
+  nurseryName: string;
+  /** Already formatted for the person, for example "9 Dec, 2:10 pm". */
+  placedAt: string;
+  status: OrderStatus;
+  /** For example "2 plants and 1 pot". */
+  itemsSummary: string;
+  total: number;
+  onPress?: (() => void) | undefined;
+  /** Buttons at the bottom, such as Track order or Order again. */
+  actions?: ReactNode;
+  style?: StyleProp<ViewStyle>;
+}
+
+/** One order in a list: number, nursery, when, state, what is in it, and the total. */
+export function OrderCard({ orderNumber, nurseryName, placedAt, status, itemsSummary, total, onPress, actions, style }: OrderCardProps) {
+  const theme = useNpTheme();
+  return (
+    <View style={[{ padding: space["4"], gap: space["2"], ...sticker(theme.name, { radius: "card", shadow: "md" }) }, style]}>
+      <PressableScale scale="none" role="link" aria-label={`${nurseryName}, order ${orderNumber}, ${ORDER_STATUS_META[status].label}`} disabled={!onPress} onPress={onPress} style={{ gap: space["2"] }}>
+        <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: space["2"] }}>
+          <Text variant="h3" role="heading" aria-level={3} style={{ flex: 1 }}>
+            {nurseryName}
+          </Text>
+          <OrderStatusLabel status={status} />
+        </View>
+        <Text variant="small" tone="muted">{`Order ${orderNumber}, ${placedAt}`}</Text>
+        <Text>{itemsSummary}</Text>
+      </PressableScale>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["3"], flexWrap: "wrap", marginTop: space["1"] }}>
+        <Price amount={total} />
+        {actions ? <View style={{ flexDirection: "row", gap: space["2"] }}>{actions}</View> : null}
+      </View>
+    </View>
+  );
+}
+
+const STEP_ICON: Record<(typeof ORDER_FLOW)[number], LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: House };
+
+export interface OrderTimelineProps {
+  status: OrderStatus;
+  /** Time for each step that has happened, for example { placed: "2:10 pm" }. */
+  times?: Partial<Record<OrderStatus, string>> | undefined;
+  /** A line under a step, for example the rider's estimate under On the way. */
+  details?: Partial<Record<OrderStatus, string>> | undefined;
+  /** "vertical" lists every step with its time (33A). "bar" is the short four-step version for inside a card (33B). */
+  layout?: "vertical" | "bar" | undefined;
+  /** Name for screen readers. */
+  label?: string | undefined;
+}
+
+/** How far an order has got (decision 33). The state is written in words as well as shown, so colour never works alone. */
+export function OrderTimeline({ status, times, details, layout = "vertical", label = "Order progress" }: OrderTimelineProps) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  const { steps, reached, cancelled } = timelineSteps(status, times);
+  const dot = layout === "bar" ? size.badge : size.avatar - space["2"];
+  const rows = steps.map((step, i) => ({ key: step, label: ORDER_STEP_LABEL[step], state: stepState(i, reached, status), icon: STEP_ICON[step], time: times?.[step], detail: details?.[step] }));
+  const items = cancelled ? [...rows, { key: "cancelled", label: ORDER_STATUS_META.cancelled.label, state: "cancelled" as const, icon: X, time: times?.cancelled, detail: details?.cancelled }] : rows;
+  const bar = layout === "bar";
+  return (
+    <View role="list" aria-label={label} style={{ flexDirection: bar ? "row" : "column", gap: bar ? space["1"] : 0 }}>
+      {items.map((it, i) => {
+        const last = i === items.length - 1;
+        const fill = it.state === "done" ? c.action : it.state === "now" ? c.accent : it.state === "cancelled" ? c.dangerTint : c.surface;
+        const ink = it.state === "done" ? c.onAction : it.state === "cancelled" ? c.danger : c.fg;
+        const Glyph = it.state === "done" && !bar ? Check : it.icon;
+        const spoken = it.state === "done" ? "Done" : it.state === "now" ? "Now" : it.state === "cancelled" ? "" : "Next";
+        return (
+          <View
+            key={it.key}
+            role="listitem"
+            accessible
+            accessibilityLabel={[it.label, spoken, it.time, it.detail].filter(Boolean).join(", ")}
+            style={bar ? { flex: 1, alignItems: "center", gap: space["1"] } : { flexDirection: "row", gap: space["3"] }}
+          >
+            <View style={{ alignItems: "center" }}>
+              <View style={{ width: dot, height: dot, alignItems: "center", justifyContent: "center", ...sticker(theme.name, { radius: "round", shadow: "none", fill: "surface" }), backgroundColor: fill, borderStyle: it.state === "next" ? "dashed" : "solid" }}>
+                <Glyph size={size.iconSm} color={ink} strokeWidth={border.sticker} />
+              </View>
+              {!bar && !last ? <View style={{ width: border.sticker, flex: 1, minHeight: space["4"], backgroundColor: it.state === "done" ? c.action : c.line }} /> : null}
+            </View>
+            <View style={bar ? { alignItems: "center" } : { flex: 1, paddingBottom: last ? 0 : space["4"], paddingTop: space["1"] }}>
+              <Text variant={bar ? "caption" : "label"} tone={it.state === "next" ? "muted" : "default"} style={bar ? { textAlign: "center" } : undefined}>
+                {it.label}
+              </Text>
+              {!bar && it.time ? <Text variant="small" tone="muted">{it.time}</Text> : null}
+              {!bar && it.detail ? <Text variant="small" tone="muted">{it.detail}</Text> : null}
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+/* ---------------------------------------------------------------- StatCard */
+
+export interface StatCardProps {
+  /** What is measured, for example "Orders today". */
+  label: string;
+  /** The number, already formatted. */
+  value: string;
+  /** How it changed. The arrow and the words carry it, so colour never works alone. */
+  delta?: { value: string; direction: "up" | "down" | "flat"; comparedTo?: string | undefined; goodDirection?: "up" | "down" | undefined } | undefined;
+  icon?: LucideIcon | undefined;
+  /** A small chart, such as a Sparkline. */
+  chart?: ReactNode;
+}
+
+/** One number that matters, with how it moved. */
+export function StatCard({ label, value, delta, icon, chart }: StatCardProps) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  const good = delta && delta.direction !== "flat" ? delta.direction === (delta.goodDirection ?? "up") : undefined;
+  const spoken = delta ? `${delta.direction === "flat" ? "No change" : delta.direction === "up" ? "Up" : "Down"} ${delta.value}${delta.comparedTo ? ` ${delta.comparedTo}` : ""}` : "";
+  const deltaColor = good === undefined ? c.fgMuted : good ? c.success : c.danger;
+  return (
+    <View style={{ gap: space["2"], padding: space["4"], ...sticker(theme.name, { radius: "card", shadow: "md" }) }}>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["3"] }}>
+        <Text variant="labelSm" tone="muted" style={{ flex: 1 }}>
+          {label}
+        </Text>
+        {icon ? (
+          <View style={{ width: size.badge, height: size.badge, alignItems: "center", justifyContent: "center", borderRadius: radius.control, backgroundColor: c.tint }}>
+            <Icon icon={icon} size="sm" />
+          </View>
+        ) : null}
+      </View>
+      <Text variant="h2">
+        {value}
+      </Text>
+      {delta ? (
+        <View accessible role="group" aria-label={spoken} style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: space["2"] }}>
+          <View style={{ flexDirection: "row", alignItems: "center" }} aria-hidden>
+            {delta.direction === "flat" ? <Minus size={size.iconSm} color={deltaColor} strokeWidth={border.sticker} /> : delta.direction === "up" ? <ChevronUp size={size.iconSm} color={deltaColor} strokeWidth={border.sticker} /> : <ChevronDown size={size.iconSm} color={deltaColor} strokeWidth={border.sticker} />}
+            <Text variant="label" style={{ color: deltaColor }}>
+              {delta.value}
+            </Text>
+          </View>
+          {delta.comparedTo ? (
+            <Text variant="small" tone="muted" aria-hidden>
+              {delta.comparedTo}
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
+      {chart ? <View style={{ marginTop: space["1"] }}>{chart}</View> : null}
+    </View>
+  );
+}

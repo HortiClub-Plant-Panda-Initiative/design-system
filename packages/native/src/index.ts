@@ -5,3 +5,30 @@ export type { ButtonSize, ButtonStyleInput, ButtonStyles, ButtonVariant } from "
 export { NpThemeProvider, useNpTheme } from "./theme.js";
 export type { ThemeMode } from "./theme.js";
 export { useReducedMotion } from "./reduced-motion.js";
+
+export { HapticsProvider, expoHaptics, useHaptics } from "./haptics.js";
+export type { ExpoHapticsModule, HapticsAdapter } from "./haptics.js";
+export { PressableScale } from "./press.js";
+export type { PressableScaleProps } from "./press.js";
+export { Heading, Text } from "./text.js";
+export type { HeadingProps, TextProps } from "./text.js";
+export { Icon } from "./icon.js";
+export type { IconProps, IconSize } from "./icon.js";
+
+export { Checkbox, Chip, ChipGroup, ChipGroupItem, Field, IconButton, Input, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea } from "./controls.js";
+export type { CheckboxProps, ChipGroupMultipleProps, ChipGroupProps, ChipGroupSingleProps, ChipGroupItemProps, ChipProps, FieldProps, IconButtonProps, InputProps, QuantityStepperProps, RadioGroupProps, RadioProps, RadioTileProps, SearchBarProps, SwitchProps } from "./controls.js";
+export { Avatar, Badge, Divider, Progress, Rating, RatingInput, Skeleton, Spinner, StatusLabel, Tag, initialsOf } from "./display.js";
+export type { AvatarProps, BadgeProps, ProgressProps, RatingInputProps, RatingProps, SkeletonProps, SpinnerProps, StatusLabelProps, TagProps } from "./display.js";
+export { Accordion, ActionSheet, Dialog, Sheet, Tabs, ToastProvider, useToast } from "./overlay.js";
+export type { AccordionItem, AccordionProps, ActionSheetAction, ActionSheetProps, DialogProps, SheetProps, TabItem, TabsProps, ToastOptions, ToastProviderProps } from "./overlay.js";
+export { BottomTabBar, Row, Screen, ScreenHeader, Stack, usePullToRefresh } from "./shell.js";
+export type { BottomTabBarProps, PullToRefreshOptions, RowProps, ScreenHeaderProps, ScreenProps, StackProps, TabBarItem } from "./shell.js";
+
+export { CartItem, NurseryCard, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, StatCard, discountPercent } from "./commerce.js";
+export type { CartItemProps, NurseryCardProps, OrderCardProps, OrderStatus, OrderTimelineProps, PlantCardProps, PlantVariant, PriceProps, StatCardProps } from "./commerce.js";
+export { Banner, EmptyState, ErrorState, Mascot } from "./feedback.js";
+export type { BannerProps, BannerTone, EmptyStateProps, ErrorKind, ErrorStateProps, MascotPose, MascotProps } from "./feedback.js";
+export { AddressPanel, MapFrame, MapMarker } from "./map.js";
+export type { AddressPanelProps, MapFrameProps, MapMarkerProps, MarkerKind } from "./map.js";
+export { Sparkline } from "./spark.js";
+export type { SparklineProps } from "./spark.js";

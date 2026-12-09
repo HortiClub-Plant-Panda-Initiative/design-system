@@ -1,0 +1,28 @@
+/* The phone components use the font names the apps load (Expo font packages). In the browser the same names point at the site's own font files. */
+@font-face {
+  font-family: "BricolageGrotesque_700Bold";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BricolageGrotesque_800ExtraBold";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter_400Regular";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter_600SemiBold";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+#native-root {
+  padding: var(--np-space-6) 0;
+}

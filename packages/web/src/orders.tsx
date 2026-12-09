@@ -1,10 +1,11 @@
+import { ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@horticlub-plant-panda-initiative/tokens/commerce";
 import { Check, CircleCheck, House, Package, ShoppingBag, Truck, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { StatusLabel, type StatusTone } from "./badge.js";
 import { cx } from "./cx.js";
 import { Price } from "./price.js";
 
-export type OrderStatus = "placed" | "packing" | "on-the-way" | "delivered" | "cancelled";
+export type { OrderStatus };
 
 export interface OrderStatusInfo {
   label: string;
@@ -13,13 +14,11 @@ export interface OrderStatusInfo {
 }
 
 /** The words, colour and icon of each order state. Every app reads them from here so they never drift apart. */
-export const ORDER_STATUS: Record<OrderStatus, OrderStatusInfo> = {
-  placed: { label: "Placed", tone: "neutral", icon: ShoppingBag },
-  packing: { label: "Packing", tone: "warning", icon: Package },
-  "on-the-way": { label: "On the way", tone: "info", icon: Truck },
-  delivered: { label: "Delivered", tone: "success", icon: CircleCheck },
-  cancelled: { label: "Cancelled", tone: "danger", icon: X },
-};
+const STATUS_ICON: Record<OrderStatus, LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: CircleCheck, cancelled: X };
+
+export const ORDER_STATUS = Object.fromEntries(
+  (Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((k) => [k, { ...ORDER_STATUS_META[k], icon: STATUS_ICON[k] }]),
+) as Record<OrderStatus, OrderStatusInfo>;
 
 /** The sticker label for an order state (decision 32B). */
 export function OrderStatusLabel({ status, className }: { status: OrderStatus; className?: string | undefined }) {
@@ -77,9 +76,7 @@ export function OrderCard({ orderNumber, nurseryName, placedAt, status, itemsSum
   );
 }
 
-const FLOW: Exclude<OrderStatus, "cancelled">[] = ["placed", "packing", "on-the-way", "delivered"];
-const STEP_ICON: Record<(typeof FLOW)[number], LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: House };
-const STEP_LABEL: Record<(typeof FLOW)[number], string> = { placed: "Order placed", packing: "Packed", "on-the-way": "On the way", delivered: "Delivered" };
+const STEP_ICON: Record<(typeof ORDER_FLOW)[number], LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: House };
 
 export interface OrderTimelineProps {
   status: OrderStatus;
@@ -96,14 +93,11 @@ export interface OrderTimelineProps {
 
 /** How far an order has got (decision 33). The state is written in words as well as shown, so colour never works alone. */
 export function OrderTimeline({ status, times, details, layout = "vertical", label = "Order progress", className }: OrderTimelineProps) {
-  const cancelled = status === "cancelled";
-  // A cancelled order shows only the steps it got through (the ones with a time), then Cancelled.
-  const steps = cancelled ? FLOW.filter((step) => step === "placed" || times?.[step]) : FLOW;
-  const reached = cancelled ? steps.length : FLOW.indexOf(status as (typeof FLOW)[number]);
+  const { steps, reached, cancelled } = timelineSteps(status, times);
   return (
     <ol aria-label={label} className={cx("np-timeline", layout === "bar" && "np-timeline--bar", className)}>
       {steps.map((step, i) => {
-        const state = i < reached ? "done" : i === reached ? (status === "delivered" ? "done" : "now") : "next";
+        const state = stepState(i, reached, status);
         const Icon = STEP_ICON[step];
         const spoken = state === "done" ? "Done" : state === "now" ? "Now" : "Next";
         return (
@@ -111,7 +105,7 @@ export function OrderTimeline({ status, times, details, layout = "vertical", lab
             <span className="np-timeline__dot">{state === "done" && layout === "vertical" ? <Check aria-hidden="true" /> : <Icon aria-hidden="true" />}</span>
             <span className="np-timeline__text">
               <span className="np-timeline__label">
-                {STEP_LABEL[step]}
+                {ORDER_STEP_LABEL[step]}
                 <span className="np-sr-only">, {spoken}</span>
               </span>
               {times?.[step] && layout === "vertical" ? <span className="np-timeline__time">{times[step]}</span> : null}

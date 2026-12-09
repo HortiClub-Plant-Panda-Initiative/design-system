@@ -22,6 +22,12 @@
       "require": "./dist/format.cjs",
       "default": "./dist/format.js"
     },
+    "./commerce": {
+      "types": "./dist/commerce.d.ts",
+      "import": "./dist/commerce.js",
+      "require": "./dist/commerce.cjs",
+      "default": "./dist/commerce.js"
+    },
     "./tokens.json": "./dist/tokens.json",
     "./allowed.json": "./dist/allowed.json"
   },
