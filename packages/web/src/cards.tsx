@@ -1,0 +1,249 @@
+import { Check, Clock, Leaf, MapPin, Sprout, Store, Trash2 } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Button, IconButton } from "./button.js";
+import { ChipGroup, ChipGroupItem } from "./chip.js";
+import { cx } from "./cx.js";
+import { discountPercent, Price } from "./price.js";
+import { Rating } from "./rating.js";
+import { QuantityStepper } from "./stepper.js";
+import { Tag } from "./badge.js";
+
+interface PhotoProps {
+  src?: string | undefined;
+  /** Leave empty when the name beside the photo already says what it shows. */
+  alt?: string | undefined;
+  fallback: ReactNode;
+  ratio: "square" | "wide";
+  children?: ReactNode;
+}
+
+/** The photo area of a card. With no photo it shows a tinted block and an icon. */
+function Photo({ src, alt = "", fallback, ratio, children }: PhotoProps) {
+  return (
+    <div className={cx("np-photo", `np-photo--${ratio}`)}>
+      {src ? <img className="np-photo__img" src={src} alt={alt} loading="lazy" /> : <span className="np-photo__empty">{fallback}</span>}
+      {children}
+    </div>
+  );
+}
+
+export interface PlantVariant {
+  /** Stable id, for example "6in". */
+  value: string;
+  /** What the chip says, for example "6 in". */
+  label: string;
+  price: number;
+  /** Price before the discount. */
+  originalPrice?: number | undefined;
+  outOfStock?: boolean | undefined;
+}
+
+export interface PlantCardProps {
+  name: string;
+  /** The page for this plant. The whole card opens it, except the size chips and the Add button. */
+  href?: string | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  /** Care facts such as "Pet friendly". */
+  tags?: string[] | undefined;
+  /** One or more sizes. With one, the size chips are hidden. */
+  variants: PlantVariant[];
+  defaultVariant?: string | undefined;
+  onVariantChange?: ((value: string) => void) | undefined;
+  /** Called with the chosen variant value when the person presses Add to cart. */
+  onAdd: (variant: string) => void;
+  labels?: { add?: string; added?: string; outOfStock?: string; size?: string; addedAnnouncement?: string };
+  className?: string | undefined;
+}
+
+const ADDED_MS = 2000;
+
+/** The plant card with the size picker built in (decision 30D): photo, discount, care tags, price, sizes, Add to cart. */
+export function PlantCard({ name, href, image, imageAlt, tags, variants, defaultVariant, onVariantChange, onAdd, labels, className }: PlantCardProps) {
+  const first = variants.find((v) => !v.outOfStock) ?? variants[0];
+  const [chosen, setChosen] = useState(defaultVariant ?? first?.value ?? "");
+  const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const variant = variants.find((v) => v.value === chosen) ?? first;
+  if (!variant) return null;
+  const off = discountPercent(variant.originalPrice, variant.price);
+  const text = { add: "Add to cart", added: "Added", outOfStock: "Out of stock", size: "Size", addedAnnouncement: `${name} added to cart`, ...labels };
+
+  const add = () => {
+    onAdd(variant.value);
+    setAdded(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), ADDED_MS);
+  };
+
+  const title = href ? (
+    <a className="np-card__link" href={href}>
+      {name}
+    </a>
+  ) : (
+    name
+  );
+
+  return (
+    <article className={cx("np-card", "np-plant-card", href && "np-card--interactive", className)}>
+      <Photo src={image} alt={imageAlt} fallback={<Leaf aria-hidden="true" />} ratio="square">
+        {off > 0 ? <span className="np-plant-card__off">{off}% off</span> : null}
+      </Photo>
+      <div className="np-card__body">
+        <h3 className="np-card__title">{title}</h3>
+        {tags && tags.length > 0 ? (
+          <div className="np-card__tags">
+            {tags.map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+          </div>
+        ) : null}
+        <Price amount={variant.price} original={variant.originalPrice} />
+        {variants.length > 1 ? (
+          <ChipGroup
+            aria-label={text.size}
+            value={variant.value}
+            onValueChange={(v) => {
+              setChosen(v);
+              onVariantChange?.(v);
+            }}
+            className="np-card__control"
+          >
+            {variants.map((v) => (
+              <ChipGroupItem key={v.value} value={v.value} disabled={v.outOfStock}>
+                {v.label}
+              </ChipGroupItem>
+            ))}
+          </ChipGroup>
+        ) : null}
+        <Button
+          block
+          className={cx("np-card__control", "np-plant-card__add")}
+          disabled={variant.outOfStock}
+          onClick={add}
+          {...(added ? { "data-added": "" } : {})}
+        >
+          {variant.outOfStock ? (
+            text.outOfStock
+          ) : added ? (
+            <>
+              <Check aria-hidden="true" />
+              {text.added}
+              <Sprout aria-hidden="true" className="np-plant-card__sprout" />
+            </>
+          ) : (
+            text.add
+          )}
+        </Button>
+        <span role="status" className="np-sr-only">
+          {added ? text.addedAnnouncement : ""}
+        </span>
+      </div>
+    </article>
+  );
+}
+
+export interface NurseryCardProps {
+  name: string;
+  href?: string | undefined;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  /** Neighbourhood, never a full address. */
+  area: string;
+  distanceKm: number;
+  etaMinutes: number;
+  rating?: number | undefined;
+  reviewCount?: number | undefined;
+  closed?: boolean | undefined;
+  closedLabel?: string | undefined;
+  className?: string | undefined;
+}
+
+/** The nursery card customers browse first (decision 29A): wide photo, name and rating, then area, distance and time. */
+export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
+  return (
+    <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
+      <Photo src={image} alt={imageAlt} fallback={<Store aria-hidden="true" />} ratio="wide">
+        {closed ? <span className="np-nursery-card__closed">{closedLabel}</span> : null}
+      </Photo>
+      <div className="np-card__body">
+        <div className="np-nursery-card__head">
+          <h3 className="np-card__title">
+            {href ? (
+              <a className="np-card__link" href={href}>
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </h3>
+          {rating !== undefined ? <Rating value={rating} count={reviewCount} size="sm" /> : null}
+        </div>
+        <ul className="np-nursery-card__meta">
+          <li>
+            <MapPin aria-hidden="true" />
+            {area}
+          </li>
+          <li>{distanceKm} km</li>
+          <li>
+            <Clock aria-hidden="true" />
+            {etaMinutes} min
+          </li>
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+export interface CartItemProps {
+  name: string;
+  /** For example "6 in". */
+  variant?: string | undefined;
+  href?: string | undefined;
+  image?: string | undefined;
+  unitPrice: number;
+  quantity: number;
+  onQuantityChange: (quantity: number) => void;
+  onRemove: () => void;
+  max?: number | undefined;
+  removeLabel?: string | undefined;
+  className?: string | undefined;
+}
+
+/** One line of the cart: photo, name, size, quantity stepper, line price and a remove key. */
+export function CartItem({ name, variant, href, image, unitPrice, quantity, onQuantityChange, onRemove, max, removeLabel, className }: CartItemProps) {
+  return (
+    <div className={cx("np-cart-item", className)}>
+      <div className="np-cart-item__photo">
+        <Photo src={image} fallback={<Leaf aria-hidden="true" />} ratio="square" />
+      </div>
+      <div className="np-cart-item__info">
+        <p className="np-cart-item__name">
+          {href ? (
+            <a className="np-link" href={href}>
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </p>
+        {variant ? <p className="np-cart-item__variant">{variant}</p> : null}
+        {quantity > 1 ? (
+          <p className="np-cart-item__each">
+            <Price amount={unitPrice} /> each
+          </p>
+        ) : null}
+      </div>
+      <div className="np-cart-item__price">
+        <Price amount={unitPrice * quantity} />
+      </div>
+      <div className="np-cart-item__actions">
+        <QuantityStepper label={`${name} quantity`} value={quantity} onValueChange={onQuantityChange} max={max ?? 99} />
+        <IconButton label={removeLabel ?? `Remove ${name}`} variant="secondary" onClick={onRemove}>
+          <Trash2 aria-hidden="true" />
+        </IconButton>
+      </div>
+    </div>
+  );
+}

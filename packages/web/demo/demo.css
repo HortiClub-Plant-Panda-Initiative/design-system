@@ -114,3 +114,16 @@
   border-radius: var(--np-radius-card);
   background: var(--np-tint);
 }
+
+.demo-field--cart {
+  width: min(100%, calc(var(--np-size-control-large) * 10));
+}
+.demo-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: var(--np-space-4);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+}

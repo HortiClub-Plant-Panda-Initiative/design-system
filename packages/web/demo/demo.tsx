@@ -7,6 +7,7 @@ import {
   Avatar,
   Badge,
   Button,
+  CartItem,
   Checkbox,
   Chip,
   ChipGroup,
@@ -32,10 +33,15 @@ import {
   MenuLabel,
   MenuSeparator,
   MenuTrigger,
+  NurseryCard,
+  OrderCard,
+  OrderTimeline,
+  PlantCard,
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
+  Price,
   Progress,
   QuantityStepper,
   Radio,
@@ -59,6 +65,7 @@ import {
   ToastProvider,
   Tooltip,
   useToast,
+  type OrderStatus,
 } from "../src/index.js";
 
 function Block({ id, title, note, children }: { id: string; title: string; note: ReactNode; children: ReactNode }) {
@@ -728,6 +735,159 @@ function Layout() {
   );
 }
 
+const plantSizes = [
+  { value: "4in", label: "4 in", price: 450 },
+  { value: "6in", label: "6 in", price: 800, originalPrice: 1000 },
+  { value: "8in", label: "8 in", price: 1500 },
+];
+
+function Prices() {
+  return (
+    <>
+      <Row label="Price: PKR, a space, then the amount with commas. No decimals.">
+        <Price amount={1200} />
+        <Price amount={450} />
+        <Price amount={125000} />
+      </Row>
+      <Row label="With a discount: the old price is struck through, and screen readers hear Was before it. Large size is for the plant page.">
+        <Price amount={800} original={1000} />
+        <Price amount={800} original={1000} size="large" />
+      </Row>
+    </>
+  );
+}
+
+function PlantCards() {
+  const [added, setAdded] = useState(0);
+  return (
+    <>
+      <Row label={`Plant cards in a grid: 2 across on phones, 3 from 768 px, 4 from 1024 px. Pick a size, then Add to cart (${added} added so far). The whole card opens the plant, but the sizes and the button do not.`}>
+        <div className="demo-grid-wrap">
+          <Grid cols={2} colsMd={3} colsLg={4} gap="4">
+            <PlantCard name="Money plant" href="#plant-cards" tags={["Pet friendly", "Low light"]} variants={plantSizes} defaultVariant="6in" onAdd={() => setAdded((n) => n + 1)} />
+            <PlantCard name="Snake plant" href="#plant-cards" tags={["Low light"]} variants={[{ value: "6in", label: "6 in", price: 900 }]} onAdd={() => setAdded((n) => n + 1)} />
+            <PlantCard name="Areca palm" href="#plant-cards" variants={[{ value: "8in", label: "8 in", price: 2400, outOfStock: true }]} onAdd={() => setAdded((n) => n + 1)} />
+            <PlantCard
+              name="Rose, red"
+              href="#plant-cards"
+              tags={["Full sun"]}
+              variants={[
+                { value: "4in", label: "4 in", price: 350, originalPrice: 500 },
+                { value: "6in", label: "6 in", price: 650, originalPrice: 900 },
+                { value: "8in", label: "8 in", price: 1100, outOfStock: true },
+              ]}
+              onAdd={() => setAdded((n) => n + 1)}
+            />
+          </Grid>
+        </div>
+      </Row>
+    </>
+  );
+}
+
+function NurseryCards() {
+  return (
+    <Row label="Nursery cards: the wide photo on top, then name and rating, then area, distance and time. A closed nursery is greyed with a label. A new nursery with no reviews shows no rating.">
+      <div className="demo-grid-wrap">
+        <Grid cols={1} colsMd={2} colsLg={3} gap="4">
+          <NurseryCard name="Green Corner Nursery" href="#nursery-cards" area="Gulberg" distanceKm={2.4} etaMinutes={35} rating={4.6} reviewCount={120} />
+          <NurseryCard name="Shalimar Plant House" href="#nursery-cards" area="Madina Town" distanceKm={6.1} etaMinutes={55} rating={4.1} reviewCount={38} closed />
+          <NurseryCard name="Bagh-e-Jinnah Garden Shop" href="#nursery-cards" area="Civil Lines" distanceKm={3.8} etaMinutes={45} />
+        </Grid>
+      </div>
+    </Row>
+  );
+}
+
+function CartDemo() {
+  const [lines, setLines] = useState([
+    { id: "a", name: "Money plant", variant: "6 in", unitPrice: 800, quantity: 2 },
+    { id: "b", name: "Snake plant with a long name that has to wrap onto a second line", variant: "8 in", unitPrice: 1500, quantity: 1 },
+  ]);
+  const { toast } = useToast();
+  const total = lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0);
+  return (
+    <Row label="Cart lines: change the quantity and the line price and total follow. Remove shows a toast with Undo. On a phone the stepper and remove key sit on their own row.">
+      <div className="demo-field demo-field--wide demo-field--cart">
+        {lines.map((l) => (
+          <CartItem
+            key={l.id}
+            name={l.name}
+            variant={l.variant}
+            unitPrice={l.unitPrice}
+            quantity={l.quantity}
+            onQuantityChange={(q) => setLines((all) => all.map((x) => (x.id === l.id ? { ...x, quantity: q } : x)))}
+            onRemove={() => {
+              const index = lines.findIndex((x) => x.id === l.id);
+              setLines((all) => all.filter((x) => x.id !== l.id));
+              toast({ title: "Removed from cart", action: { label: "Undo", onClick: () => setLines((all) => [...all.slice(0, index), l, ...all.slice(index)]) } });
+            }}
+          />
+        ))}
+        {lines.length === 0 ? <p className="demo-note">Your cart is empty.</p> : null}
+        <div className="demo-total">
+          <span>Total</span>
+          <Price amount={total} size="large" />
+        </div>
+      </div>
+    </Row>
+  );
+}
+
+const orderStatuses: OrderStatus[] = ["placed", "packing", "on-the-way", "delivered", "cancelled"];
+
+function OrdersDemo() {
+  return (
+    <>
+      <Row label="Order cards: the nursery name opens the order, the buttons at the bottom work on their own. One for each state.">
+        <div className="demo-grid-wrap">
+          <Grid cols={1} colsMd={2} gap="4">
+            {orderStatuses.map((status, i) => (
+              <OrderCard
+                key={status}
+                orderNumber={`NP-10${42 + i}`}
+                nurseryName="Green Corner Nursery"
+                placedAt="9 Dec, 2:10 pm"
+                status={status}
+                itemsSummary={i % 2 ? "1 plant and 2 pots" : "2 plants and 1 pot"}
+                total={3200 + i * 250}
+                href="#orders"
+                actions={
+                  status === "on-the-way" ? (
+                    <Button>Track order</Button>
+                  ) : status === "delivered" ? (
+                    <Button variant="secondary">
+                      Order again
+                    </Button>
+                  ) : undefined
+                }
+              />
+            ))}
+          </Grid>
+        </div>
+      </Row>
+      <Row label="Timeline, vertical (33A): the history of one order, with a time under each step that has happened and a line of detail where the rider gives one.">
+        <div className="demo-field">
+          <OrderTimeline status="on-the-way" label="Order NP-1044 progress" times={{ placed: "2:10 pm", packing: "2:25 pm", "on-the-way": "2:55 pm" }} details={{ "on-the-way": "Arrives by 3:30 pm" }} />
+        </div>
+        <div className="demo-field">
+          <OrderTimeline status="cancelled" label="Order NP-1046 progress" times={{ placed: "2:10 pm", packing: "2:25 pm", cancelled: "2:40 pm" }} details={{ cancelled: "The nursery ran out of stock" }} />
+        </div>
+      </Row>
+      <Row label="Timeline, bar (33B): the short version for inside a card. Each step is written in words, and the current one is bolder with a green dot.">
+        <div className="demo-field demo-field--wide">
+          <Stack gap="6">
+            {(["placed", "packing", "on-the-way", "delivered"] as const).map((status) => (
+              <OrderTimeline key={status} status={status} layout="bar" label={`Order progress, ${status}`} />
+            ))}
+            <OrderTimeline status="cancelled" layout="bar" label="Order progress, cancelled" times={{ packing: "2:25 pm" }} />
+          </Stack>
+        </div>
+      </Row>
+    </>
+  );
+}
+
 function Demo() {
   return (
     <>
@@ -778,6 +938,21 @@ function Demo() {
       <Block id="menus" title="Menu, tooltip and popover" note="Menus follow decision 20B. Tooltips label icon buttons for mouse and keyboard users. Popovers hold small panels such as an address picker.">
         <MenuDemo />
         <TipsAndPopovers />
+      </Block>
+      <Block id="price" title="Price" note="Every price in every app is written by this one piece, so PKR, the space and the commas never drift apart.">
+        <Prices />
+      </Block>
+      <Block id="plant-cards" title="Plant card" note="Decision 30D: the size picker is part of the card, so a plant goes in the cart from the grid without opening its page. Add to cart turns into Added for two seconds and screen readers hear that it was added.">
+        <PlantCards />
+      </Block>
+      <Block id="nursery-cards" title="Nursery card" note="Decision 29A: the photo leads. The card shows what customers use to choose a nursery: rating, area, distance and delivery time.">
+        <NurseryCards />
+      </Block>
+      <Block id="cart" title="Cart line" note="One line of the cart. The stepper never goes below 1; the bin key removes the line and offers Undo.">
+        <CartDemo />
+      </Block>
+      <Block id="orders" title="Order card and order timeline" note="Decision 32B for the state label and 33A and 33B for the timeline. The state is always written in words, and the timeline tells screen readers which step is current.">
+        <OrdersDemo />
       </Block>
       <Block id="toasts" title="Toast" note="Short messages in the same words as the button that caused them. Screen readers hear them without moving focus.">
         <ToastDemo />

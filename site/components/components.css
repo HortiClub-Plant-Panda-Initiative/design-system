@@ -474,6 +474,476 @@
   }
 }
 
+/* cards.css */
+/* ---- Card: the sticker panel behind plants, nurseries and orders (2C), lifts on hover (16A) ---- */
+.np-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker);
+  transition:
+    transform var(--np-duration-lively) var(--np-ease-spring),
+    box-shadow var(--np-duration-lively) var(--np-ease-spring);
+}
+@media (hover: hover) {
+  .np-card--interactive:hover {
+    transform: translateY(calc(var(--np-distance-lift) * -1));
+    box-shadow: var(--np-shadow-sticker-lg);
+  }
+}
+/* The card name is the one real link. Its ::after stretches over the whole card, so the card opens as one target. */
+.np-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+.np-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.np-card--interactive:has(.np-card__link:focus-visible) {
+  box-shadow: var(--np-shadow-focus-button);
+}
+.np-card__link:focus-visible {
+  outline: 0;
+}
+
+.np-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--np-space-2);
+  min-width: 0;
+  padding: var(--np-space-4);
+}
+.np-card__title {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+  letter-spacing: var(--np-text-h3-tracking);
+  overflow-wrap: anywhere;
+}
+.np-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-1);
+}
+/* Controls inside a linked card sit above the stretched link. */
+.np-card__control {
+  position: relative;
+  z-index: 1;
+}
+.np-card__body > .np-card__control:last-child,
+.np-plant-card__add {
+  margin-top: auto;
+}
+
+/* ---- Photo: tinted block with an icon until the picture loads or when there is none ---- */
+.np-photo {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--np-tint), var(--np-surface-2));
+}
+.np-photo--square {
+  aspect-ratio: 1 / 1;
+}
+.np-photo--wide {
+  aspect-ratio: 16 / 9;
+}
+.np-photo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-photo__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--np-action);
+}
+.np-photo__empty > svg {
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  stroke-width: var(--np-border-sticker);
+}
+.np-card > .np-photo {
+  border-bottom: var(--np-border-sticker) solid var(--np-border);
+}
+
+/* ---- Price ---- */
+.np-price {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--np-space-1) var(--np-space-2);
+  font-family: var(--np-text-label-family);
+  font-variant-numeric: tabular-nums;
+}
+.np-price__now {
+  color: var(--np-fg);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-lh);
+}
+.np-price__was {
+  color: var(--np-fg-muted);
+  font-size: var(--np-text-small-size);
+  font-weight: var(--np-weight-regular);
+  line-height: var(--np-text-small-lh);
+  text-decoration-thickness: var(--np-border-divider);
+}
+.np-price--large .np-price__now {
+  font-family: var(--np-text-h2-family);
+  font-size: var(--np-text-h2-size);
+  line-height: var(--np-text-h2-lh);
+}
+.np-price--large .np-price__was {
+  font-size: var(--np-text-body-size);
+}
+
+/* ---- Plant card (30D): photo, discount, name, care tags, price, sizes, Add to cart ---- */
+.np-plant-card__off {
+  position: absolute;
+  top: var(--np-space-3);
+  left: var(--np-space-3);
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-warm);
+  color: var(--np-on-warm);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-plant-card__add[data-added] {
+  --np-button-bg: var(--np-accent);
+  --np-button-fg: var(--np-on-accent);
+  --np-button-sweep: var(--np-accent);
+  --np-button-sweep-fg: var(--np-on-accent);
+}
+.np-plant-card__sprout {
+  animation: np-sprout var(--np-duration-reveal) var(--np-ease-spring) both;
+  transform-origin: 50% 100%;
+}
+@keyframes np-sprout {
+  from {
+    transform: scale(0) rotate(-20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-plant-card__sprout {
+    animation: none;
+  }
+}
+
+/* ---- Nursery card (29A): wide photo, name and rating, then area, distance and time ---- */
+.np-nursery-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-1) var(--np-space-3);
+  width: 100%;
+}
+.np-nursery-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--np-space-1) var(--np-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-nursery-card__meta > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-1);
+}
+.np-nursery-card__meta > li > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+.np-nursery-card__closed {
+  position: absolute;
+  top: var(--np-space-3);
+  left: var(--np-space-3);
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-nursery-card--closed .np-photo__img {
+  filter: grayscale(1);
+}
+
+/* ---- Cart item: photo, name and size, quantity and remove, line price ---- */
+.np-cart-item {
+  display: grid;
+  grid-template-columns: var(--np-size-avatar-lg) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "photo info price"
+    "actions actions actions";
+  align-items: start;
+  gap: var(--np-space-3) var(--np-space-4);
+  padding: var(--np-space-4) 0;
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+}
+.np-cart-item__photo {
+  grid-area: photo;
+  overflow: hidden;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+}
+.np-cart-item__info {
+  grid-area: info;
+  min-width: 0;
+}
+.np-cart-item__name {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+  overflow-wrap: anywhere;
+}
+.np-cart-item__variant,
+.np-cart-item__each {
+  margin: var(--np-space-1) 0 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-cart-item__each .np-price__now {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.np-cart-item__price {
+  grid-area: price;
+  text-align: right;
+}
+.np-cart-item__actions {
+  display: flex;
+  grid-area: actions;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+}
+@media (min-width: 768px) {
+  .np-cart-item {
+    grid-template-columns: var(--np-size-avatar-lg) minmax(0, 1fr) auto auto;
+    grid-template-areas: "photo info actions price";
+    align-items: center;
+  }
+  .np-cart-item__actions {
+    justify-content: flex-end;
+  }
+  .np-cart-item__price {
+    min-width: calc(var(--np-size-control-large) * 2);
+  }
+}
+
+/* ---- Order card: nursery, state, number and time, what is inside, total and actions ---- */
+.np-order-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-2) var(--np-space-3);
+  width: 100%;
+}
+.np-order-card__meta,
+.np-order-card__items {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-order-card__items {
+  color: var(--np-fg);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+.np-order-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+  width: 100%;
+  margin-top: var(--np-space-2);
+  padding-top: var(--np-space-3);
+  border-top: var(--np-border-divider) solid var(--np-line);
+}
+.np-order-card__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-2);
+}
+
+/* ---- Order timeline (33): vertical list for history, four-step bar inside a card ---- */
+.np-timeline {
+  --np-timeline-dot: var(--np-size-control-small);
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-timeline__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--np-timeline-dot) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--np-space-3);
+  padding-bottom: var(--np-space-5);
+  color: var(--np-fg-muted);
+}
+.np-timeline__step:last-child {
+  padding-bottom: 0;
+}
+.np-timeline__dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--np-timeline-dot);
+  height: var(--np-timeline-dot);
+  border: var(--np-border-sticker) solid var(--np-line-strong);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface);
+  color: var(--np-fg-muted);
+}
+.np-timeline__dot > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  stroke-width: var(--np-border-sticker);
+}
+.np-timeline__text {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--np-timeline-dot);
+  justify-content: center;
+  min-width: 0;
+}
+.np-timeline__label {
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+}
+.np-timeline__time {
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+  font-variant-numeric: tabular-nums;
+}
+/* The line that joins one dot to the next. */
+.np-timeline__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--np-timeline-dot);
+  bottom: 0;
+  left: calc(var(--np-timeline-dot) / 2 - var(--np-border-divider) / 2);
+  width: var(--np-border-divider);
+  background: var(--np-line-strong);
+}
+.np-timeline__step[data-state="done"]:not(:last-child)::before {
+  background: var(--np-action);
+}
+
+.np-timeline__step[data-state="done"] {
+  color: var(--np-fg);
+}
+.np-timeline__step[data-state="done"] .np-timeline__dot {
+  border-color: var(--np-border);
+  background: var(--np-action);
+  color: var(--np-on-action);
+}
+.np-timeline__step[data-state="now"] {
+  color: var(--np-fg);
+}
+.np-timeline__step[data-state="now"] .np-timeline__dot {
+  border-color: var(--np-border);
+  background: var(--np-accent);
+  color: var(--np-on-accent);
+  box-shadow: 0 0 0 var(--np-border-ring) var(--np-tint);
+}
+.np-timeline__step[data-state="now"] .np-timeline__label {
+  font-weight: var(--np-weight-bold);
+}
+.np-timeline__step[data-state="cancelled"] {
+  color: var(--np-danger);
+}
+.np-timeline__step[data-state="cancelled"] .np-timeline__dot {
+  border-color: var(--np-danger);
+  background: var(--np-danger-tint);
+  color: var(--np-danger);
+}
+.np-timeline__step[data-state="cancelled"] .np-timeline__time {
+  color: var(--np-fg-muted);
+}
+
+/* The bar: four steps in a row, the dots joined by one track. */
+.np-timeline--bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.np-timeline--bar .np-timeline__step {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--np-space-2);
+  padding-bottom: 0;
+  text-align: center;
+}
+.np-timeline--bar .np-timeline__step:not(:last-child)::before {
+  top: calc(var(--np-timeline-dot) / 2 - var(--np-border-divider) / 2);
+  bottom: auto;
+  left: 50%;
+  width: 100%;
+  height: var(--np-border-divider);
+}
+.np-timeline--bar .np-timeline__text {
+  min-height: 0;
+  align-items: center;
+}
+.np-timeline--bar .np-timeline__label {
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+
 /* chip.css */
 /* ---- Chip: an option you switch on and off (size chips, filters) ---- */
 .np-chip {

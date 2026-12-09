@@ -1,0 +1,248 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { CartItem, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
+import { a11yProblems } from "./a11y.js";
+
+const sizes = [
+  { value: "4in", label: "4 in", price: 450 },
+  { value: "6in", label: "6 in", price: 800, originalPrice: 1000 },
+  { value: "8in", label: "8 in", price: 1500, outOfStock: true },
+];
+
+describe("Price", () => {
+  it("writes PKR with a thousands comma", () => {
+    render(<Price amount={1200} />);
+    expect(screen.getByText("PKR 1,200")).toBeInTheDocument();
+  });
+
+  it("shows the old price struck through and says so to screen readers", () => {
+    const { container } = render(<Price amount={800} original={1000} />);
+    const was = container.querySelector("s");
+    expect(was).toHaveTextContent("Was PKR 1,000");
+  });
+
+  it("ignores an original price that is not higher", () => {
+    const { container } = render(<Price amount={800} original={800} />);
+    expect(container.querySelector("s")).toBeNull();
+  });
+
+  it("rounds the discount to a whole number and is zero without one", () => {
+    expect(discountPercent(1000, 800)).toBe(20);
+    expect(discountPercent(1500, 1000)).toBe(33);
+    expect(discountPercent(undefined, 800)).toBe(0);
+    expect(discountPercent(800, 800)).toBe(0);
+  });
+});
+
+describe("PlantCard", () => {
+  it("starts on the first size that is in stock and shows its price", () => {
+    render(<PlantCard name="Money plant" variants={sizes} onAdd={() => {}} />);
+    expect(screen.getByRole("radio", { name: "4 in" })).toBeChecked();
+    expect(screen.getByText("PKR 450")).toBeInTheDocument();
+    expect(screen.queryByText(/% off/)).toBeNull();
+  });
+
+  it("changes the price and the discount badge when another size is chosen", async () => {
+    const onVariantChange = vi.fn();
+    render(<PlantCard name="Money plant" variants={sizes} onAdd={() => {}} onVariantChange={onVariantChange} />);
+    await userEvent.click(screen.getByRole("radio", { name: "6 in" }));
+    expect(onVariantChange).toHaveBeenCalledWith("6in");
+    expect(screen.getByText("PKR 800")).toBeInTheDocument();
+    expect(screen.getByText("20% off")).toBeInTheDocument();
+  });
+
+  it("cannot choose a size that is out of stock", () => {
+    render(<PlantCard name="Money plant" variants={sizes} onAdd={() => {}} />);
+    expect(screen.getByRole("radio", { name: "8 in" })).toBeDisabled();
+  });
+
+  it("adds the chosen size, turns into Added, announces it, then goes back", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const onAdd = vi.fn();
+      render(<PlantCard name="Money plant" variants={sizes} defaultVariant="6in" onAdd={onAdd} />);
+      await userEvent.click(screen.getByRole("button", { name: "Add to cart" }));
+      expect(onAdd).toHaveBeenCalledWith("6in");
+      expect(screen.getByRole("button", { name: "Added" })).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent("Money plant added to cart");
+      await vi.advanceTimersByTimeAsync(2100);
+      await waitFor(() => expect(screen.getByRole("button", { name: "Add to cart" })).toBeInTheDocument());
+      expect(screen.getByRole("status")).toHaveTextContent("");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("shows Out of stock and disables Add when the only size is gone", () => {
+    render(<PlantCard name="Snake plant" variants={[{ value: "6in", label: "6 in", price: 900, outOfStock: true }]} onAdd={() => {}} />);
+    expect(screen.getByRole("button", { name: "Out of stock" })).toBeDisabled();
+  });
+
+  it("hides the size chips when there is one size", () => {
+    render(<PlantCard name="Snake plant" variants={[{ value: "6in", label: "6 in", price: 900 }]} onAdd={() => {}} />);
+    expect(screen.queryByRole("radiogroup")).toBeNull();
+  });
+
+  it("makes the name the link and keeps the controls out of it", async () => {
+    const { container } = render(
+      <PlantCard name="Money plant" href="/plants/money-plant" tags={["Pet friendly", "Low light"]} variants={sizes} onAdd={() => {}} />,
+    );
+    const link = screen.getByRole("link", { name: "Money plant" });
+    expect(link).toHaveAttribute("href", "/plants/money-plant");
+    expect(within(screen.getByRole("radiogroup", { name: "Size" })).getAllByRole("radio")).toHaveLength(3);
+    expect(screen.getByText("Pet friendly")).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("has no accessibility problems with a photo", async () => {
+    const { container } = render(<PlantCard name="Money plant" image="/p.jpg" imageAlt="A money plant in a white pot" variants={sizes} onAdd={() => {}} />);
+    expect(screen.getByRole("img", { name: "A money plant in a white pot" })).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("NurseryCard", () => {
+  it("shows name, rating, area, distance and time", async () => {
+    const { container } = render(
+      <NurseryCard name="Green Corner Nursery" href="/nurseries/green-corner" area="Gulberg" distanceKm={2.4} etaMinutes={35} rating={4.5} reviewCount={120} />,
+    );
+    expect(screen.getByRole("link", { name: "Green Corner Nursery" })).toBeInTheDocument();
+    expect(screen.getByText("Gulberg")).toBeInTheDocument();
+    expect(screen.getByText("2.4 km")).toBeInTheDocument();
+    expect(screen.getByText("35 min")).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("says when the nursery is closed", () => {
+    render(<NurseryCard name="Green Corner Nursery" area="Gulberg" distanceKm={2.4} etaMinutes={35} closed />);
+    expect(screen.getByText("Closed now")).toBeInTheDocument();
+  });
+
+  it("leaves out the rating when there is none", () => {
+    const { container } = render(<NurseryCard name="New Nursery" area="DHA" distanceKm={5} etaMinutes={50} />);
+    expect(container.querySelector(".np-rating")).toBeNull();
+  });
+});
+
+describe("CartItem", () => {
+  const base = { name: "Money plant", variant: "6 in", unitPrice: 800, onQuantityChange: () => {}, onRemove: () => {} };
+
+  it("shows the line price and each price when more than one", () => {
+    render(<CartItem {...base} quantity={3} />);
+    expect(screen.getByText("PKR 2,400")).toBeInTheDocument();
+    expect(screen.getByText(/each/)).toHaveTextContent("PKR 800 each");
+  });
+
+  it("hides the each price for a single plant", () => {
+    render(<CartItem {...base} quantity={1} />);
+    expect(screen.queryByText(/each/)).toBeNull();
+  });
+
+  it("reports quantity changes and removal", async () => {
+    const onQuantityChange = vi.fn();
+    const onRemove = vi.fn();
+    const { container } = render(<CartItem {...base} quantity={2} onQuantityChange={onQuantityChange} onRemove={onRemove} />);
+    await userEvent.click(screen.getByRole("button", { name: /increase|more|add/i }));
+    expect(onQuantityChange).toHaveBeenCalledWith(3);
+    await userEvent.click(screen.getByRole("button", { name: "Remove Money plant" }));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("Order status", () => {
+  it("has a word, a tone and an icon for every state", () => {
+    for (const info of Object.values(ORDER_STATUS)) {
+      expect(info.label.length).toBeGreaterThan(0);
+      expect(info.icon).toBeTruthy();
+    }
+    expect(ORDER_STATUS.delivered.tone).toBe("success");
+    expect(ORDER_STATUS.cancelled.tone).toBe("danger");
+  });
+
+  it("writes the state in words", () => {
+    render(<OrderStatusLabel status="on-the-way" />);
+    expect(screen.getByText("On the way")).toBeInTheDocument();
+  });
+});
+
+describe("OrderCard", () => {
+  it("shows the order and opens it through the nursery name", async () => {
+    const { container } = render(
+      <OrderCard
+        orderNumber="NP-1042"
+        nurseryName="Green Corner Nursery"
+        placedAt="9 Dec, 2:10 pm"
+        status="packing"
+        itemsSummary="2 plants and 1 pot"
+        total={3200}
+        href="/orders/1042"
+        actions={<button type="button">Track order</button>}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Green Corner Nursery" })).toHaveAttribute("href", "/orders/1042");
+    expect(screen.getByText("Order NP-1042, 9 Dec, 2:10 pm")).toBeInTheDocument();
+    expect(screen.getByText("Packing")).toBeInTheDocument();
+    expect(screen.getByText("PKR 3,200")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Track order" })).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("OrderTimeline", () => {
+  const states = (status: OrderStatus) => screen.getAllByRole("listitem").map((li) => li.getAttribute("data-state"));
+
+  it("marks earlier steps done, the current step now and later steps next", () => {
+    render(<OrderTimeline status="packing" />);
+    expect(states("packing")).toEqual(["done", "now", "next", "next"]);
+  });
+
+  it("marks the current step for assistive tech and says each state in words", () => {
+    render(<OrderTimeline status="on-the-way" />);
+    const current = screen.getAllByRole("listitem").filter((li) => li.getAttribute("aria-current") === "step");
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveTextContent("On the way, Now");
+    const items = screen.getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent("Order placed, Done");
+    expect(items[3]).toHaveTextContent("Delivered, Next");
+  });
+
+  it("finishes all four steps when delivered, with nothing marked current", () => {
+    render(<OrderTimeline status="delivered" />);
+    expect(states("delivered")).toEqual(["done", "done", "done", "done"]);
+    expect(screen.getAllByRole("listitem").some((li) => li.hasAttribute("aria-current"))).toBe(false);
+  });
+
+  it("shows only the steps a cancelled order got through, then Cancelled", () => {
+    render(<OrderTimeline status="cancelled" times={{ placed: "2:10 pm", packing: "2:25 pm", cancelled: "2:40 pm" }} />);
+    expect(states("cancelled")).toEqual(["done", "done", "cancelled"]);
+    expect(screen.getByText("Cancelled")).toBeInTheDocument();
+  });
+
+  it("shows only Order placed before Cancelled when no other step has a time", () => {
+    render(<OrderTimeline status="cancelled" />);
+    expect(states("cancelled")).toEqual(["done", "cancelled"]);
+  });
+
+  it("shows times and details in the vertical list but not in the bar", () => {
+    const { rerender } = render(<OrderTimeline status="on-the-way" times={{ placed: "2:10 pm" }} details={{ "on-the-way": "Arrives by 3:30 pm" }} />);
+    expect(screen.getByText("2:10 pm")).toBeInTheDocument();
+    expect(screen.getByText("Arrives by 3:30 pm")).toBeInTheDocument();
+    rerender(<OrderTimeline status="on-the-way" layout="bar" times={{ placed: "2:10 pm" }} details={{ "on-the-way": "Arrives by 3:30 pm" }} />);
+    expect(screen.queryByText("2:10 pm")).toBeNull();
+    expect(screen.queryByText("Arrives by 3:30 pm")).toBeNull();
+  });
+
+  it("is a named list with no accessibility problems in both layouts and every state", async () => {
+    const statuses: OrderStatus[] = ["placed", "packing", "on-the-way", "delivered", "cancelled"];
+    for (const layout of ["vertical", "bar"] as const) {
+      for (const status of statuses) {
+        const { container, unmount } = render(<OrderTimeline status={status} layout={layout} label="Order NP-1042 progress" />);
+        expect(screen.getByRole("list", { name: "Order NP-1042 progress" })).toBeInTheDocument();
+        expect(await a11yProblems(container)).toEqual([]);
+        unmount();
+      }
+    }
+  });
+});

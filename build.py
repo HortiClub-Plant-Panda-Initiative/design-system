@@ -500,7 +500,7 @@ def build_components():
     h = h.replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="components/components.css">\n<link rel="stylesheet" href="components/demo.css">')
     h += """<main id="main"><div class="wrap">
   <div class="head"><h1>Web components</h1>
-  <p class="lede">Step 2.10, tier 1. These are the real components from the <code>@horticlub-plant-panda-initiative/web</code> package, not pictures of them: click, type, press Tab and the arrow keys, switch Light and Dark above, and narrow the window below 768 px wide to see dropdowns become bottom sheets. Parts 1 to 4 of 4: buttons, links, form controls, chips, badges, avatar, rating, loading pieces, tabs, accordion, dialog, drawer, menu, tooltip, popover, toast and the layout pieces.</p></div>
+  <p class="lede">These are the real components from the <code>@horticlub-plant-panda-initiative/web</code> package, not pictures of them: click, type, press Tab and the arrow keys, switch Light and Dark above, and narrow the window below 768 px wide to see dropdowns become bottom sheets. Tier 1 (step 2.10, done): buttons, links, form controls, chips, badges, avatar, rating, loading pieces, tabs, accordion, dialog, drawer, menu, tooltip, popover, toast and the layout pieces. Tier 2 (step 2.11, in progress): price, plant card, nursery card, cart line, order card and order timeline so far, with the rest of the shop and portal pieces to follow.</p></div>
   <noscript><p class="lede">This page needs JavaScript to show the live components.</p></noscript>
   <div id="demo-root"></div>
 </div></main>
