@@ -11,6 +11,7 @@ import {
   Chip,
   ChipGroup,
   ChipGroupItem,
+  Container,
   Dialog,
   DialogClose,
   DialogContent,
@@ -21,6 +22,7 @@ import {
   DrawerContent,
   DrawerTrigger,
   Field,
+  Grid,
   IconButton,
   Input,
   Link,
@@ -45,6 +47,7 @@ import {
   Select,
   Skeleton,
   Spinner,
+  Stack,
   StatusLabel,
   Switch,
   Tabs,
@@ -686,6 +689,45 @@ function ToastDemo() {
   );
 }
 
+function Layout() {
+  const box = (n: number) => (
+    <div key={n} className="demo-box">
+      {n}
+    </div>
+  );
+  return (
+    <>
+      <Row label="Stack: a column with a gap from the spacing scale (here 3), and a row with a gap of 2">
+        <div className="demo-field demo-field--wide">
+          <Stack gap="3">
+            {[1, 2, 3].map(box)}
+          </Stack>
+        </div>
+        <Stack direction="row" gap="2" align="center" wrap>
+          <Tag>Low light</Tag>
+          <Tag tone="accent">Pet safe</Tag>
+          <Tag tone="warm">20% off</Tag>
+          <Rating value={4.6} count={120} size="sm" />
+        </Stack>
+      </Row>
+      <Row label="Grid: 2 columns on phones, 3 from 768 px wide, 6 from 1024 px wide. Resize the window to watch it.">
+        <div className="demo-grid-wrap">
+          <Grid cols={2} colsMd={3} colsLg={6} gap="3">
+            {[1, 2, 3, 4, 5, 6].map(box)}
+          </Grid>
+        </div>
+      </Row>
+      <Row label="Container: centres content, caps its width and sets the side padding for the screen size. This one is the narrow size, for forms.">
+        <div className="demo-grid-wrap demo-tint">
+          <Container size="narrow">
+            <p className="demo-note">Narrow container. Checkout and sign-in forms sit in this width.</p>
+          </Container>
+        </div>
+      </Row>
+    </>
+  );
+}
+
 function Demo() {
   return (
     <>
@@ -739,6 +781,9 @@ function Demo() {
       </Block>
       <Block id="toasts" title="Toast" note="Short messages in the same words as the button that caused them. Screen readers hear them without moving focus.">
         <ToastDemo />
+      </Block>
+      <Block id="layout" title="Stack, grid and container" note="Layout pieces. Every gap is a step on the spacing scale and TypeScript refuses any other number. Columns can shrink but never push the page wider.">
+        <Layout />
       </Block>
       <Block id="validation" title="Form with validation" note="Press Place order on the empty form. Errors appear under each field when you submit, then clear as you correct them.">
         <ValidationForm />

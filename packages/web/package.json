@@ -1,6 +1,6 @@
 {
   "name": "@horticlub-plant-panda-initiative/web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Nursery Panda React components for the web. Styles come only from the design tokens.",
   "type": "module",
   "license": "UNLICENSED",
@@ -30,7 +30,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@horticlub-plant-panda-initiative/tokens": "^0.1.0",
+    "@horticlub-plant-panda-initiative/tokens": "^0.2.0",
     "lucide-react": ">=0.468.0",
     "react": "^19.0.0"
   },

@@ -95,3 +95,22 @@
   gap: var(--np-space-3);
   justify-items: start;
 }
+.demo-box {
+  display: grid;
+  place-items: center;
+  min-height: var(--np-size-control-large);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+}
+.demo-grid-wrap {
+  width: 100%;
+}
+.demo-tint {
+  padding: var(--np-space-4) 0;
+  border-radius: var(--np-radius-card);
+  background: var(--np-tint);
+}

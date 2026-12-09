@@ -12,6 +12,13 @@ const css = readdirSync(stylesDir)
   .map((f) => readFileSync(join(stylesDir, f), "utf8"))
   .join("\n")
   .replace(/\/\*[\s\S]*?\*\//g, "");
+// Variables that components set inline from their props (Stack gap, Grid columns): inputs to the stylesheet, not tokens.
+const srcDir = join(here, "..", "src");
+const inlineInputs = new Set(
+  readdirSync(srcDir)
+    .filter((f) => f.endsWith(".tsx"))
+    .flatMap((f) => [...readFileSync(join(srcDir, f), "utf8").matchAll(/"(--np-[a-z-]+)"\s*:/g)].map((m) => m[1])),
+);
 const tokensCss = readFileSync(join(here, "..", "..", "tokens", "dist", "tokens.css"), "utf8");
 
 // CSS cannot read a variable inside @media, so a breakpoint is written as its number. It must equal a
@@ -46,7 +53,7 @@ describe("styles.css uses only design tokens", () => {
   it("only reads tokens that exist", () => {
     const used = new Set([...css.matchAll(/var\((--np-[a-z0-9-]+)/g)].map((m) => m[1]));
     const own = new Set([...css.matchAll(/(--np-[a-z0-9-]+)\s*:/g)].map((m) => m[1])); // the component's own variables
-    const missing = [...used].filter((name) => !own.has(name) && !new RegExp(`${name}\\s*:`).test(tokensCss));
+    const missing = [...used].filter((name) => !own.has(name) && !inlineInputs.has(name) && !new RegExp(`${name}\\s*:`).test(tokensCss));
     expect(missing).toEqual([]);
     expect(used.size).toBeGreaterThan(20);
   });

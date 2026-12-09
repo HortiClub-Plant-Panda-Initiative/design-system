@@ -1,0 +1,79 @@
+/* ---- Layout: Stack, Grid, Container. The gaps come from the spacing scale through inline variables. ---- */
+.np-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-stack-gap, var(--np-space-4));
+  min-width: 0;
+}
+.np-stack--row {
+  flex-direction: row;
+}
+.np-stack--wrap {
+  flex-wrap: wrap;
+}
+.np-stack--align-start {
+  align-items: flex-start;
+}
+.np-stack--align-center {
+  align-items: center;
+}
+.np-stack--align-end {
+  align-items: flex-end;
+}
+.np-stack--align-stretch {
+  align-items: stretch;
+}
+.np-stack--align-baseline {
+  align-items: baseline;
+}
+.np-stack--justify-start {
+  justify-content: flex-start;
+}
+.np-stack--justify-center {
+  justify-content: center;
+}
+.np-stack--justify-end {
+  justify-content: flex-end;
+}
+.np-stack--justify-between {
+  justify-content: space-between;
+}
+
+/* minmax(0, 1fr) lets a column shrink below its content, so a wide child cannot stretch the page. */
+.np-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--np-grid-cols, 1), minmax(0, 1fr));
+  gap: var(--np-grid-gap, var(--np-space-4));
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .np-grid {
+    grid-template-columns: repeat(var(--np-grid-cols-md, var(--np-grid-cols, 1)), minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .np-grid {
+    grid-template-columns: repeat(var(--np-grid-cols-lg, var(--np-grid-cols-md, var(--np-grid-cols, 1))), minmax(0, 1fr));
+  }
+}
+
+.np-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--np-layout-page-max);
+  margin-inline: auto;
+  padding-inline: var(--np-space-4);
+}
+.np-container--narrow {
+  max-width: var(--np-layout-dialog-max);
+}
+@media (min-width: 768px) {
+  .np-container {
+    padding-inline: var(--np-space-6);
+  }
+}
+@media (min-width: 1024px) {
+  .np-container {
+    padding-inline: var(--np-space-8);
+  }
+}
