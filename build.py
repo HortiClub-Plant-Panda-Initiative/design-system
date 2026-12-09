@@ -55,6 +55,7 @@ HEAD = """<!doctype html>
     <a href="logos.html"{c2}>Logo</a>
     <a href="decisions.html"{c3}>Decisions 1</a>
     <a href="decisions2.html"{c4}>Decisions 2</a>
+    <a href="decisions3.html"{c5}>Decisions 3</a>
   </nav>
   <div class="toggle" role="group" aria-label="Theme">
     <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
@@ -69,7 +70,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -360,6 +361,12 @@ def build_decisions():
     h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
     open(os.path.join(SITE, "decisions.html"), "w").write(h)
 
+def build_decisions3():
+    import d3
+    h = head("Nursery Panda design decisions 3: follow-ups", "decisions3").replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="d2.css">')
+    h += d3.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + d2.EXTRA_JS)
+    open(os.path.join(SITE, "decisions3.html"), "w").write(h)
+
 def build_decisions2():
     h = head("Nursery Panda design decisions, batch 2", "decisions2").replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="d2.css">')
     h += d2.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + d2.EXTRA_JS)
@@ -378,4 +385,4 @@ if __name__ == "__main__":
         for k in lk.WORDMARKS:
             open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
             open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
-    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); print("built")
+    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); print("built")

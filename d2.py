@@ -50,10 +50,41 @@ def rt(a, b): return f"{cr(a, b):.2f}:1"
 FOREST, SPROUT, TERRA, CREAM, INK, DEEP = "#0F3D2E", "#B8E04A", "#E2683C", "#FFF8EC", "#10231B", "#BA4C22"
 
 # ---------- page helpers ----------
+# Junaid's answers, 9 Dec 2026, 2:18 pm PKT. Value = his note, if any.
+CHOSEN2 = {
+    "8A": "", "9B": "Standard colours, not my pick.",
+    "10A": "",
+    "11B": "You could not tell the three apart, so my pick stands. They differ only in the shadow colour.",
+    "12B": "", "13C": "International-tier feel, like a global marketplace rather than a local shop.",
+    "14B": "", "15C": "Fill sweep, not my pick.", "16A": "", "17B": "Hard shadow, not my pick. Fields in decision 18 use the same focus, so the two match.",
+    "18A": "", "19C": "Tiles for choices, not my pick. The checkbox tick was nearly invisible; fixed in all three options.",
+    "20B": "", "21B": "Sheets on phones, a centred dialog on computers.", "22B": "",
+    "23A": "Skeleton loaders. The growing sprout stays only on the app start screen (my call).",
+    "24A": "Button changes, not my pick.", "25A": "", "26C": "", "27B": "", "28A": "", "29A": "",
+    "30D": "Not A, B or C. Like the Nurseries store: a size picker built into the card, with Add to cart.",
+    "31C": "Five leaves, not my pick.", "32B": "Sticker label, not my pick.", "33C": "", "34A": "",
+    "35B": "Plus a city picker, in the spirit of Foodpanda. Options are in follow-up F2.",
+    "36C": "", "37A": "", "38A": "", "39B": "", "40C": "", "41C": "Cart in the middle, not my pick.",
+    "42C": "", "43C": "", "44B": "Light first, not my pick.", "45A": "",
+}
+
 def opt(label, title, desc, body, rec=False, note=""):
-    tag = '<span class="tag pick">My pick</span>' if rec else ""
+    ch = label in CHOSEN2
+    if ch:
+        tag = '<span class="tag pick">Chosen</span>'
+    elif rec:
+        tag = '<span class="tag was">My pick</span>'
+    else:
+        tag = ""
     n = f'<p class="desc onote">{esc(note)}</p>' if note else ""
-    return f'<div class="optcard{" rec" if rec else ""}"><h3>{label}. {esc(title)} {tag}</h3><p class="desc">{esc(desc)}</p>{body}{n}</div>'
+    yn = f'<p class="desc ynote"><b>Your note.</b> {esc(CHOSEN2[label])}</p>' if ch and CHOSEN2[label] else ""
+    return f'<div class="optcard{" chosen" if ch else ""}"><h3>{label}. {esc(title)} {tag}</h3><p class="desc">{esc(desc)}</p>{body}{n}{yn}</div>'
+
+def approved(sec, note=""):
+    sec = sec.replace("</h2>", ' <span class="tag pick">Approved</span></h2>', 1)
+    if note:
+        sec = sec.replace("</p></div>", f'</p><p class="ynote"><b>Your note.</b> {esc(note)}</p></div>', 1)
+    return sec
 
 def grp(num, title, step, intro, cards, cols=3, why=""):
     w = f' <span class="plan">{esc(why)}</span>' if why else ""
@@ -154,7 +185,7 @@ def d11():
     def dk(cls, title, desc, rec=False, note=""):
         inner = (f'<div class="stage k pg {cls}" data-force="dark" style="gap:14px;padding:20px">'
                  f'<div class="kc" style="padding:14px;display:grid;gap:10px"><b style="font:700 1.0625rem var(--font-head)">Monstera deliciosa</b><span class="sm">Sample nursery, Madina Town</span>'
-                 f'<div style="display:flex;justify-content:space-between;align-items:center"><span class="kprice">Rs 1,200</span><span class="kb sm">Add</span></div></div>'
+                 f'<div style="display:flex;justify-content:space-between;align-items:center"><span class="kprice">PKR 1,200</span><span class="kb sm">Add</span></div></div>'
                  f'<input class="ki" placeholder="Search plants" aria-label="Search plants"></div>')
         return opt(title[:3], title[5:], desc, inner, rec=rec, note=note)
     return grp(11, "Sticker borders and shadows in dark mode", "2.6",
@@ -212,7 +243,7 @@ def d14():
 # ===================================================================
 def card_demo(extra=""):
     return (f'<div class="kc"{extra}><div class="kimg" style="height:90px">{I("leaf", 40, 1.6)}</div>'
-            f'<div class="kcb"><b>Monstera</b><span class="sm">Sample nursery</span><span class="kprice">Rs 1,200</span></div></div>')
+            f'<div class="kcb"><b>Monstera</b><span class="sm">Sample nursery</span><span class="kprice">PKR 1,200</span></div></div>')
 
 def d15():
     def btns(cls):
@@ -301,7 +332,7 @@ def dlg_frame(kind):
         d = f'<div class="dlg sheet"><div class="grab"></div>{body}</div>'
     else:
         d = f'<div class="dlg full"><button class="iconbtn x" type="button" data-close aria-label="Close">{I("x", 20)}</button>{body}</div>'
-    return (f'<div class="frame"><div class="fbar">Cart <span class="sm">1 item</span></div><div class="fbody"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">Rs 1,200</span></div>'
+    return (f'<div class="frame"><div class="fbar">Cart <span class="sm">1 item</span></div><div class="fbody"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">PKR 1,200</span></div>'
             f'<button class="kb sec sm" type="button" data-open style="justify-self:start">{I("trash", 16)} Remove</button><div class="line"></div><div class="line w2"></div></div><div class="scrim"></div>{d}</div>')
 
 def d21():
@@ -316,7 +347,7 @@ def toast_frame(kind):
          "bot": '<div class="toast bot" role="status"><span>Monstera removed</span><button class="undo" type="button" data-toast-close>Undo</button></div>',
          "inl": ''}[kind]
     bn = '<div class="bnr" role="status">' + I("circle-check", 18) + '<span style="flex:1">Monstera removed from cart.</span><button class="undo" type="button" data-toast-close style="border:0;background:transparent;font:700 .875rem var(--font-body);text-decoration:underline;cursor:pointer;color:inherit">Undo</button></div>' if kind == "inl" else ""
-    return (f'<div class="frame short"><div class="fbar">Cart</div>{bn}<div class="fbody"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">Rs 1,200</span></div>'
+    return (f'<div class="frame short"><div class="fbar">Cart</div>{bn}<div class="fbody"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">PKR 1,200</span></div>'
             f'<button class="kb sec sm" type="button" data-toast style="justify-self:start">Remove item</button><div class="line"></div><div class="line w2"></div></div>{t}</div>')
 
 def d22():
@@ -335,7 +366,7 @@ def d23():
               '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="kb sm" type="button" disabled style="opacity:1">Placing order <span class="dots"><i></i><i></i><i></i></span></button></div>')
     b = stage('<div class="frame short"><div class="fbar">Plants</div><div class="fbody" style="justify-items:center;padding-top:40px"><div class="grow">' + SPROUT_SVG + '<span class="sm">Loading plants</span></div></div></div>'
               '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="kb sm" type="button" disabled style="opacity:1"><span class="spin"></span> Placing order</button><span class="sm">Lists use grey placeholders, full-screen waits use the sprout.</span></div>')
-    c = stage('<div class="frame short"><div class="pbar"></div><div class="fbar">Plants</div><div class="fbody" style="opacity:.55"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">Rs 1,200</span></div><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Peace lily</b><span class="sm">Rs 900</span></div></div></div>'
+    c = stage('<div class="frame short"><div class="pbar"></div><div class="fbar">Plants</div><div class="fbody" style="opacity:.55"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">PKR 1,200</span></div><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Peace lily</b><span class="sm">PKR 900</span></div></div></div>'
               '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="kb sm" type="button" disabled style="opacity:1"><span class="spin"></span> Placing order</button></div>')
     return grp(23, "Loading states", "2.10", "What people see while something loads. These play continuously so you can judge them.",
                opt("23A", "Placeholders only", "Grey shapes shaped like the content, with dots inside buttons.", a, note="Calm and predictable. No brand moment.")
@@ -346,8 +377,8 @@ def d23():
 def cart_frame(mode):
     step = ('<div class="stepper"><button type="button" aria-label="Remove one">' + I("minus", 16, 2.6) + '</button><span>1</span><button type="button" aria-label="Add one">' + I("plus", 16, 2.6) + '</button></div>')
     return (f'<div class="frame short" data-cart="{mode}"><div class="fbar">Plants <span class="cartbtn">{I("shopping-cart", 20)}<span class="badge">0</span></span></div>'
-            f'<div class="fbody"><div class="kc" data-prod><div class="kimg" style="height:80px">{I("leaf", 36, 1.6)}</div><div class="kcb"><b>Monstera</b><span class="sm">Rs 1,200</span>'
-            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="kprice">Rs 1,200</span>'
+            f'<div class="fbody"><div class="kc" data-prod><div class="kimg" style="height:80px">{I("leaf", 36, 1.6)}</div><div class="kcb"><b>Monstera</b><span class="sm">PKR 1,200</span>'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="kprice">PKR 1,200</span>'
             f'<button class="kb sm addbtn" type="button"><span class="l1">Add</span><span class="l2">{I("check", 16, 3)} Added</span><span class="sp">{I("sprout", 22, 2.4)}</span></button>{step}</div></div></div></div></div>')
 
 def d24():
@@ -360,7 +391,7 @@ def d24():
 # PART 3: movement across the page
 # ===================================================================
 def route_frame(kind):
-    plant = ('<div class="kc"><div class="kimg" style="height:90px">' + I("leaf", 44, 1.6) + '</div><div class="kcb"><b>Monstera deliciosa</b><span class="sm">Sample nursery</span><span class="kprice">Rs 1,200</span></div></div><button class="kb sm" type="button" data-go="home" style="justify-self:start">' + I("arrow-left", 16) + ' Back</button>')
+    plant = ('<div class="kc"><div class="kimg" style="height:90px">' + I("leaf", 44, 1.6) + '</div><div class="kcb"><b>Monstera deliciosa</b><span class="sm">Sample nursery</span><span class="kprice">PKR 1,200</span></div></div><button class="kb sm" type="button" data-go="home" style="justify-self:start">' + I("arrow-left", 16) + ' Back</button>')
     home = ('<b style="font:700 1.0625rem var(--font-head)">Plants near you</b>' + card_demo().replace('class="kc"', 'class="kc"', 1) + '<button class="kb sm" type="button" data-go="plant" style="justify-self:start">Open plant ' + I("arrow-right", 16) + '</button>')
     pb = '<div class="pb"></div>' if kind == "c" else ""
     return (f'<div class="frame rt-{kind}" data-rt><div class="fbar">Nursery Panda</div><div class="stack">{pb}<div class="scr" data-scr="home">{home}</div><div class="scr off" data-scr="plant">{plant}</div></div></div>')
@@ -373,7 +404,7 @@ def d25():
 
 def scroll_items(n=7):
     names = ["Monstera", "Peace lily", "Snake plant", "Aloe vera", "Money plant", "Rubber plant", "Jade plant"]
-    return "".join(f'<div class="rcard rv"><div class="kimg">{I("leaf", 22, 1.8)}</div><div><b>{names[i % 7]}</b><div class="sm">Rs {1200 - i * 100:,}</div></div></div>' for i in range(n))
+    return "".join(f'<div class="rcard rv"><div class="kimg">{I("leaf", 22, 1.8)}</div><div><b>{names[i % 7]}</b><div class="sm">PKR {1200 - i * 100:,}</div></div></div>' for i in range(n))
 
 def d26():
     def box(mode, cls):
@@ -393,7 +424,7 @@ def d27():
                + opt("27C", "Shrinks and shows search", "The header gets shorter and a search field appears in it.", box("shrink"), note="Search always in reach. The header never fully leaves."))
 
 def d28():
-    items = "".join(f'<div class="rcard"><div class="kimg">{I("leaf", 22, 1.8)}</div><div><b>Plant {i}</b><div class="sm">Rs {1000 + i * 50:,}</div></div></div>' for i in range(1, 9))
+    items = "".join(f'<div class="rcard"><div class="kimg">{I("leaf", 22, 1.8)}</div><div><b>Plant {i}</b><div class="sm">PKR {1000 + i * 50:,}</div></div></div>' for i in range(1, 9))
     chips = '<div class="hscroll" style="margin-top:4px">' + "".join(f'<span class="chip">{t}</span>' for t in ("Indoor", "Outdoor", "Flowering", "Herbs", "Cactus", "Pots", "Soil", "Seeds", "Tools")) + '</div>'
     def box(cls, extra=""):
         return stage(f'<div class="sbox {cls}"><div class="inner">{items}</div></div>' + extra)
@@ -422,20 +453,46 @@ def d29():
 def plant_card_a(i):
     qa = ('<div class="qa" data-qa><button class="kb addq" type="button" aria-label="Add">' + I("plus", 18, 2.8) + '</button>'
           '<div class="stepper"><button type="button" aria-label="Remove one">' + I("minus", 16, 2.6) + '</button><span>1</span><button type="button" aria-label="Add one">' + I("plus", 16, 2.6) + '</button></div></div>')
-    return f'<div class="kc"><div class="kimg" style="aspect-ratio:1">{I("leaf", 40, 1.6)}{qa}</div><div class="kcb"><b style="font-size:.9375rem">Monstera</b><span class="kprice">Rs {1200 - i * 300:,}</span></div></div>'
+    return f'<div class="kc"><div class="kimg" style="aspect-ratio:1">{I("leaf", 40, 1.6)}{qa}</div><div class="kcb"><b style="font-size:.9375rem">Monstera</b><span class="kprice">PKR {1200 - i * 300:,}</span></div></div>'
+
+VC_SIZES = [("10 in", 300, 360), ("12 in", 450, 520), ("16 in", 700, 800)]
+
+def variant_card(kind="chips", name="Tulsi plant", many=False):
+    """Plant card with the size picker built in, plus Add to cart (like the Nurseries store)."""
+    sizes = VC_SIZES + ([("20 in", 1100, 1250), ("24 in", 1500, 1700)] if many else [])
+    def off(p, w): return round((w - p) * 100 / w)
+    p0, w0 = sizes[0][1], sizes[0][2]
+    if kind == "chips":
+        picker = '<div class="vsz" role="radiogroup" aria-label="Size">' + "".join(
+            f'<button type="button" role="radio" class="chip{" on" if i == 0 else ""}" aria-checked="{"true" if i == 0 else "false"}" data-p="{p:,}" data-w="{w:,}" data-o="{off(p, w)}">{esc(l)}</button>'
+            for i, (l, p, w) in enumerate(sizes)) + '</div>'
+    else:
+        picker = ('<label class="vsel"><span class="sm">Size</span><select class="ki" aria-label="Size">' + "".join(
+            f'<option data-p="{p:,}" data-w="{w:,}" data-o="{off(p, w)}">{esc(l)}</option>' for l, p, w in sizes) + '</select></label>')
+    return (f'<div class="kc vcard" data-vc><div class="kimg" style="aspect-ratio:1">{I("leaf", 44, 1.6)}<span class="off"><span data-os>{off(p0, w0)}</span>% off</span></div>'
+            f'<div class="kcb"><b>{esc(name)}</b><div class="tags"><span>Pet friendly</span><span>Bright light</span></div>'
+            f'<div class="vprice"><span class="kprice">PKR <span data-ps>{p0:,}</span></span><s>PKR <span data-ws>{w0:,}</span></s></div>{picker}'
+            f'<button class="kb sm block addbtn" type="button"><span class="l1">Add to cart</span><span class="l2">{I("check", 16, 3)} Added</span><span class="sp">{I("sprout", 22, 2.4)}</span></button></div></div>')
+
+def vc_stage(kind, many=False):
+    cart = f'<span class="cartbtn">{I("shopping-cart", 20)}<span class="badge">0</span></span>'
+    return stage(f'<div class="vc-top"><span class="sm">Plants</span>{cart}</div><div style="max-width:260px">{variant_card(kind, many=many)}</div><div class="lbl">Pick a size, then Add to cart.</div>', "pg", extra=' data-cart="inplace"')
 
 def d30():
     a = stage('<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' + plant_card_a(0) + plant_card_a(1) + '</div><div class="lbl">Tap the plus.</div>', "pg")
-    bcard = lambda i: f'<div class="kc"><div class="kimg" style="aspect-ratio:1">{I("leaf", 40, 1.6)}</div><div class="kcb"><b style="font-size:.9375rem">Monstera</b><span class="kprice">Rs {1200 - i * 300:,}</span><button class="kb sm block" type="button" style="margin-top:6px">Add to cart</button></div></div>'
+    bcard = lambda i: f'<div class="kc"><div class="kimg" style="aspect-ratio:1">{I("leaf", 40, 1.6)}</div><div class="kcb"><b style="font-size:.9375rem">Monstera</b><span class="kprice">PKR {1200 - i * 300:,}</span><button class="kb sm block" type="button" style="margin-top:6px">Add to cart</button></div></div>'
     b = stage('<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' + bcard(0) + bcard(1) + '</div>', "pg")
-    ccard = ('<div class="kc" data-size><div class="kimg" style="aspect-ratio:2/1">' + I("leaf", 40, 1.6) + '</div><div class="kcb"><b>Monstera</b><span class="kprice">From Rs 900</span>'
+    ccard = ('<div class="kc" data-size><div class="kimg" style="aspect-ratio:2/1">' + I("leaf", 40, 1.6) + '</div><div class="kcb"><b>Monstera</b><span class="kprice">From PKR 900</span>'
              '<div class="opts-size"><span class="chip on">4 in</span><span class="chip">6 in</span><span class="chip">8 in</span></div>'
              '<button class="kb sm choose" type="button" style="margin-top:6px;justify-self:start">Choose size</button></div></div>')
     c = stage(ccard + '<div class="lbl">Tap Choose size.</div>', "pg")
+    d = vc_stage("chips")
     return grp(30, "Plant card and how to add", "2.11", "The card for one plant and the quickest way to put it in the cart.",
                opt("30A", "Plus button on the photo", "One tap adds. The plus turns into minus, 1, plus. Plants with sizes open a sheet instead.", a, rec=True, note="Fastest to fill a cart. Close to what food apps do.")
                + opt("30B", "Add button under the price", "A full-width Add to cart button on every card.", b, note="Obvious, and easy for thumbs. Makes cards taller.")
-               + opt("30C", "Choose first", "The card asks for size, then adds. No quick add.", c, note="Right for plants where size changes the price. Slowest for simple items."))
+               + opt("30C", "Choose first", "The card asks for size, then adds. No quick add.", c, note="Right for plants where size changes the price. Slowest for simple items.")
+               + opt("30D", "Size picker built into the card", "Photo with a discount badge, name, care tags, price with the old price struck through, size chips, then Add to cart. Picking a size updates the price and badge.", d,
+                     note="Your own option, modelled on the Nurseries store. Follow-up F1 compares chips with a dropdown."), 2)
 
 _gid = [0]
 def rate_row(name, val=4.6, size=18):
@@ -548,8 +605,8 @@ def d37():
                + opt("37B", "Tall plants, 3:2 covers", "Plants 4:5, nursery covers 3:2.", col("4/5", "4:5", "3/2", "3:2"), note="Shows tall plants better. Fewer plants per row.")
                + opt("37C", "4:3 for everything", "One shape everywhere.", col("4/3", "4:3", "4/3", "4:3"), note="Simplest rule. Neither plants nor covers are shown at their best."))
 
-ORDERS = [("#4821", "Madina Town", "3 items", "Rs 3,450", "in", "On the way"), ("#4820", "Peoples Colony", "1 item", "Rs 1,200", "ok", "Delivered"),
-          ("#4819", "Eden Valley", "2 items", "Rs 2,100", "wn", "Packing"), ("#4818", "Madina Town", "5 items", "Rs 6,300", "ok", "Delivered")]
+ORDERS = [("#4821", "Madina Town", "3 items", "PKR 3,450", "in", "On the way"), ("#4820", "Peoples Colony", "1 item", "PKR 1,200", "ok", "Delivered"),
+          ("#4819", "Eden Valley", "2 items", "PKR 2,100", "wn", "Packing"), ("#4818", "Madina Town", "5 items", "PKR 6,300", "ok", "Delivered")]
 
 def d38():
     def table(cls):
@@ -621,7 +678,7 @@ def d40():
 
 def pfr(kind):
     items = [("house", "Home"), ("search", "Search"), ("receipt", "Orders"), ("user", "Account")]
-    page = '<div class="fbody"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">Rs 1,200</span></div><div class="line"></div><div class="line w2"></div></div>'
+    page = '<div class="fbody"><div class="kc" style="padding:12px;display:grid;gap:6px"><b>Monstera</b><span class="sm">PKR 1,200</span></div><div class="line"></div><div class="line w2"></div></div>'
     def btn(ic, t, on):
         return f'<button type="button"{" aria-current=true" if on else ""}>{I(ic, 22, 2)}<span>{t}</span></button>'
     if kind == "a":
@@ -643,7 +700,7 @@ def d41():
 # PART 5: the rider app and apps only
 # ===================================================================
 def rider(inner):
-    return (f'<div class="rider k"><div class="job"><span class="lbl">Delivery 1 of 3</span><b>House 12-B, Madina Town</b><span class="sm">Customer: 0312 0000000 · Cash on delivery Rs 3,450</span></div>{inner}</div>')
+    return (f'<div class="rider k"><div class="job"><span class="lbl">Delivery 1 of 3</span><b>House 12-B, Madina Town</b><span class="sm">Customer: 0312 0000000 · Cash on delivery PKR 3,450</span></div>{inner}</div>')
 
 def d42():
     a = rider('<button class="kb block" type="button" data-tapdone style="min-height:60px;font-size:1.125rem">Delivered</button><span class="lbl">Tap it.</span>')
@@ -771,7 +828,7 @@ def a2():
         ("Sign in, Create account", "Log in, Login, Register", "Same words on every screen."),
         ("Add (on cards), Add to cart (on plant page)", "Buy, Get", "Short on a small card, full on the page."),
         ("Cash on delivery", "COD, Pay later", "Written out in full on screen."),
-        ("Rs 1,200", "Rs. 1200, PKR 1200.00", "Final format follows decision 13."),
+        ("PKR 1,200", "Rs 1,200, Rs. 1200, 1,200 rupees, PKR 1200.00", "Final format is decision 13C: PKR, a space, comma for thousands, no decimals."),
         ("35 min, Today by 6 pm, 3:05 pm", "35 minutes approx, 15:05", "Numbers and a 12-hour clock with am or pm."),
         ("Error: what failed, then what to do", "Oops, Sorry, Something went wrong", "Example: Orders did not load. Check your connection and try again."),
         ("Never used anywhere", "seamless, effortless, curated, journey, unlock, elevate, discover, oops, sorry, exclamation marks", "Voice C, locked on 9 Dec."),
@@ -797,7 +854,7 @@ def a3():
 
 def a4():
     poses = [("Happy", "Order placed, welcome, success messages."), ("Delivering", "Order on the way, rider screens."), ("Empty cart", "Empty cart, no orders, no results."),
-             ("Error", "Rare, page not found, server trouble. Looks puzzled, never guilty."), ("Loading", "Full-screen waits, with the growing sprout."), ("Order done", "Delivered, review prompt.")]
+             ("Error", "Rare, page not found, server trouble. Looks puzzled, never guilty."), ("Loading", "App start screen, with the growing sprout. Lists use skeleton shapes (23A)."), ("Order done", "Delivered, review prompt.")]
     li = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in poses)
     return (f'<section class="opt" id="a4"><div class="wrap"><div class="opt-head"><h2>A4. Mascot poses</h2><p>Six poses, as written in step 2.3. I draw all six at once after you approve the list, then show them on the logo page. '
             f'<span class="plan">Plan step 2.3.</span></p></div><table class="words"><thead><tr><th>Pose</th><th>Where it appears</th></tr></thead><tbody>{li}</tbody></table></div></section>')
@@ -825,19 +882,19 @@ PARTS = [
 
 STEP_ROWS = [
     ("2.1", "Inventory what exists and what is needed", "done", "Done", "Finished 9 Dec."),
-    ("2.2", "Lock the brand foundation", "most", "Nearly done", "Voice, colours and fonts are locked. The word list and the differences from food apps are approvals A2 and A3."),
-    ("2.3", "Final logo and mascot", "most", "Nearly done", "Logo, wordmark, mascot, favicon and app icons are locked. Six mascot poses are left to draw (A4)."),
-    ("2.4", "Colour system", "here", "This page", "Decisions 8 to 11 and the colour scales in A5."),
-    ("2.5", "Typography", "here", "This page", "Decisions 12 to 14."),
-    ("2.6", "Layout and feel tokens", "most", "Half locked", "Shape, depth and motion are locked. This page settles how things feel and move: decisions 15 to 28."),
-    ("2.7", "Icons, illustration and photography", "most", "Half locked", "Icon style is locked. This page covers the icon set (A1), empty screens and photo shapes (36, 37)."),
-    ("2.8", "Design-system repo and token pipeline", "most", "Half done", "The repo and this site are live. The token file and build come after your answers. No decisions from you."),
+    ("2.2", "Lock the brand foundation", "dec", "Decided", "Voice, colours, fonts, word list (A2) and differences from food apps (A3) are all settled."),
+    ("2.3", "Final logo and mascot", "most", "Poses next", "Logo, wordmark, mascot, favicon and app icons are locked. The six poses are approved and get drawn next."),
+    ("2.4", "Colour system", "dec", "Decided", "Decisions 8 to 11 and the scales in A5 are settled. The token file is written in 2.8."),
+    ("2.5", "Typography", "dec", "Decided", "Decisions 12 to 14 are settled."),
+    ("2.6", "Layout and feel tokens", "dec", "Decided", "Shape, depth, motion, hover, press, focus and page movement are settled (decisions 15 to 28)."),
+    ("2.7", "Icons, illustration and photography", "most", "Mostly decided", "Icon set approved (A1). Empty screens and photo shapes decided. Card payment marks are follow-up F3."),
+    ("2.8", "Design-system repo and token pipeline", "most", "Next", "The repo and this site are live. The token file and build start now, from your answers."),
     ("2.9", "One component in all three stacks", "todo", "Not started", "Needs the tokens. No decisions from you."),
-    ("2.10", "Web components, basics", "todo", "Not started", "How they look is decided in 15 to 24. Building them needs no more questions."),
-    ("2.11", "Web components, shopping and data", "todo", "Not started", "How they look is decided in 29 to 33 and 36 to 41."),
-    ("2.12", "Phone app components", "todo", "Not started", "How they look is decided in 41 to 45."),
+    ("2.10", "Web components, basics", "dec", "Look decided", "How they look is decided in 15 to 24. Building them needs no more questions."),
+    ("2.11", "Web components, shopping and data", "most", "Mostly decided", "Look decided in 29 to 33 and 36 to 41. The plant card with size picker is follow-up F1."),
+    ("2.12", "Phone app components", "dec", "Look decided", "How they look is decided in 41 to 45."),
     ("2.13", "The living style guide page", "most", "Draft live", "This site is the draft. It becomes the full guide once the tokens exist. No decisions from you."),
-    ("2.14", "Patterns and key screens", "todo", "Not started", "Decisions 34 and 35 set the structure. You review the finished customer and vendor screens."),
+    ("2.14", "Patterns and key screens", "most", "Mostly decided", "Home and header structure decided (34, 35). The city picker is follow-up F2. You review the finished customer and vendor screens."),
     ("2.15", "Enforce the rule in every repo", "todo", "Not started", "No decisions from you."),
     ("2.16", "Budgets and automatic checks", "todo", "Not started", "No decisions from you."),
     ("2.17", "Review rounds and sign-off of v1.0", "todo", "Not started", "You review and approve."),
@@ -845,25 +902,31 @@ STEP_ROWS = [
 
 def page():
     h = '<main id="main"><div class="wrap"><div class="head"><h1>Decisions, batch 2</h1>'
-    h += ('<p class="lede">Everything about how the product feels that is still open: 38 decisions in five parts and 5 approvals. Every option is live. Switch Light and Dark at the top, hover, click and scroll inside the samples. '
-          'Motion samples always play here so you can judge them. The real apps respect the reduced-motion setting.</p></div>')
-    h += ('<div class="replybox"><h2>How to answer</h2><p>Reply <code class="k1">all mine</code> to accept every option tagged My pick and the five approvals. '
-          'To change some, write them after it, like <code class="k1">all mine except 12C 20A 33B</code>. Or give your own picks one by one. Anything you do not mention stays as My pick.</p>'
-          '<p>Footer and filters are left out on purpose. I draw them in the screen review (step 2.14), where they are easier to judge.</p></div>')
-    # progress table
-    rows = "".join(f'<tr><td>{n}</td><td>{esc(t)}</td><td><span class="st {c}">{esc(s)}</span></td><td>{esc(d)}</td></tr>' for n, t, c, s, d in STEP_ROWS)
-    h += ('<h2 style="font-size:1.75rem;margin:8px 0 12px">Where Phase 2 stands</h2><div class="scroll-x"><table class="steps"><thead><tr><th>Step</th><th>What</th><th>Status</th><th>What happens to it</th></tr></thead>'
-          f'<tbody>{rows}</tbody></table></div>')
-    h += ('<p class="sm" style="margin-top:12px;max-width:70ch">1 of 17 is fully done. Three more are nearly done or half done. This page finishes the decisions for steps 2.4 to 2.7 and fixes how components look for steps 2.10 to 2.14. '
-          'Steps 2.8 to 2.17 are build work that needs no further decisions from you, except your review of the key screens at 2.14 and the sign-off at 2.17.</p>')
+    h += ('<p class="lede">Answered by you on 9 Dec 2026, 2:18 pm PKT. The option you chose is outlined and tagged Chosen. Where it differs from mine, my pick stays visible in grey. '
+          'All 38 decisions and the 5 approvals are recorded. Three follow-ups your answers raised are on the next page, Decisions 3.</p></div>')
+    h += ('<div class="replybox"><h2>What changed after your answers</h2><ul class="sm" style="margin:0;padding-left:20px;display:grid;gap:4px">'
+          '<li><b>Price format is PKR 1,200</b> (13C). The word list in A2 now says so.</li>'
+          '<li><b>Loading is skeleton shapes</b> (23A). The growing sprout stays only on the app start screen; that is my call, tell me if you want it elsewhere.</li>'
+          '<li><b>Plant card has a size picker built in</b> (30D, like the Nurseries store). Follow-up F1 compares chips with a dropdown.</li>'
+          '<li><b>Header gets a city picker</b> (35B plus F2). Follow-up F2 has three placements.</li>'
+          '<li><b>Checkbox tick fixed.</b> It was nearly invisible in light mode because a style rule outranked the checked colour.</li>'
+          '<li><b>Money system noted.</b> A proper income and money system, like Foodpanda has, comes after launch: rider earnings, vendor payouts, a wallet. It is on the tracker.</li></ul></div>')
+    h += '<h2 style="font-size:1.75rem;margin:8px 0 12px">Where Phase 2 stands</h2>'
+    rows = "".join(f'<tr><td>{n}</td><td>{esc(t)}</td><td><span class="st {c}">{esc(sx)}</span></td><td>{esc(d)}</td></tr>' for n, t, c, sx, d in STEP_ROWS)
+    h += f'<div class="scroll-x"><table class="steps"><thead><tr><th>Step</th><th>What</th><th>Status</th><th>What happens to it</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    h += ('<p class="sm" style="margin-top:12px;max-width:70ch">1 of 17 is ticked off, because a step is ticked only when it is done and tested. Every decision for steps 2.4 to 2.7 and for how components look is now made. '
+          'Next I write the token file (2.8), draw the six mascot poses (2.3) and start the components. Your remaining work is the three follow-ups, your review of the key screens at 2.14 and the sign-off at 2.17.</p>')
     h += '<ul class="jump" aria-label="Jump to a part">' + "".join(f'<li><a href="#p{n}">{esc(t.split(". ", 1)[1])}</a></li>' for n, t, _, _ in PARTS) + '<li><a href="#a1">Approvals A1 to A5</a></li></ul></div>'
     for n, title, sub, fns in PARTS:
         h += f'<section class="part" id="p{n}"><div class="wrap"><h2>{esc(title)}</h2><p>{esc(sub)}</p></div></section>'
         for fn in fns:
             h += fn()
-    h += '<section class="part" id="approvals"><div class="wrap"><h2>Approvals</h2><p>No pick needed. These stand unless you say otherwise. A5 is built on the neutral you pick in decision 10 (shown with 10A).</p></div></section>'
-    h += a1() + a2() + a3() + a4() + a5()
-    h += '<section class="part"><div class="wrap"><div class="replybox"><h2>Reply</h2><p>Reply <code class="k1">all mine</code>, or <code class="k1">all mine except</code> and the ones you want different. I record every answer, build the token file from them, and start the build steps.</p></div></div></section>'
+    h += '<section class="part" id="approvals"><div class="wrap"><h2>Approvals</h2><p>All five approved on 9 Dec 2026, 2:18 pm PKT, with the notes below.</p></div></section>'
+    h += approved(a1(), "Approved. Card payments get an obvious Visa mark, like other stores. Follow-up F3 shows it.")
+    h += approved(a2(), "Approved. The price row now follows your choice of PKR (13C).")
+    h += approved(a3(), "Approved. Noted: you want a proper income and money system like Foodpanda has, eventually. It is on the tracker as a later phase and does not change launch screens.")
+    h += approved(a4(), "Approved. Since you chose skeleton loaders (23A), the Loading pose is used on the app start screen only.")
+    h += approved(a5(), "Approved.")
     return h + '</main>'
 
 EXTRA_HEAD = '<link rel="stylesheet" href="d2.css">'

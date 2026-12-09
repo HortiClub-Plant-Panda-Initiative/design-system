@@ -165,3 +165,24 @@
     i.addEventListener('input', u); u();
   });
 })();
+
+/* Follow-ups: plant card size picker */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  $$('[data-vc]').forEach(function (c) {
+    var ps = $('[data-ps]', c), ws = $('[data-ws]', c), os = $('[data-os]', c);
+    function apply(el) {
+      ps.textContent = el.getAttribute('data-p'); ws.textContent = el.getAttribute('data-w'); os.textContent = el.getAttribute('data-o');
+      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    }
+    $$('.vsz .chip', c).forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        $$('.vsz .chip', c).forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+        ch.classList.add('on'); ch.setAttribute('aria-checked', 'true'); apply(ch);
+      });
+    });
+    var sel = $('select', c);
+    if (sel) sel.addEventListener('change', function () { apply(sel.options[sel.selectedIndex]); });
+  });
+})();
