@@ -10,6 +10,8 @@ export interface GalleryItem {
   type?: "image" | "video" | undefined;
   /** Smaller copies of the photo for small screens, in the usual srcset form. */
   srcSet?: string | undefined;
+  /** A small copy for the row of small photos. Without it the small photos load the full photo. */
+  thumbSrc?: string | undefined;
 }
 
 export interface GalleryProps {
@@ -99,7 +101,7 @@ export function Gallery({ items, label, sizes, emptyLabel = "No photo yet", labe
           {items.map((thumb, i) => (
             <li key={`${i}-${thumb.src}`} className="np-gallery__thumb-item">
               <button type="button" className="np-gallery__thumb np-ring" aria-label={text.show(i + 1, total)} aria-current={i === at ? "true" : undefined} onClick={() => setIndex(i)}>
-                {thumb.type === "video" ? <span className="np-gallery__thumb-video">{text.video}</span> : <img src={thumb.src} alt="" loading="lazy" decoding="async" />}
+                {thumb.type === "video" ? <span className="np-gallery__thumb-video">{text.video}</span> : <img src={thumb.thumbSrc ?? thumb.src} alt="" loading="lazy" decoding="async" />}
               </button>
             </li>
           ))}

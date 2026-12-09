@@ -94,6 +94,12 @@ describe("Gallery", () => {
     expect(await a11yProblems(container)).toEqual([]);
   });
 
+  it("uses the small copy for the row of small photos when there is one", () => {
+    const { container } = render(<Gallery items={[{ src: "/big-a.jpg", thumbSrc: "/small-a.jpg", alt: "A" }, { src: "/big-b.jpg", alt: "B" }]} label="Photos" />);
+    const thumbs = [...container.querySelectorAll(".np-gallery__thumb img")].map((img) => img.getAttribute("src"));
+    expect(thumbs).toEqual(["/small-a.jpg", "/big-b.jpg"]);
+  });
+
   it("has no arrows or small photos for a single photo, and a quiet box for none", async () => {
     const { rerender, container } = render(<Gallery items={items.slice(0, 1)} label="Photos" />);
     expect(screen.queryByRole("button")).toBeNull();
