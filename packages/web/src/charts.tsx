@@ -1,4 +1,4 @@
-import { tokens } from "@horticlub-plant-panda-initiative/tokens/native";
+import { tokens } from "@nurserypanda/tokens/native";
 import { useCallback, useId, useState, type ReactNode } from "react";
 import { Button } from "./button.js";
 import { cx } from "./cx.js";

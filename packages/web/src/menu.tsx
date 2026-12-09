@@ -1,4 +1,4 @@
-import { tokens } from "@horticlub-plant-panda-initiative/tokens/native";
+import { tokens } from "@nurserypanda/tokens/native";
 import { Check } from "lucide-react";
 import { DropdownMenu as RadixMenu } from "radix-ui";
 import type { ComponentPropsWithRef, ReactNode } from "react";

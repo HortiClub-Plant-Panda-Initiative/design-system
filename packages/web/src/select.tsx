@@ -1,5 +1,5 @@
 import { Check, ChevronDown } from "lucide-react";
-import { tokens } from "@horticlub-plant-panda-initiative/tokens/native";
+import { tokens } from "@nurserypanda/tokens/native";
 import { Select as RadixSelect } from "radix-ui";
 import { cx } from "./cx.js";
 import { useFieldControl } from "./field.js";

@@ -1,5 +1,5 @@
 import { ArrowRight, Banknote, Bell, ChartColumn, Ellipsis, Heart, House, Leaf, LogOut, MapPin, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash, Truck, Users, X } from "lucide-react";
-import { formatPrice } from "@horticlub-plant-panda-initiative/tokens/format";
+import { formatPrice } from "@nurserypanda/tokens/format";
 import { useState, type FormEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {

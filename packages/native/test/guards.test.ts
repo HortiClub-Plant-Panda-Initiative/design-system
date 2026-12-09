@@ -39,7 +39,7 @@ describe("native source uses only design tokens", () => {
   });
 
   it("only uses icons on the approved list", () => {
-    const allowed = JSON.parse(readFileSync(join(srcDir, "..", "node_modules", "@horticlub-plant-panda-initiative", "tokens", "dist", "allowed.json"), "utf8")) as { lucideIcons: string[] };
+    const allowed = JSON.parse(readFileSync(join(srcDir, "..", "node_modules", "@nurserypanda", "tokens", "dist", "allowed.json"), "utf8")) as { lucideIcons: string[] };
     const approved = new Set(allowed.lucideIcons.map((n) => n.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase())));
     for (const { name, code } of files) {
       for (const m of code.matchAll(/import\s*\{([^}]+)\}\s*from\s*"lucide-react-native"/g)) {

@@ -1,8 +1,15 @@
 name: publish
 
-# Publishes the three packages to GitHub Packages when a push to main changes a package version (a release is
-# a version bump, all three packages move together). Versions already in the registry are skipped, so a
-# re-run is safe. It uses the workflow's own GITHUB_TOKEN, so no secret has to be set up for publishing.
+# Publishes the three packages to npm (organisation scope @nurserypanda) when a push to main changes a package
+# version. A release is a version bump, all three packages move together. Versions already on npm are skipped,
+# so a re-run is safe.
+#
+# Authentication is npm trusted publishing: GitHub's OIDC identity (id-token: write), no stored token. npm only
+# allows trusted publishing for a package that already exists, so the very first release of a package reads the
+# optional NPM_TOKEN secret. Once every package has a trusted publisher on npmjs.com, delete that secret.
+#
+# Each package is packed with pnpm first (it rewrites workspace:* to real versions) and the tarball is published
+# with npm (the npm CLI is what speaks trusted publishing).
 on:
   push:
     branches: [main]
@@ -13,7 +20,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 jobs:
   publish:
@@ -25,8 +32,9 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          registry-url: https://npm.pkg.github.com
-          scope: "@horticlub-plant-panda-initiative"
+          registry-url: https://registry.npmjs.org
+      - name: Trusted publishing needs npm 11.5.1 or newer
+        run: npm install -g npm@11 && npm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm test
@@ -37,7 +45,20 @@ jobs:
             v=$(node -p "require('./packages/$p/package.json').version")
             [ "$v" = "$t" ] || { echo "packages/$p is $v but tokens is $t"; exit 1; }
           done
-      - name: Publish (versions already in the registry are skipped)
-        run: pnpm -r publish --no-git-checks
+      - name: Publish (versions already on npm are skipped)
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FIRST_RELEASE_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "${FIRST_RELEASE_TOKEN:-}" ]; then export NODE_AUTH_TOKEN="$FIRST_RELEASE_TOKEN"; fi
+          mkdir -p /tmp/tarballs
+          for p in tokens web native; do
+            name=$(node -p "require('./packages/$p/package.json').name")
+            version=$(node -p "require('./packages/$p/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already on npm, skipping"
+              continue
+            fi
+            (cd "packages/$p" && pnpm pack --pack-destination /tmp/tarballs)
+            npm publish "/tmp/tarballs/nurserypanda-$p-$version.tgz" --access public
+          done

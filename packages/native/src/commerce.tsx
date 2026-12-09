@@ -1,5 +1,5 @@
-import { discountPercent, ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@horticlub-plant-panda-initiative/tokens/commerce";
-import { formatPrice } from "@horticlub-plant-panda-initiative/tokens/format";
+import { discountPercent, ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@nurserypanda/tokens/commerce";
+import { formatPrice } from "@nurserypanda/tokens/format";
 import { Check, ChevronDown, ChevronUp, CircleCheck, Clock, House, MapPin, Minus, Package, ShoppingBag, Sprout, Trash, Truck, X, type LucideIcon } from "lucide-react-native";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Image, View, type StyleProp, type ViewStyle } from "react-native";

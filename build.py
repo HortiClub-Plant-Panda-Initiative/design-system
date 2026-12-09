@@ -501,7 +501,7 @@ def build_components():
     h = h.replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="components/components.css">\n<link rel="stylesheet" href="components/demo.css">')
     h += """<main id="main"><div class="wrap">
   <div class="head"><h1>Web components</h1>
-  <p class="lede">These are the real components from the <code>@horticlub-plant-panda-initiative/web</code> package, not pictures of them: click, type, press Tab and the arrow keys, switch Light and Dark above, and narrow the window below 768 px wide to see dropdowns become bottom sheets. Tier 1 (step 2.10, done): buttons, links, form controls, chips, badges, avatar, rating, loading pieces, tabs, accordion, dialog, drawer, menu, tooltip, popover, toast and the layout pieces. Tier 2 (step 2.11, built): price, plant card, nursery card, cart line, order card, order timeline, empty and error states, banner, breadcrumb, pagination, header, footer, the vendor and admin side menu and page frame, the address picker and map markers, data table, stat cards, and bar and line charts.</p></div>
+  <p class="lede">These are the real components from the <code>@nurserypanda/web</code> package, not pictures of them: click, type, press Tab and the arrow keys, switch Light and Dark above, and narrow the window below 768 px wide to see dropdowns become bottom sheets. Tier 1 (step 2.10, done): buttons, links, form controls, chips, badges, avatar, rating, loading pieces, tabs, accordion, dialog, drawer, menu, tooltip, popover, toast and the layout pieces. Tier 2 (step 2.11, built): price, plant card, nursery card, cart line, order card, order timeline, empty and error states, banner, breadcrumb, pagination, header, footer, the vendor and admin side menu and page frame, the address picker and map markers, data table, stat cards, and bar and line charts.</p></div>
   <noscript><p class="lede">This page needs JavaScript to show the live components.</p></noscript>
   <div id="demo-root"></div>
 </div></main>
@@ -515,7 +515,7 @@ def build_native():
     h = h.replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="native/demo.css">')
     h += """<main id="main"><div class="wrap">
   <div class="head"><h1>Phone components</h1>
-  <p class="lede">These are the real React Native components from the <code>@horticlub-plant-panda-initiative/native</code> package, drawn in your browser by react-native-web. They share the colours, sizes, words and order rules of the web components, so a screen looks the same on a phone and on a computer. Switch Light and Dark above and press the buttons. This page shows layout, colours, roles and labels. Touch feel, vibration, native pull to refresh and the notch are checked on a real phone when the apps are built (Phases 6 to 8).</p></div>
+  <p class="lede">These are the real React Native components from the <code>@nurserypanda/native</code> package, drawn in your browser by react-native-web. They share the colours, sizes, words and order rules of the web components, so a screen looks the same on a phone and on a computer. Switch Light and Dark above and press the buttons. This page shows layout, colours, roles and labels. Touch feel, vibration, native pull to refresh and the notch are checked on a real phone when the apps are built (Phases 6 to 8).</p></div>
   <noscript><p class="lede">This page needs JavaScript to show the live components.</p></noscript>
   <div id="native-root"></div>
 </div></main>

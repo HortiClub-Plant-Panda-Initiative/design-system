@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "site")
 WEB_SRC = os.path.join(HERE, "packages", "web", "src")
 NATIVE_SRC = os.path.join(HERE, "packages", "native", "src")
-PKG = "@horticlub-plant-panda-initiative"
+PKG = "@nurserypanda"
 
 
 def esc(s):

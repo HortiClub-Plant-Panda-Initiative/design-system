@@ -69,7 +69,7 @@ import {
   type MascotPose,
   type OrderStatus,
 } from "../src/index.js";
-import { formatPrice } from "@horticlub-plant-panda-initiative/tokens/format";
+import { formatPrice } from "@nurserypanda/tokens/format";
 
 type Mode = "light" | "dark";
 

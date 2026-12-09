@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useColorScheme } from "react-native";
-import { themes, type ThemeName } from "@horticlub-plant-panda-initiative/tokens/native";
+import { themes, type ThemeName } from "@nurserypanda/tokens/native";
 
 export type ThemeMode = ThemeName | "system";
 

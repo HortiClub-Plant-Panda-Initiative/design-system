@@ -1,5 +1,5 @@
-import { discountPercent } from "@horticlub-plant-panda-initiative/tokens/commerce";
-import { formatPrice } from "@horticlub-plant-panda-initiative/tokens/format";
+import { discountPercent } from "@nurserypanda/tokens/commerce";
+import { formatPrice } from "@nurserypanda/tokens/format";
 import { cx } from "./cx.js";
 
 /** Whole-number discount, for example 20 for 20% off. 0 when there is no discount. The sum lives in the tokens package so web and native agree. */

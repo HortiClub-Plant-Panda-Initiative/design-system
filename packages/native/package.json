@@ -1,5 +1,5 @@
 {
-  "name": "@horticlub-plant-panda-initiative/native",
+  "name": "@nurserypanda/native",
   "version": "0.3.0",
   "description": "Nursery Panda React Native components. Values come only from the design tokens.",
   "type": "module",
@@ -10,7 +10,7 @@
     "directory": "packages/native"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "files": [
     "dist"
@@ -28,7 +28,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@horticlub-plant-panda-initiative/tokens": "^0.3.0",
+    "@nurserypanda/tokens": "^0.3.0",
     "react": "^19.0.0",
     "react-native": ">=0.80.0",
     "lucide-react-native": ">=0.400.0",
@@ -36,7 +36,7 @@
     "react-native-svg": ">=15.0.0"
   },
   "devDependencies": {
-    "@horticlub-plant-panda-initiative/tokens": "workspace:*",
+    "@nurserypanda/tokens": "workspace:*",
     "@testing-library/jest-dom": "^6.10.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",

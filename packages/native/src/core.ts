@@ -1,5 +1,5 @@
 // Shared style helpers. Every number and colour comes from the design tokens, and a test fails on a raw one.
-import { tokens, type ThemeName } from "@horticlub-plant-panda-initiative/tokens/native";
+import { tokens, type ThemeName } from "@nurserypanda/tokens/native";
 import type { BoxShadowValue, TextStyle, ViewStyle } from "react-native";
 
 export const { size, radius, border, space, text, motion, themes, icon } = tokens;

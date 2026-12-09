@@ -1,5 +1,5 @@
 {
-  "name": "@horticlub-plant-panda-initiative/web",
+  "name": "@nurserypanda/web",
   "version": "0.3.0",
   "description": "Nursery Panda React components for the web. Styles come only from the design tokens.",
   "type": "module",
@@ -10,7 +10,7 @@
     "directory": "packages/web"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "files": [
     "dist"
@@ -31,12 +31,12 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@horticlub-plant-panda-initiative/tokens": "^0.3.0",
+    "@nurserypanda/tokens": "^0.3.0",
     "lucide-react": ">=0.468.0",
     "react": "^19.0.0"
   },
   "devDependencies": {
-    "@horticlub-plant-panda-initiative/tokens": "workspace:*",
+    "@nurserypanda/tokens": "workspace:*",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.1",
     "@testing-library/user-event": "^14.6.14",

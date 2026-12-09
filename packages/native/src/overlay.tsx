@@ -2,7 +2,7 @@ import { ChevronDown, X, type LucideIcon } from "lucide-react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Animated, Easing, Modal, PanResponder, Platform, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
-import { tokens } from "@horticlub-plant-panda-initiative/tokens/native";
+import { tokens } from "@nurserypanda/tokens/native";
 import { Button } from "./button.js";
 import { IconButton } from "./controls.js";
 import { border, motion, radius, size, space, statusColors, sticker, themes, type StatusTone } from "./core.js";

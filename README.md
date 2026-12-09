@@ -51,18 +51,20 @@ Not yet in the tokens: the Urdu font for the rider app (decision 14B, needed in 
 CI (`.github/workflows/tokens.yml`) runs the build, fails if `site/tokens` is stale, then runs the tests.
 
 ## Packages and how apps use them (step 2.9)
-Three packages are published to GitHub Packages under the scope `@horticlub-plant-panda-initiative`: `tokens`, `web` and `native`. A release is a version bump: change `version` in all three `package.json` files and merge to `main`. `.github/workflows/publish.yml` then builds, tests and publishes with the workflow's own token, and skips versions that are already published. (Tags cannot be pushed from Claude's cloud environment, so the workflow does not wait for one.)
+Three packages are published to the public npm registry under the organisation scope `@nurserypanda`: `tokens`, `web` and `native`. A release is a version bump: change `version` in all three `package.json` files and merge to `main`. `.github/workflows/publish.yml` then builds, tests, packs each package with pnpm (which turns `workspace:*` into real versions) and publishes the tarballs with npm. Versions already on npm are skipped. (Tags cannot be pushed from Claude's cloud environment, so the workflow does not wait for one.)
+
+Publishing uses npm trusted publishing: GitHub proves to npm which repository and workflow is publishing, so there is no token to store or rotate. The one exception is the very first release of a package, because npm only lets a package use trusted publishing once it exists; that release reads an optional `NPM_TOKEN` repository secret, which is deleted afterwards. Each package's trusted publisher is set on npmjs.com (package, Settings, Trusted Publisher): organisation `HortiClub-Plant-Panda-Initiative`, repository `design-system`, workflow `publish.yml`.
 
 Web app (Next or Vite):
 ```
-@import "@horticlub-plant-panda-initiative/tokens/tokens.css";
-@import "@horticlub-plant-panda-initiative/web/styles.css";
+@import "@nurserypanda/tokens/tokens.css";
+@import "@nurserypanda/web/styles.css";
 ```
 ```tsx
-import { Button } from "@horticlub-plant-panda-initiative/web";
+import { Button } from "@nurserypanda/web";
 <Button variant="secondary">Details</Button>
 ```
-Expo app: wrap the app once in `NpThemeProvider` (light by default, `mode="system"` follows the phone), load `Inter_600SemiBold` and the other Expo font faces named in `tokens/native`, then `import { Button } from "@horticlub-plant-panda-initiative/native"`. The native package ships ES modules and CommonJS, so Metro and Jest need no extra config.
+Expo app: wrap the app once in `NpThemeProvider` (light by default, `mode="system"` follows the phone), load `Inter_600SemiBold` and the other Expo font faces named in `tokens/native`, then `import { Button } from "@nurserypanda/native"`. The native package ships ES modules and CommonJS, so Metro and Jest need no extra config.
 
 The native package needs these peer packages in the app: `react-native-svg` (mascot, sparkline), `lucide-react-native` (icons), `react-native-safe-area-context` (notch and home bar; wrap the app in its `SafeAreaProvider`). For vibration, wrap the app in `HapticsProvider adapter={expoHaptics(Haptics)}` with `expo-haptics`; without it nothing vibrates. For toasts, wrap the app once in `ToastProvider`.
 

@@ -1,5 +1,5 @@
 {
-  "name": "@horticlub-plant-panda-initiative/tokens",
+  "name": "@nurserypanda/tokens",
   "version": "0.3.0",
   "description": "Nursery Panda design tokens: CSS variables, Tailwind v4 theme and React Native theme, generated from one set of JSON files.",
   "type": "module",
@@ -46,6 +46,6 @@
     "directory": "packages/tokens"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   }
 }

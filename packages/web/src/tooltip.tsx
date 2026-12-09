@@ -1,4 +1,4 @@
-import { tokens } from "@horticlub-plant-panda-initiative/tokens/native";
+import { tokens } from "@nurserypanda/tokens/native";
 import { Tooltip as RadixTooltip } from "radix-ui";
 import type { ReactElement, ReactNode } from "react";
 import { cx } from "./cx.js";

@@ -1,6 +1,6 @@
 // Pure style data for the Button, built only from the design tokens. No React Native code runs here,
 // so the same numbers can be tested in Node and compared with the web stylesheet.
-import { tokens, type ThemeName } from "@horticlub-plant-panda-initiative/tokens/native";
+import { tokens, type ThemeName } from "@nurserypanda/tokens/native";
 import type { BoxShadowValue, TextStyle, ViewStyle } from "react-native";
 
 export type ButtonVariant = "primary" | "secondary" | "warm";

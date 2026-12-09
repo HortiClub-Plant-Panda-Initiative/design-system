@@ -1,4 +1,4 @@
-import type { tokens } from "@horticlub-plant-panda-initiative/tokens/native";
+import type { tokens } from "@nurserypanda/tokens/native";
 import type { CSSProperties, ElementType, ReactNode } from "react";
 import { cx } from "./cx.js";
 
