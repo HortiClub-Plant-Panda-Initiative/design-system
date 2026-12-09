@@ -1,0 +1,258 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "head": {
+        "$value": [
+          "Bricolage Grotesque",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Headings, prices and display type.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "native": {
+              "700": "BricolageGrotesque_700Bold",
+              "800": "BricolageGrotesque_800ExtraBold"
+            }
+          }
+        }
+      },
+      "body": {
+        "$value": [
+          "Inter",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Body text, labels and numbers in tables.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "native": {
+              "400": "Inter_400Regular",
+              "500": "Inter_500Medium",
+              "600": "Inter_600SemiBold"
+            }
+          }
+        }
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400,
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove"
+          }
+        }
+      },
+      "medium": {
+        "$value": 500,
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove"
+          }
+        }
+      },
+      "semibold": {
+        "$value": 600,
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove"
+          }
+        }
+      },
+      "bold": {
+        "$value": 700,
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove"
+          }
+        }
+      },
+      "extrabold": {
+        "$value": 800,
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove"
+          }
+        }
+      }
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.head}",
+        "fontSize": "40px",
+        "fontWeight": "{font.weight.extrabold}",
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Hero and page-opening lines. 40 px on phones, 52 px from the lg breakpoint.",
+      "$extensions": {
+        "np": {
+          "decision": "12B",
+          "desktopSize": "52px"
+        }
+      }
+    },
+    "h1": {
+      "$value": {
+        "fontFamily": "{font.family.head}",
+        "fontSize": "30px",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Page titles. 30 px, 36 px from lg.",
+      "$extensions": {
+        "np": {
+          "decision": "12B",
+          "desktopSize": "36px"
+        }
+      }
+    },
+    "h2": {
+      "$value": {
+        "fontFamily": "{font.family.head}",
+        "fontSize": "24px",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Section titles. 24 px, 28 px from lg.",
+      "$extensions": {
+        "np": {
+          "decision": "12B",
+          "desktopSize": "28px"
+        }
+      }
+    },
+    "h3": {
+      "$value": {
+        "fontFamily": "{font.family.head}",
+        "fontSize": "20px",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": 1.25,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Card and panel titles.",
+      "$extensions": {
+        "np": {
+          "decision": "12B"
+        }
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "16px",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": 1.5,
+        "letterSpacing": "0em"
+      },
+      "$description": "Body text. Never smaller than 16 px.",
+      "$extensions": {
+        "np": {
+          "decision": "12B"
+        }
+      }
+    },
+    "small": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "14px",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": 1.45,
+        "letterSpacing": "0em"
+      },
+      "$description": "Secondary lines, metadata.",
+      "$extensions": {
+        "np": {
+          "decision": "12B"
+        }
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "12px",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": 1.4,
+        "letterSpacing": "0em"
+      },
+      "$description": "Smallest text: timestamps, legal lines.",
+      "$extensions": {
+        "np": {
+          "decision": "12B"
+        }
+      }
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "16px",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": 1.25,
+        "letterSpacing": "0em"
+      },
+      "$description": "Button and tab labels.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "label-sm": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "14px",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": 1.25,
+        "letterSpacing": "0em"
+      },
+      "$description": "Chip, badge and small button labels.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "rider-body": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "18px",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": 1.45,
+        "letterSpacing": "0em"
+      },
+      "$description": "Rider app body text, larger for use outdoors.",
+      "$extensions": {
+        "np": {
+          "decision": "43C"
+        }
+      }
+    },
+    "rider-label": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "18px",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": 1.25,
+        "letterSpacing": "0em"
+      },
+      "$description": "Rider app button labels.",
+      "$extensions": {
+        "np": {
+          "decision": "43C"
+        }
+      }
+    }
+  }
+}

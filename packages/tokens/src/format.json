@@ -1,0 +1,90 @@
+{
+  "format": {
+    "currency": {
+      "code": {
+        "$value": "PKR",
+        "$extensions": {
+          "np": {
+            "decision": "13C"
+          }
+        }
+      },
+      "pattern": {
+        "$value": "PKR {amount}",
+        "$description": "Code, a space, then the amount.",
+        "$extensions": {
+          "np": {
+            "decision": "13C"
+          }
+        }
+      },
+      "thousands": {
+        "$value": ",",
+        "$extensions": {
+          "np": {
+            "decision": "13C"
+          }
+        }
+      },
+      "decimals": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Whole rupees only.",
+        "$extensions": {
+          "np": {
+            "decision": "13C"
+          }
+        }
+      }
+    },
+    "language": {
+      "default": {
+        "$value": "en",
+        "$extensions": {
+          "np": {
+            "decision": "14B"
+          }
+        }
+      },
+      "rider": {
+        "$value": [
+          "en",
+          "ur"
+        ],
+        "$description": "The rider app ships English and Urdu.",
+        "$extensions": {
+          "np": {
+            "decision": "14B"
+          }
+        }
+      }
+    }
+  },
+  "theme": {
+    "default": {
+      "$value": "light",
+      "$description": "Always opens in light until someone changes it.",
+      "$extensions": {
+        "np": {
+          "decision": "44B"
+        }
+      }
+    },
+    "attribute": {
+      "$value": "data-theme",
+      "$extensions": {
+        "np": {
+          "decision": "44B"
+        }
+      }
+    },
+    "storage-key": {
+      "$value": "np-theme",
+      "$extensions": {
+        "np": {
+          "decision": "44B"
+        }
+      }
+    }
+  }
+}

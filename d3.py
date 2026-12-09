@@ -2,10 +2,13 @@
 import gen_marks2 as m2
 from d2 import I, grp, stage, esc, variant_card, vc_stage
 
+CHOSEN3 = {"F1A": "Size chips.", "F2A": "City button beside the logo.", "F3A": "Full-colour marks. Third-party brand artwork keeps its own colours, as a documented exception to the colour rule, and is listed in the style guide."}
+
 def fopt(label, title, desc, body, rec=False, note=""):
-    tag = '<span class="tag pick">My pick</span>' if rec else ""
+    ch = label in CHOSEN3
+    tag = '<span class="tag pick">Chosen</span>' if ch else ('<span class="tag was">My pick</span>' if rec else "")
     n = f'<p class="desc onote">{esc(note)}</p>' if note else ""
-    return f'<div class="optcard{" rec" if rec else ""}"><h3>{label}. {esc(title)} {tag}</h3><p class="desc">{esc(desc)}</p>{body}{n}</div>'
+    return f'<div class="optcard{" chosen" if ch else ""}"><h3>{label}. {esc(title)} {tag}</h3><p class="desc">{esc(desc)}</p>{body}{n}</div>'
 
 # ---------- F1: plant card with size picker ----------
 def f1():
@@ -84,8 +87,9 @@ def f3():
 
 def page():
     h = '<main id="main"><div class="wrap"><div class="head"><h1>Decisions 3: follow-ups</h1>'
-    h += ('<p class="lede">Three things your answers raised. Each is small and each has my pick marked. Nothing else is open on the design side. '
-          'I keep building the token file and the mascot poses while you look at these.</p></div>')
-    h += ('<div class="replybox"><h2>How to answer</h2><p>Reply <code class="k1">all mine</code> to take My pick on all three, or name the ones you want different, like <code class="k1">all mine except F2B</code>.</p></div></div>')
+    h += ('<p class="lede">Answered on 9 Dec 2026, 2:39 pm PKT: F1A, F2A and F3A, all three of my picks. Nothing is open on the design side now. '
+          'The token file (step 2.8) and the mascot poses (step 2.3) are next.</p></div>')
+    h += ('<div class="replybox"><h2>Recorded answers</h2><p><b>F1</b> size chips in the plant card. <b>F2</b> city button beside the logo. <b>F3</b> full-colour Visa and Mastercard marks on a white chip. '
+          'F3A is the one exception to the rule that every colour comes from the design system, because the card brands own their colours. It gets listed in the style guide.</p></div></div>')
     h += f1() + f2() + f3()
     return h + '</main>'

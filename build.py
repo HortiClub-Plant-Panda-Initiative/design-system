@@ -28,8 +28,24 @@ def verdict(a, b, large=False):
 
 FOREST, SPROUT, TERRA, CREAM, INK = g.FOREST, g.SPROUT, g.TERRA, g.CREAM, g.INK
 DEEP = "#BA4C22"
-L = dict(bg="#FFF8EC", surface="#FFFFFF", surface2="#F7EEDB", text="#10231B", muted="#46564E", action="#0F3D2E", onaction="#FFF8EC", line="#E5DAC3")
-D = dict(bg="#0A1812", surface="#112A20", surface2="#17362A", text="#FFF8EC", muted="#B4C2B7", action="#B8E04A", onaction="#10231B", line="#24463A")
+import json, re
+
+def _palettes():
+    """Role colours for the overview page, read from the generated tokens (site/tokens/tokens.json)."""
+    path = os.path.join(SITE, "tokens", "tokens.json")
+    if not os.path.exists(path):
+        raise SystemExit("site/tokens/tokens.json is missing. Run `pnpm build` first.")
+    tk = {t["path"]: t for t in json.load(open(path))["tokens"]}
+    keys = dict(bg="bg", surface="surface", surface2="surface-2", text="fg", muted="fg-muted", action="action", onaction="on-action", line="line")
+    lt = {k: tk["color.role." + v]["light"] for k, v in keys.items()}
+    dk = {k: tk["color.role." + v]["dark"] for k, v in keys.items()}
+    return lt, dk
+
+L, D = _palettes()
+
+def themed(html_text):
+    """Panels forced to one mode (data-force) also carry data-theme, so the generated tokens apply inside them."""
+    return re.sub(r'data-force="(light|dark)"', r'data-force="\1" data-theme="\1"', html_text)
 
 def mark(k, dark=False):
     return g.wrap(g.MARKS[k][1](dark), "Nursery Panda mark")
@@ -44,6 +60,7 @@ HEAD = """<!doctype html>
 <meta name="description" content="Nursery Panda design system: working draft.">
 <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens/tokens.css">
 <link rel="stylesheet" href="site.css">
 <script>try{{var t=localStorage.getItem('np-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 </head>
@@ -210,7 +227,7 @@ def build_index():
 </main>
 """
     h += FOOT
-    open(os.path.join(SITE, "index.html"), "w").write(h)
+    open(os.path.join(SITE, "index.html"), "w").write(themed(h))
 
 # ---------------- logos.html ----------------
 def lockup(k, dark, scale=1.0):
@@ -284,7 +301,7 @@ def build_logos_r1():
 </main>
 """
     h += FOOT
-    open(os.path.join(SITE, "logos-round-1.html"), "w").write(h)
+    open(os.path.join(SITE, "logos-round-1.html"), "w").write(themed(h))
 
 # ---------------- logos.html (round 2) ----------------
 WM_NOTES = {
@@ -354,23 +371,23 @@ def build_logos_r2():
 </main>
 """
     h += FOOT
-    open(os.path.join(SITE, "logos.html"), "w").write(h)
+    open(os.path.join(SITE, "logos.html"), "w").write(themed(h))
 
 def build_decisions():
     h = head("Nursery Panda design decisions, batch 1", "decisions")
     h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
-    open(os.path.join(SITE, "decisions.html"), "w").write(h)
+    open(os.path.join(SITE, "decisions.html"), "w").write(themed(h))
 
 def build_decisions3():
     import d3
     h = head("Nursery Panda design decisions 3: follow-ups", "decisions3").replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="d2.css">')
     h += d3.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + d2.EXTRA_JS)
-    open(os.path.join(SITE, "decisions3.html"), "w").write(h)
+    open(os.path.join(SITE, "decisions3.html"), "w").write(themed(h))
 
 def build_decisions2():
     h = head("Nursery Panda design decisions, batch 2", "decisions2").replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="d2.css">')
     h += d2.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + d2.EXTRA_JS)
-    open(os.path.join(SITE, "decisions2.html"), "w").write(h)
+    open(os.path.join(SITE, "decisions2.html"), "w").write(themed(h))
 
 if __name__ == "__main__":
     g_main = os.path.join(SITE, "logos"); os.makedirs(g_main, exist_ok=True)

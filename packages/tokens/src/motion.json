@@ -1,0 +1,145 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$description": "Lively: 200 to 350 ms with a spring (decision 3B).",
+      "press": {
+        "$value": "90ms",
+        "$description": "Press and release.",
+        "$extensions": {
+          "np": {
+            "decision": "3B"
+          }
+        }
+      },
+      "fast": {
+        "$value": "160ms",
+        "$description": "Colour and state changes.",
+        "$extensions": {
+          "np": {
+            "decision": "3B"
+          }
+        }
+      },
+      "base": {
+        "$value": "220ms",
+        "$description": "Default.",
+        "$extensions": {
+          "np": {
+            "decision": "3B"
+          }
+        }
+      },
+      "lively": {
+        "$value": "300ms",
+        "$description": "Spring moves: cards, chips, toasts.",
+        "$extensions": {
+          "np": {
+            "decision": "3B"
+          }
+        }
+      },
+      "reveal": {
+        "$value": "350ms",
+        "$description": "Content appearing.",
+        "$extensions": {
+          "np": {
+            "decision": "26C"
+          }
+        }
+      },
+      "route": {
+        "$value": "360ms",
+        "$description": "Page change.",
+        "$extensions": {
+          "np": {
+            "decision": "25A"
+          }
+        }
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "spring": {
+        "$value": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ],
+        "$description": "Overshoots slightly, then settles.",
+        "$extensions": {
+          "np": {
+            "decision": "3B"
+          }
+        }
+      },
+      "standard": {
+        "$value": [
+          0.2,
+          0.8,
+          0.2,
+          1
+        ],
+        "$description": "Plain ease-out for fades and colour.",
+        "$extensions": {
+          "np": {
+            "decision": "proposed"
+          }
+        }
+      }
+    },
+    "distance": {
+      "$type": "dimension",
+      "rise": {
+        "$value": "14px",
+        "$description": "How far new content rises while fading in.",
+        "$extensions": {
+          "np": {
+            "decision": "25A"
+          }
+        }
+      },
+      "lift": {
+        "$value": "3px",
+        "$description": "How far a card moves up and left on hover.",
+        "$extensions": {
+          "np": {
+            "decision": "16A"
+          }
+        }
+      }
+    },
+    "scale": {
+      "$type": "number",
+      "press": {
+        "$value": 0.96,
+        "$description": "Buttons when pressed.",
+        "$extensions": {
+          "np": {
+            "decision": "15C"
+          }
+        }
+      },
+      "press-small": {
+        "$value": 0.93,
+        "$description": "Chips, tiles and icon buttons when pressed.",
+        "$extensions": {
+          "np": {
+            "decision": "3B"
+          }
+        }
+      }
+    },
+    "stagger": {
+      "$type": "duration",
+      "$value": "50ms",
+      "$description": "Delay between cards popping in. Lists longer than 12 items skip it.",
+      "$extensions": {
+        "np": {
+          "decision": "26C"
+        }
+      }
+    }
+  }
+}

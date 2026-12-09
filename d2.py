@@ -903,7 +903,7 @@ STEP_ROWS = [
 def page():
     h = '<main id="main"><div class="wrap"><div class="head"><h1>Decisions, batch 2</h1>'
     h += ('<p class="lede">Answered by you on 9 Dec 2026, 2:18 pm PKT. The option you chose is outlined and tagged Chosen. Where it differs from mine, my pick stays visible in grey. '
-          'All 38 decisions and the 5 approvals are recorded. Three follow-ups your answers raised are on the next page, Decisions 3.</p></div>')
+          'All 38 decisions and the 5 approvals are recorded. Three follow-ups your answers raised are on the next page, Decisions 3, and those are answered too (F1A, F2A, F3A).</p></div>')
     h += ('<div class="replybox"><h2>What changed after your answers</h2><ul class="sm" style="margin:0;padding-left:20px;display:grid;gap:4px">'
           '<li><b>Price format is PKR 1,200</b> (13C). The word list in A2 now says so.</li>'
           '<li><b>Loading is skeleton shapes</b> (23A). The growing sprout stays only on the app start screen; that is my call, tell me if you want it elsewhere.</li>'

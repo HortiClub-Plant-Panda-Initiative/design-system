@@ -1,0 +1,81 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Hard offset shadows, no blur. The colour follows the mode: ink in light, sprout in dark. No other shadow exists.",
+    "sticker-sm": {
+      "$value": {
+        "color": "{color.role.shadow-ink}",
+        "offsetX": "3px",
+        "offsetY": "3px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "Buttons and chips at rest.",
+      "$extensions": {
+        "np": {
+          "decision": "2C"
+        }
+      }
+    },
+    "sticker": {
+      "$value": {
+        "color": "{color.role.shadow-ink}",
+        "offsetX": "4px",
+        "offsetY": "4px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "Cards, menus and panels at rest.",
+      "$extensions": {
+        "np": {
+          "decision": "2C"
+        }
+      }
+    },
+    "sticker-lg": {
+      "$value": {
+        "color": "{color.role.shadow-ink}",
+        "offsetX": "8px",
+        "offsetY": "8px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "Card on hover, after it lifts.",
+      "$extensions": {
+        "np": {
+          "decision": "16A"
+        }
+      }
+    },
+    "focus-field": {
+      "$value": {
+        "color": "{color.role.focus}",
+        "offsetX": "4px",
+        "offsetY": "4px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "Field in focus.",
+      "$extensions": {
+        "np": {
+          "decision": "18A"
+        }
+      }
+    },
+    "focus-button": {
+      "$value": {
+        "color": "{color.role.focus}",
+        "offsetX": "5px",
+        "offsetY": "5px",
+        "blur": "0px",
+        "spread": "0px"
+      },
+      "$description": "Button in focus.",
+      "$extensions": {
+        "np": {
+          "decision": "17B"
+        }
+      }
+    }
+  }
+}

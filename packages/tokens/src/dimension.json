@@ -1,0 +1,369 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing scale on a 4 px base. Keys match Tailwind's default numbers, so p-4 is 16 px. Numbers not listed here do not exist.",
+    "0": {
+      "$value": "0px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "0.5": {
+      "$value": "2px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "1": {
+      "$value": "4px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "2": {
+      "$value": "8px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "2.5": {
+      "$value": "10px",
+      "$extensions": {
+        "np": {
+          "decision": "1C"
+        }
+      }
+    },
+    "3": {
+      "$value": "12px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "4": {
+      "$value": "16px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "5": {
+      "$value": "20px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "6": {
+      "$value": "24px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "8": {
+      "$value": "32px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "10": {
+      "$value": "40px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "12": {
+      "$value": "48px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "16": {
+      "$value": "64px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "20": {
+      "$value": "80px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "24": {
+      "$value": "96px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "$value": "44px",
+      "$description": "Height of buttons, fields and selects. Also the smallest tap target.",
+      "$extensions": {
+        "np": {
+          "decision": "1C"
+        }
+      }
+    },
+    "control-large": {
+      "$value": "56px",
+      "$description": "Rider app controls and big tiles.",
+      "$extensions": {
+        "np": {
+          "decision": "43C"
+        }
+      }
+    },
+    "row": {
+      "$value": "52px",
+      "$description": "Table and list row height.",
+      "$extensions": {
+        "np": {
+          "decision": "38A"
+        }
+      }
+    },
+    "icon-sm": {
+      "$value": "16px",
+      "$extensions": {
+        "np": {
+          "decision": "4B"
+        }
+      }
+    },
+    "icon": {
+      "$value": "20px",
+      "$extensions": {
+        "np": {
+          "decision": "4B"
+        }
+      }
+    },
+    "icon-lg": {
+      "$value": "24px",
+      "$extensions": {
+        "np": {
+          "decision": "4B"
+        }
+      }
+    }
+  },
+  "icon": {
+    "stroke": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Lucide outline stroke width.",
+      "$extensions": {
+        "np": {
+          "decision": "4B"
+        }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "chip": {
+      "$value": "6px",
+      "$extensions": {
+        "np": {
+          "decision": "1C"
+        }
+      }
+    },
+    "control": {
+      "$value": "8px",
+      "$description": "Buttons, fields, selects.",
+      "$extensions": {
+        "np": {
+          "decision": "1C"
+        }
+      }
+    },
+    "card": {
+      "$value": "12px",
+      "$description": "Cards and panels.",
+      "$extensions": {
+        "np": {
+          "decision": "1C"
+        }
+      }
+    },
+    "sheet": {
+      "$value": "20px",
+      "$description": "Top corners of phone sheets and the phone frame.",
+      "$extensions": {
+        "np": {
+          "decision": "21B"
+        }
+      }
+    },
+    "round": {
+      "$value": "9999px",
+      "$description": "Raised cart button, avatars, dots.",
+      "$extensions": {
+        "np": {
+          "decision": "41C"
+        }
+      }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "sticker": {
+      "$value": "2px",
+      "$description": "Border on controls, cards and panels.",
+      "$extensions": {
+        "np": {
+          "decision": "2C"
+        }
+      }
+    },
+    "divider": {
+      "$value": "2px",
+      "$description": "Dividers and table rules.",
+      "$extensions": {
+        "np": {
+          "decision": "2C"
+        }
+      }
+    },
+    "ring": {
+      "$value": "3px",
+      "$description": "Focus ring width for links.",
+      "$extensions": {
+        "np": {
+          "decision": "17B"
+        }
+      }
+    },
+    "ring-offset": {
+      "$value": "3px",
+      "$extensions": {
+        "np": {
+          "decision": "17B"
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Tailwind's standard breakpoints. Phone first: base is 375 to 428 px.",
+    "sm": {
+      "$value": "640px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "md": {
+      "$value": "768px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "lg": {
+      "$value": "1024px",
+      "$description": "Desktop layout and the larger display sizes start here.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "xl": {
+      "$value": "1280px",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "page-max": {
+      "$value": "1120px",
+      "$description": "Widest content column on large screens.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    }
+  },
+  "z": {
+    "$type": "number",
+    "sticky": {
+      "$value": 10,
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "menu": {
+      "$value": 20,
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "sheet": {
+      "$value": 30,
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "dialog": {
+      "$value": 40,
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "toast": {
+      "$value": 50,
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    }
+  }
+}

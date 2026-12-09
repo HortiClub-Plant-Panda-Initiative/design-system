@@ -3,6 +3,7 @@
 Living style guide for Nursery Panda. Served at design.nurserypanda.com and not indexed by search engines.
 
 ## What is here
+- `packages/tokens/` the design tokens: JSON in `src/` is the one source of truth, `pnpm build` generates CSS variables, a Tailwind v4 theme, a React Native theme, `formatPrice` and `allowed.json` (see below)
 - `site/` the static pages (overview, logo options), fonts and logo SVGs
 - `gen_marks.py` round 1 logo marks, `gen_marks2.py` round 2 emblem and mascot, `gen_wordmark.py` turns the script fonts in `fonts-src/` (SIL OFL, licences included) into SVG outlines, `lockups.py` composes emblem + wordmark + by-line
 - `decisions.py` builds the decisions page (shape, depth, motion, icons, favicon, no-photo tiles)
@@ -24,3 +25,26 @@ Coolify app `design-system` (production environment) builds the Dockerfile from 
 
 ## Status
 Phase 2 working draft. Locked: voice C, the five Fresh Grove colours, fonts, light and dark designed together. Open: logo.
+
+## Tokens (step 2.8)
+Every colour, font, size, space, radius, shadow and motion value lives in `packages/tokens/src/*.json`, in the W3C design-token format. Each token carries the decision it came from (`$extensions.np.decision`); a value nobody has signed off is marked `proposed`.
+
+```
+pnpm install
+pnpm build   # regenerates packages/tokens/dist and the served copy in site/tokens
+pnpm test    # contrast in light and dark, Tailwind refuses off-system classes, type check, PKR format
+```
+
+| Output | For |
+|---|---|
+| `tokens.css` | CSS variables, prefixed `--np-`. Colour roles flip with `data-theme="dark"` on the page or on any panel. Light is the default (decision 44B). |
+| `tailwind.css` | Tailwind v4 `@theme`. It clears Tailwind's own scales first, so `bg-red-500`, `p-7`, `rounded-lg` and `text-lg` do not exist. Colours are the roles only, never a raw scale step. |
+| `native.js`, `native.d.ts` | Typed theme object for React Native: colours per mode, text styles with Expo font face names, spacing, radius, hard-shadow style objects, motion. |
+| `format.js` | `formatPrice(1200)` gives `PKR 1,200`. |
+| `tokens.json`, `allowed.json` | Every token with its provenance, and the allowed vocabulary the automatic check in step 2.15 reads. |
+
+Web use: `@import "tailwindcss"; @import "<package>/tokens.css"; @import "<package>/tailwind.css";`
+
+Not yet in the tokens: the Urdu font for the rider app (decision 14B, needed in Phase 6).
+
+CI (`.github/workflows/tokens.yml`) runs the build, fails if `site/tokens` is stale, then runs the tests.

@@ -1,0 +1,746 @@
+{
+  "color": {
+    "primitive": {
+      "$type": "color",
+      "ink": {
+        "$value": "#10231B",
+        "$description": "Body text and the sticker border in light mode.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove"
+          }
+        }
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$description": "Card and field surface in light mode.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove"
+          }
+        }
+      },
+      "cream": {
+        "100": {
+          "$value": "#FFF8EC",
+          "$description": "Page background in light mode, label colour on forest.",
+          "$extensions": {
+            "np": {
+              "decision": "locked: Fresh Grove"
+            }
+          }
+        },
+        "200": {
+          "$value": "#F7EEDB",
+          "$description": "Alternate band and quiet panels in light mode.",
+          "$extensions": {
+            "np": {
+              "decision": "locked: Fresh Grove"
+            }
+          }
+        }
+      },
+      "night": {
+        "900": {
+          "$value": "#0A1812",
+          "$description": "Dark-mode page and surface ramp, tinted toward forest.",
+          "$extensions": {
+            "np": {
+              "decision": "locked: Fresh Grove"
+            }
+          }
+        },
+        "800": {
+          "$value": "#112A20",
+          "$description": "Dark-mode page and surface ramp, tinted toward forest.",
+          "$extensions": {
+            "np": {
+              "decision": "locked: Fresh Grove"
+            }
+          }
+        },
+        "700": {
+          "$value": "#17362A",
+          "$description": "Dark-mode page and surface ramp, tinted toward forest.",
+          "$extensions": {
+            "np": {
+              "decision": "locked: Fresh Grove"
+            }
+          }
+        },
+        "600": {
+          "$value": "#24463A",
+          "$description": "Dark-mode page and surface ramp, tinted toward forest.",
+          "$extensions": {
+            "np": {
+              "decision": "locked: Fresh Grove"
+            }
+          }
+        },
+        "500": {
+          "$value": "#3A6B58",
+          "$description": "Dark-mode page and surface ramp, tinted toward forest.",
+          "$extensions": {
+            "np": {
+              "decision": "locked: Fresh Grove"
+            }
+          }
+        }
+      },
+      "forest": {
+        "50": {
+          "$value": "#F2F8F6",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "100": {
+          "$value": "#E5EEEA",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "200": {
+          "$value": "#D0DDD7",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "300": {
+          "$value": "#B4C6BE",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "400": {
+          "$value": "#96AEA4",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "500": {
+          "$value": "#769487",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "600": {
+          "$value": "#567B6C",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "700": {
+          "$value": "#366252",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "800": {
+          "$value": "#0F3D2E",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "900": {
+          "$value": "#012F21",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "$description": "Brand colour is step 800."
+      },
+      "sprout": {
+        "50": {
+          "$value": "#F4FAE9",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "100": {
+          "$value": "#E7EFD7",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "200": {
+          "$value": "#B8E04A",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "300": {
+          "$value": "#B8C995",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "400": {
+          "$value": "#9CB26C",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "500": {
+          "$value": "#7E983A",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "600": {
+          "$value": "#637D02",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "700": {
+          "$value": "#4D6108",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "800": {
+          "$value": "#374702",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "900": {
+          "$value": "#212B01",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "$description": "Brand colour is step 200."
+      },
+      "terracotta": {
+        "50": {
+          "$value": "#FFF4F1",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "100": {
+          "$value": "#FFE5DC",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "200": {
+          "$value": "#F5D0C3",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "300": {
+          "$value": "#E8B3A1",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "400": {
+          "$value": "#D8957D",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "500": {
+          "$value": "#E2683C",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "600": {
+          "$value": "#B34F2B",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "700": {
+          "$value": "#973101",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "800": {
+          "$value": "#6E2404",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "900": {
+          "$value": "#471200",
+          "$extensions": {
+            "np": {
+              "decision": "A5"
+            }
+          }
+        },
+        "$description": "Brand colour is step 500. Light mode only: terracotta is never used in dark mode."
+      },
+      "neutral": {
+        "50": {
+          "$value": "#F5F7F6",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "100": {
+          "$value": "#E9ECEA",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "200": {
+          "$value": "#D5DAD8",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "300": {
+          "$value": "#BCC3BF",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "400": {
+          "$value": "#A1AAA6",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "500": {
+          "$value": "#848F8A",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "600": {
+          "$value": "#68756F",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "700": {
+          "$value": "#4D5C55",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "800": {
+          "$value": "#35443D",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "900": {
+          "$value": "#1C2A24",
+          "$extensions": {
+            "np": {
+              "decision": "10A"
+            }
+          }
+        },
+        "$description": "Green-tinted neutral, from the lightest page tint to near-black."
+      },
+      "terracotta-deep": {
+        "$value": "#BA4C22",
+        "$description": "Deeper terracotta for small warm text on cream (4.80:1) and for buttons with a cream label. The brand terracotta stays for large type and ink-label buttons.",
+        "$extensions": {
+          "np": {
+            "decision": "8A"
+          }
+        }
+      }
+    },
+    "role": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.primitive.cream.100}",
+        "$description": "Page background.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.night.900}"
+          }
+        }
+      },
+      "surface": {
+        "$value": "{color.primitive.white}",
+        "$description": "Cards, fields, menus, sheets.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.night.800}"
+          }
+        }
+      },
+      "surface-2": {
+        "$value": "{color.primitive.cream.200}",
+        "$description": "Alternate bands, table headers, quiet panels.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.night.700}"
+          }
+        }
+      },
+      "fg": {
+        "$value": "{color.primitive.ink}",
+        "$description": "Body text and headings.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.cream.100}"
+          }
+        }
+      },
+      "fg-muted": {
+        "$value": "{color.primitive.neutral.700}",
+        "$description": "Secondary text, captions, placeholders.",
+        "$extensions": {
+          "np": {
+            "decision": "10A",
+            "dark": "{color.primitive.neutral.300}"
+          }
+        }
+      },
+      "fg-subtle": {
+        "$value": "{color.primitive.neutral.600}",
+        "$description": "Disabled text and decorative labels. Not for text people must read.",
+        "$extensions": {
+          "np": {
+            "decision": "10A",
+            "dark": "{color.primitive.neutral.400}"
+          }
+        }
+      },
+      "border": {
+        "$value": "{color.primitive.ink}",
+        "$description": "The 2 px sticker border on controls, cards and panels. Same as the text colour in each mode.",
+        "$extensions": {
+          "np": {
+            "decision": "2C, 11B",
+            "dark": "{color.primitive.cream.100}"
+          }
+        }
+      },
+      "line": {
+        "$value": "{color.primitive.neutral.200}",
+        "$description": "Dividers and table rules.",
+        "$extensions": {
+          "np": {
+            "decision": "10A",
+            "dark": "{color.primitive.night.600}"
+          }
+        }
+      },
+      "line-strong": {
+        "$value": "{color.primitive.neutral.300}",
+        "$description": "Quiet outlines such as an unselected track. Not a control border.",
+        "$extensions": {
+          "np": {
+            "decision": "10A",
+            "dark": "{color.primitive.night.500}"
+          }
+        }
+      },
+      "shadow-ink": {
+        "$value": "{color.primitive.ink}",
+        "$description": "Colour of the hard offset shadow. Ink in light mode, sprout in dark mode.",
+        "$extensions": {
+          "np": {
+            "decision": "2C, 11B",
+            "dark": "{color.primitive.sprout.200}"
+          }
+        }
+      },
+      "action": {
+        "$value": "{color.primitive.forest.800}",
+        "$description": "Primary buttons, links and selected states. Forest in light, sprout in dark.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.sprout.200}"
+          }
+        }
+      },
+      "on-action": {
+        "$value": "{color.primitive.cream.100}",
+        "$description": "Label on the action colour.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.ink}"
+          }
+        }
+      },
+      "sweep": {
+        "$value": "{color.primitive.sprout.200}",
+        "$description": "The fill that sweeps across a primary button on hover.",
+        "$extensions": {
+          "np": {
+            "decision": "15C",
+            "dark": "{color.primitive.cream.100}"
+          }
+        }
+      },
+      "on-sweep": {
+        "$value": "{color.primitive.ink}",
+        "$description": "Label on the sweep colour.",
+        "$extensions": {
+          "np": {
+            "decision": "15C",
+            "dark": "{color.primitive.ink}"
+          }
+        }
+      },
+      "accent": {
+        "$value": "{color.primitive.sprout.200}",
+        "$description": "Highlights: badges, progress, the current step.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.sprout.200}"
+          }
+        }
+      },
+      "on-accent": {
+        "$value": "{color.primitive.ink}",
+        "$description": "Label on the accent colour.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.ink}"
+          }
+        }
+      },
+      "warm": {
+        "$value": "{color.primitive.terracotta.500}",
+        "$description": "Warm highlight for large type and ink-label buttons. Sprout in dark mode.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.sprout.200}"
+          }
+        }
+      },
+      "on-warm": {
+        "$value": "{color.primitive.ink}",
+        "$description": "Label on the warm colour.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "{color.primitive.ink}"
+          }
+        }
+      },
+      "warm-strong": {
+        "$value": "{color.primitive.terracotta-deep}",
+        "$description": "Small warm text on the page, and fill for buttons with a cream label. Sprout in dark mode.",
+        "$extensions": {
+          "np": {
+            "decision": "8A",
+            "dark": "{color.primitive.sprout.200}"
+          }
+        }
+      },
+      "on-warm-strong": {
+        "$value": "{color.primitive.cream.100}",
+        "$description": "Label on warm-strong.",
+        "$extensions": {
+          "np": {
+            "decision": "8A",
+            "dark": "{color.primitive.ink}"
+          }
+        }
+      },
+      "focus": {
+        "$value": "{color.primitive.forest.800}",
+        "$description": "Focus ring and focus shadow. Same as the action colour.",
+        "$extensions": {
+          "np": {
+            "decision": "17B",
+            "dark": "{color.primitive.sprout.200}"
+          }
+        }
+      },
+      "tint": {
+        "$value": "rgba(184, 224, 74, 0.45)",
+        "$description": "Hover and selected row background: sprout at low strength.",
+        "$extensions": {
+          "np": {
+            "decision": "locked: Fresh Grove",
+            "dark": "rgba(184, 224, 74, 0.28)"
+          }
+        }
+      },
+      "success": {
+        "$value": "#15803D",
+        "$description": "Success text and icon, and the solid fill of a success button.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#4ADE80"
+          }
+        }
+      },
+      "success-tint": {
+        "$value": "#DCFCE7",
+        "$description": "Background behind success text and icons.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#12351F"
+          }
+        }
+      },
+      "warning": {
+        "$value": "#A16207",
+        "$description": "Warning text and icon, and the solid fill of a warning button.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#FACC15"
+          }
+        }
+      },
+      "warning-tint": {
+        "$value": "#FEF9C3",
+        "$description": "Background behind warning text and icons.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#3F3410"
+          }
+        }
+      },
+      "danger": {
+        "$value": "#C62828",
+        "$description": "Danger text and icon, and the solid fill of a danger button.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#F87171"
+          }
+        }
+      },
+      "danger-tint": {
+        "$value": "#FEE2E2",
+        "$description": "Background behind danger text and icons.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#481C1C"
+          }
+        }
+      },
+      "info": {
+        "$value": "#1D4ED8",
+        "$description": "Info text and icon, and the solid fill of a info button.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#60A5FA"
+          }
+        }
+      },
+      "info-tint": {
+        "$value": "#DBEAFE",
+        "$description": "Background behind info text and icons.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "#14284F"
+          }
+        }
+      },
+      "on-danger": {
+        "$value": "{color.primitive.white}",
+        "$description": "Label on a solid danger button.",
+        "$extensions": {
+          "np": {
+            "decision": "9B",
+            "dark": "{color.primitive.ink}"
+          }
+        }
+      }
+    }
+  }
+}
