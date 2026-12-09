@@ -661,7 +661,7 @@
   text-align: start;
 }
 /* Two cards share a phone screen, so the name and the padding step down and a long name wraps at words. */
-@media (max-width: 479px) {
+@media (max-width: 639.98px) {
   .np-plant-card .np-card__body {
     padding: var(--np-space-3);
   }
