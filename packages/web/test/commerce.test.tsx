@@ -119,6 +119,24 @@ describe("NurseryCard", () => {
     expect(screen.getByText("Closed now")).toBeInTheDocument();
   });
 
+  it("shows only what is known: no area, distance or time, just the plant count", async () => {
+    const { container } = render(<NurseryCard name="Green Corner Nursery" href="/nurseries/green-corner" plantCount={5} />);
+    expect(screen.getByText("5 plants")).toBeInTheDocument();
+    expect(screen.queryByText(/km/)).toBeNull();
+    expect(screen.queryByText(/min/)).toBeNull();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("says plant, not plants, for one", () => {
+    render(<NurseryCard name="Small Nursery" plantCount={1} />);
+    expect(screen.getByText("1 plant")).toBeInTheDocument();
+  });
+
+  it("draws no empty list when nothing about the nursery is known", () => {
+    const { container } = render(<NurseryCard name="New Nursery" />);
+    expect(container.querySelector(".np-nursery-card__meta")).toBeNull();
+  });
+
   it("leaves out the rating when there is none", () => {
     const { container } = render(<NurseryCard name="New Nursery" area="DHA" distanceKm={5} etaMinutes={50} />);
     expect(container.querySelector(".np-rating")).toBeNull();

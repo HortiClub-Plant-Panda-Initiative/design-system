@@ -1,5 +1,5 @@
-import { Toggle as RadixToggle, ToggleGroup as RadixToggleGroup } from "radix-ui";
-import { useState, type ComponentPropsWithRef, type ReactNode } from "react";
+import { Slot, Toggle as RadixToggle, ToggleGroup as RadixToggleGroup } from "radix-ui";
+import { Children, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
 export interface ChipProps extends Omit<ComponentPropsWithRef<typeof RadixToggle.Root>, "children"> {
@@ -104,5 +104,37 @@ export function ChipGroupItem({ className, children, icon, ...rest }: ChipGroupI
       {icon}
       {children}
     </RadixToggleGroup.Item>
+  );
+}
+
+export interface ChipLinkProps extends ComponentPropsWithRef<"a"> {
+  /** Render the child element (for example a router link) with the chip's look. */
+  asChild?: boolean | undefined;
+  /** The page the link opens is the one showing now. */
+  current?: boolean | undefined;
+}
+
+/** A link that looks like a chip, for a row of places to go such as categories. A chip switches an option; a chip link opens a page. */
+export function ChipLink({ asChild, current, className, ...rest }: ChipLinkProps) {
+  const Comp = asChild ? Slot.Root : "a";
+  return <Comp {...rest} {...(current ? { "aria-current": "page" as const } : {})} className={cx("np-chip", "np-chip--link", className)} />;
+}
+
+export interface ChipLinkListProps {
+  /** Name the list for screen readers, for example "Categories". */
+  "aria-label"?: string | undefined;
+  /** One row that swipes sideways with the scrollbar hidden. Wraps onto more lines when off. */
+  scroll?: boolean | undefined;
+  className?: string | undefined;
+  /** ChipLink elements. Each is put in its own list item. */
+  children: ReactNode;
+}
+
+/** A list of chip links. It is a real list, so a screen reader says how many places there are. */
+export function ChipLinkList({ scroll, className, children, ...rest }: ChipLinkListProps) {
+  return (
+    <ul {...rest} className={cx("np-chips", "np-chips--links", scroll && "np-chips--scroll", className)}>
+      {Children.map(children, (child) => (child ? <li className="np-chips__item">{child}</li> : null))}
+    </ul>
   );
 }

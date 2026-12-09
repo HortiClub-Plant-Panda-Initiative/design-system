@@ -1238,6 +1238,31 @@
   display: none;
 }
 
+/* ---- Chip link: the same chip, but it opens a page. The current page is filled like a chosen chip. ---- */
+.np-chip--link {
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .np-chip--link:hover:not([aria-current="page"]) {
+    background: var(--np-tint);
+  }
+}
+.np-chip--link[aria-current="page"] {
+  background: var(--np-action);
+  color: var(--np-on-action);
+}
+.np-chips--links {
+  list-style: none;
+}
+.np-chips--links:not(.np-chips--scroll) {
+  margin: 0;
+  padding: 0;
+}
+.np-chips__item {
+  display: flex;
+  flex: none;
+}
+
 /* choice.css */
 /* ---- Choice rows: checkbox, radio, switch with their label (decision 19C: plain sticker controls) ---- */
 .np-choice {

@@ -149,10 +149,12 @@ export interface NurseryCardProps {
   href?: string | undefined;
   image?: string | undefined;
   imageAlt?: string | undefined;
-  /** Neighbourhood, never a full address. */
-  area: string;
-  distanceKm: number;
-  etaMinutes: number;
+  /** Neighbourhood, never a full address. Leave out whatever the nursery has no real figure for. */
+  area?: string | undefined;
+  distanceKm?: number | undefined;
+  etaMinutes?: number | undefined;
+  /** How many plants and products the nursery lists. */
+  plantCount?: number | undefined;
   rating?: number | undefined;
   reviewCount?: number | undefined;
   closed?: boolean | undefined;
@@ -160,8 +162,9 @@ export interface NurseryCardProps {
   className?: string | undefined;
 }
 
-/** The nursery card customers browse first (decision 29A): wide photo, name and rating, then area, distance and time. */
-export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
+/** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and plant count are known. */
+export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, etaMinutes, plantCount, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
+  const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || plantCount !== undefined;
   return (
     <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
       <Photo src={image} alt={imageAlt} fallback={<Store aria-hidden="true" />} ratio="wide">
@@ -180,17 +183,29 @@ export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, eta
           </h3>
           {rating !== undefined ? <Rating value={rating} count={reviewCount} size="sm" /> : null}
         </div>
-        <ul className="np-nursery-card__meta">
-          <li>
-            <MapPin aria-hidden="true" />
-            {area}
-          </li>
-          <li>{distanceKm} km</li>
-          <li>
-            <Clock aria-hidden="true" />
-            {etaMinutes} min
-          </li>
-        </ul>
+        {hasMeta ? (
+          <ul className="np-nursery-card__meta">
+            {area !== undefined ? (
+              <li>
+                <MapPin aria-hidden="true" />
+                {area}
+              </li>
+            ) : null}
+            {distanceKm !== undefined ? <li>{distanceKm} km</li> : null}
+            {etaMinutes !== undefined ? (
+              <li>
+                <Clock aria-hidden="true" />
+                {etaMinutes} min
+              </li>
+            ) : null}
+            {plantCount !== undefined ? (
+              <li>
+                <Leaf aria-hidden="true" />
+                {plantCount} {plantCount === 1 ? "plant" : "plants"}
+              </li>
+            ) : null}
+          </ul>
+        ) : null}
       </div>
     </article>
   );

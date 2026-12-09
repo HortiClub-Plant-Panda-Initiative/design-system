@@ -17,6 +17,8 @@ import {
   Chip,
   ChipGroup,
   ChipGroupItem,
+  ChipLink,
+  ChipLinkList,
   Container,
   DataTable,
   Dialog,
@@ -362,6 +364,17 @@ function Chips() {
               </ChipGroupItem>
             ))}
           </ChipGroup>
+        </div>
+      </Row>
+      <Row label="Chip links: the same look, but each opens a page (the category row in the header). The current page is filled">
+        <div className="demo-field demo-field--narrow">
+          <ChipLinkList scroll aria-label="Categories">
+            {["Indoor", "Outdoor", "Flowering", "Herbs", "Cactus", "Pots", "Soil", "Seeds", "Tools"].map((c, i) => (
+              <ChipLink key={c} href="#chips" current={i === 0}>
+                {c}
+              </ChipLink>
+            ))}
+          </ChipLinkList>
         </div>
       </Row>
       <Row label="A single chip that switches on and off, and a disabled one">
@@ -815,12 +828,13 @@ function PlantCards() {
 
 function NurseryCards() {
   return (
-    <Row label="Nursery cards: the wide photo on top, then name and rating, then area, distance and time. A closed nursery is greyed with a label. A new nursery with no reviews shows no rating.">
+    <Row label="Nursery cards: the wide photo on top, then name and rating, then area, distance and time. A closed nursery is greyed with a label. A new nursery with no reviews shows no rating. Area, distance and time are each optional: a card shows only what is real.">
       <div className="demo-grid-wrap">
         <Grid cols={1} colsMd={2} colsLg={3} gap="4">
           <NurseryCard name="Green Corner Nursery" href="#nursery-cards" area="Gulberg" distanceKm={2.4} etaMinutes={35} rating={4.6} reviewCount={120} />
           <NurseryCard name="Shalimar Plant House" href="#nursery-cards" area="Madina Town" distanceKm={6.1} etaMinutes={55} rating={4.1} reviewCount={38} closed />
           <NurseryCard name="Bagh-e-Jinnah Garden Shop" href="#nursery-cards" area="Civil Lines" distanceKm={3.8} etaMinutes={45} />
+          <NurseryCard name="A nursery with only its plant count known" href="#nursery-cards" plantCount={5} />
         </Grid>
       </div>
     </Row>

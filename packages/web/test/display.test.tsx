@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Avatar, Badge, Chip, ChipGroup, ChipGroupItem, Divider, initials, Progress, Rating, RatingInput, Skeleton, Spinner, StatusLabel, Tag } from "../src/index.js";
+import { Avatar, Badge, Chip, ChipGroup, ChipGroupItem, ChipLink, ChipLinkList, Divider, initials, Progress, Rating, RatingInput, Skeleton, Spinner, StatusLabel, Tag } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 describe("Chip", () => {
@@ -15,6 +15,35 @@ describe("Chip", () => {
     expect(onPressedChange).toHaveBeenLastCalledWith(true);
     expect(chip).toHaveAttribute("aria-pressed", "true");
     expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("ChipLinkList", () => {
+  it("is a real list of links, with the current page marked", async () => {
+    const { container } = render(
+      <ChipLinkList aria-label="Categories" scroll>
+        <ChipLink href="/lahore/search?category=indoor" current>
+          Indoor plants
+        </ChipLink>
+        <ChipLink href="/lahore/search?category=flowering">Flowering plants</ChipLink>
+      </ChipLinkList>,
+    );
+    expect(screen.getByRole("list", { name: "Categories" })).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByRole("link", { name: "Indoor plants" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Flowering plants" })).not.toHaveAttribute("aria-current");
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("gives a router link the chip look with asChild", () => {
+    render(
+      <ChipLinkList aria-label="Categories">
+        <ChipLink asChild>
+          <a href="/lahore/search?category=outdoor">Outdoor plants</a>
+        </ChipLink>
+      </ChipLinkList>,
+    );
+    expect(screen.getByRole("link", { name: "Outdoor plants" })).toHaveClass("np-chip");
   });
 });
 
