@@ -12,6 +12,15 @@ describe("Logo", () => {
     expect(link).toHaveClass("np-logo");
   });
 
+  it("carries the name for wide screens and the panda for phones, under one accessible name", () => {
+    const { container } = render(<Logo href="/" mascotBase="/pandas" />);
+    expect(container.querySelector(".np-logo__word")).toHaveTextContent("Nursery Panda");
+    const marks = container.querySelectorAll(".np-logo__mark img");
+    expect(marks).toHaveLength(2);
+    expect(marks[0]).toHaveAttribute("src", "/pandas/happy-light.svg");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+  });
+
   it("uses the router link it is given, so the page does not reload", () => {
     const RouterLink = forwardRef<HTMLAnchorElement, { to: string; className?: string; "aria-label"?: string; children?: React.ReactNode }>(
       ({ to, ...rest }, ref) => <a ref={ref} href={to} data-router="yes" {...rest} />,
