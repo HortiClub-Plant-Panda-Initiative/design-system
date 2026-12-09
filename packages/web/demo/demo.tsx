@@ -75,6 +75,8 @@ import {
   Rating,
   RatingInput,
   SearchBar,
+  Gallery,
+  type SearchSuggestion,
   Select,
   Sidebar,
   Skeleton,
@@ -827,6 +829,40 @@ function PlantCards() {
   );
 }
 
+function SearchSuggestDemo() {
+  const [q, setQ] = useState("");
+  const all: SearchSuggestion[] = [
+    { id: "p1", label: "Monstera Deliciosa", description: "Green Pakistan Nursery, PKR 2,490", href: "#search-suggest", group: "Plants" },
+    { id: "p2", label: "Money plant", description: "Green Corner Nursery, PKR 650", href: "#search-suggest", group: "Plants" },
+    { id: "n1", label: "Green Pakistan Nursery", description: "Lahore", href: "#search-suggest", group: "Nurseries" },
+  ];
+  const shown = q.trim().length < 2 ? [] : all.filter((item) => item.label.toLowerCase().includes(q.trim().toLowerCase()));
+  return (
+    <Row label="Type two letters, for example mo. Arrow keys move, Enter opens, Escape closes. The last row searches everything.">
+      <div className="demo-field demo-field--wide">
+        <SearchBar value={q} onValueChange={setQ} onSearch={() => {}} suggestions={shown} />
+      </div>
+    </Row>
+  );
+}
+
+function GalleryDemo() {
+  return (
+    <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
+      <div className="demo-field demo-field--wide">
+        <Gallery
+          label="Photos of Monstera Deliciosa"
+          items={[
+            { src: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='600' height='600' fill='%23cde8a4'/%3E%3C/svg%3E", alt: "Monstera, whole plant" },
+            { src: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='600' height='600' fill='%23f6d9a6'/%3E%3C/svg%3E", alt: "Monstera, leaf close up" },
+            { src: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='600' height='600' fill='%23a6d9f6'/%3E%3C/svg%3E", alt: "Monstera in its pot" },
+          ]}
+        />
+      </div>
+    </Row>
+  );
+}
+
 function NurseryCards() {
   return (
     <Row label="Nursery cards: the wide photo on top, then name and rating, then area, distance and time. A closed nursery is greyed with a label. A new nursery with no reviews shows no rating. Area, distance and time are each optional: a card shows only what is real.">
@@ -1501,6 +1537,12 @@ function Demo() {
       </Block>
       <Block id="price" title="Price" note="Every price in every app is written by this one piece, so PKR, the space and the commas never drift apart.">
         <Prices />
+      </Block>
+      <Block id="search-suggest" title="Search suggestions" note="The search bar can list matching plants and nurseries while the person types. It is a combobox for screen readers: the active row is announced and the count is read out. Without the suggestions prop it stays the plain search field.">
+        <SearchSuggestDemo />
+      </Block>
+      <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
+        <GalleryDemo />
       </Block>
       <Block id="plant-cards" title="Plant card" note="Decision 30D: the size picker is part of the card, so a plant goes in the cart from the grid without opening its page. Add to cart turns into Added for two seconds and screen readers hear that it was added.">
         <PlantCards />

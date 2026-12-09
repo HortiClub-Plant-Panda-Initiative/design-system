@@ -2272,6 +2272,230 @@
   cursor: pointer;
 }
 
+/* ---- Search suggestions: a panel under the field while the person types ---- */
+.np-search--suggest {
+  position: relative;
+}
+.np-suggest {
+  position: absolute;
+  inset-inline: calc(var(--np-border-sticker) * -1);
+  top: calc(100% + var(--np-space-2));
+  z-index: var(--np-z-menu);
+  box-sizing: border-box;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--np-space-1);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker);
+}
+.np-suggest__list,
+.np-suggest__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-suggest__heading {
+  padding: var(--np-space-2) var(--np-space-3) var(--np-space-1);
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-suggest__option {
+  border-radius: var(--np-radius-chip);
+}
+.np-suggest__option[data-active],
+.np-suggest__option:hover {
+  background: var(--np-tint);
+}
+.np-suggest__link {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  min-height: var(--np-size-control);
+  padding: var(--np-space-1) var(--np-space-3);
+  cursor: pointer;
+}
+.np-suggest__image {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--np-size-control);
+  height: var(--np-size-control);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-tint);
+  object-fit: cover;
+}
+.np-suggest__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.np-suggest__label {
+  overflow: hidden;
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-weight-medium);
+  line-height: var(--np-text-body-lh);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.np-suggest__description {
+  overflow: hidden;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.np-suggest__all {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  min-height: var(--np-size-control);
+  padding: 0 var(--np-space-3);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-weight-semibold);
+  cursor: pointer;
+}
+.np-suggest__all-icon {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-suggest__note {
+  margin: 0;
+  padding: var(--np-space-3);
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+}
+
+/* gallery.css */
+/* ---- Gallery: one large photo, small ones to choose from ---- */
+.np-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-3);
+  min-width: 0;
+}
+.np-gallery__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-tint);
+  touch-action: pan-y;
+}
+.np-gallery__stage--empty {
+  align-content: center;
+  gap: var(--np-space-2);
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+}
+.np-gallery__stage--empty > svg {
+  width: var(--np-size-icon-lg);
+  height: var(--np-size-icon-lg);
+}
+.np-gallery__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--np-size-control);
+  height: var(--np-size-control);
+  transform: translateY(-50%);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  cursor: pointer;
+}
+.np-gallery__arrow > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-gallery__arrow--previous {
+  inset-inline-start: var(--np-space-3);
+}
+.np-gallery__arrow--next {
+  inset-inline-end: var(--np-space-3);
+}
+.np-gallery__count {
+  position: absolute;
+  inset-block-end: var(--np-space-3);
+  inset-inline-end: var(--np-space-3);
+  padding: var(--np-space-1) var(--np-space-2);
+  border: var(--np-border-hairline) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-gallery__thumbs {
+  display: flex;
+  gap: var(--np-space-2);
+  margin: 0;
+  /* Room for the focus ring, which would otherwise be cut off by the scrolling row. */
+  padding: var(--np-border-ring-offset) var(--np-border-ring);
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.np-gallery__thumbs::-webkit-scrollbar {
+  display: none;
+}
+.np-gallery__thumb-item {
+  flex: none;
+}
+.np-gallery__thumb {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  padding: 0;
+  overflow: hidden;
+  border: var(--np-border-sticker) solid var(--np-line-strong);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-tint);
+  color: var(--np-fg);
+  cursor: pointer;
+}
+.np-gallery__thumb[aria-current="true"] {
+  border-color: var(--np-border);
+  box-shadow: var(--np-shadow-sticker-sm);
+}
+.np-gallery__thumb > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-gallery__thumb-video {
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+}
+
 /* layout.css */
 /* ---- Layout: Stack, Grid, Container. The gaps come from the spacing scale through inline variables. ---- */
 .np-stack {
