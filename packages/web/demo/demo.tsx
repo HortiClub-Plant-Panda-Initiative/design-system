@@ -806,7 +806,7 @@ function PlantCards() {
       <Row label={`Plant cards in a grid: 2 across on phones, 3 from 768 px, 4 from 1024 px. Pick a size, then Add to cart (${added} added so far). The whole card opens the plant, but the sizes and the button do not.`}>
         <div className="demo-grid-wrap">
           <Grid cols={2} colsMd={3} colsLg={4} gap="4">
-            <PlantCard name="Money plant" href="#plant-cards" tags={["Pet friendly", "Low light"]} variants={plantSizes} defaultVariant="6in" onAdd={() => setAdded((n) => n + 1)} />
+            <PlantCard name="Money plant" href="#plant-cards" nursery="Green Corner Nursery" tags={["Pet friendly", "Low light"]} variants={plantSizes} defaultVariant="6in" onAdd={() => setAdded((n) => n + 1)} />
             <PlantCard name="Snake plant" href="#plant-cards" tags={["Low light"]} variants={[{ value: "6in", label: "6 in", price: 900 }]} onAdd={() => setAdded((n) => n + 1)} />
             <PlantCard name="Areca palm" href="#plant-cards" variants={[{ value: "8in", label: "8 in", price: 2400, outOfStock: true }]} onAdd={() => setAdded((n) => n + 1)} />
             <PlantCard

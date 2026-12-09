@@ -44,6 +44,8 @@ export interface PlantCardProps {
   href?: string | undefined;
   image?: string | undefined;
   imageAlt?: string | undefined;
+  /** The nursery that sells it, shown under the name. An order holds plants from one nursery only, so the person must see whose plant this is. */
+  nursery?: string | undefined;
   /** Care facts such as "Pet friendly". */
   tags?: string[] | undefined;
   /** One or more sizes. With one, the size chips are hidden. */
@@ -63,7 +65,7 @@ export interface PlantCardProps {
 const ADDED_MS = 2000;
 
 /** The plant card with the size picker built in (decision 30D): photo, discount, care tags, price, sizes, Add to cart. */
-export function PlantCard({ name, href, image, imageAlt, tags, variants, defaultVariant, onVariantChange, onAdd, labels, className }: PlantCardProps) {
+export function PlantCard({ name, href, image, imageAlt, nursery, tags, variants, defaultVariant, onVariantChange, onAdd, labels, className }: PlantCardProps) {
   const first = variants.find((v) => !v.outOfStock) ?? variants[0];
   const [chosen, setChosen] = useState(defaultVariant ?? first?.value ?? "");
   const [added, setAdded] = useState(false);
@@ -113,6 +115,12 @@ export function PlantCard({ name, href, image, imageAlt, tags, variants, default
       </Photo>
       <div className="np-card__body">
         <h3 className="np-card__title">{title}</h3>
+        {nursery ? (
+          <p className="np-plant-card__nursery">
+            <Store aria-hidden="true" />
+            {nursery}
+          </p>
+        ) : null}
         {tags && tags.length > 0 ? (
           <div className="np-card__tags">
             {tags.map((t) => (

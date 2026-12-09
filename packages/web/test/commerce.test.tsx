@@ -117,6 +117,11 @@ describe("PlantCard", () => {
     expect(await a11yProblems(container)).toEqual([]);
   });
 
+  it("says which nursery sells the plant", () => {
+    render(<PlantCard name="Money plant" nursery="Green Corner Nursery" variants={sizes} onAdd={() => {}} />);
+    expect(screen.getByText("Green Corner Nursery")).toBeInTheDocument();
+  });
+
   it("has no accessibility problems with a photo", async () => {
     const { container } = render(<PlantCard name="Money plant" image="/p.jpg" imageAlt="A money plant in a white pot" variants={sizes} onAdd={() => {}} />);
     expect(screen.getByRole("img", { name: "A money plant in a white pot" })).toBeInTheDocument();

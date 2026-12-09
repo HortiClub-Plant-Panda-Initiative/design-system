@@ -153,6 +153,40 @@
   font-weight: var(--np-text-label-sm-weight);
   line-height: var(--np-text-label-sm-lh);
 }
+.np-plant-card__nursery {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--np-space-1);
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-plant-card__nursery > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  margin-top: var(--np-space-0_5);
+}
+/* A size name can be long ("Large premium planter"). Let it wrap inside the chip instead of being cut off. */
+.np-plant-card .np-chip {
+  max-width: 100%;
+  padding-block: var(--np-space-1);
+  white-space: normal;
+  text-align: start;
+}
+/* Two cards share a phone screen, so the name and the padding step down and a long name wraps at words. */
+@media (max-width: 479px) {
+  .np-plant-card .np-card__body {
+    padding: var(--np-space-3);
+  }
+  .np-plant-card .np-card__title {
+    font-size: var(--np-text-label-size);
+    line-height: var(--np-text-label-lh);
+    overflow-wrap: break-word;
+  }
+}
 .np-plant-card__add[data-added] {
   --np-button-bg: var(--np-accent);
   --np-button-fg: var(--np-on-accent);
