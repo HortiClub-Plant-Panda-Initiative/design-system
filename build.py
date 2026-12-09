@@ -4,6 +4,7 @@ import gen_marks as g
 import gen_marks2 as m2
 import lockups as lk
 import decisions as dc
+import d2
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -52,7 +53,8 @@ HEAD = """<!doctype html>
   <nav aria-label="Pages">
     <a href="./"{c1}>Overview</a>
     <a href="logos.html"{c2}>Logo</a>
-    <a href="decisions.html"{c3}>Decisions</a>
+    <a href="decisions.html"{c3}>Decisions 1</a>
+    <a href="decisions2.html"{c4}>Decisions 2</a>
   </nav>
   <div class="toggle" role="group" aria-label="Theme">
     <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
@@ -67,7 +69,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -358,6 +360,11 @@ def build_decisions():
     h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
     open(os.path.join(SITE, "decisions.html"), "w").write(h)
 
+def build_decisions2():
+    h = head("Nursery Panda design decisions, batch 2", "decisions2").replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="d2.css">')
+    h += d2.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + d2.EXTRA_JS)
+    open(os.path.join(SITE, "decisions2.html"), "w").write(h)
+
 if __name__ == "__main__":
     g_main = os.path.join(SITE, "logos"); os.makedirs(g_main, exist_ok=True)
     for k, (n, fn) in g.MARKS.items():
@@ -371,4 +378,4 @@ if __name__ == "__main__":
         for k in lk.WORDMARKS:
             open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
             open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
-    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); print("built")
+    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); print("built")

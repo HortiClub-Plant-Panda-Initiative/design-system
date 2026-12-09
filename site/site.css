@@ -9,7 +9,7 @@
   --r-sm:6px;--r-md:12px;--r-lg:20px;
   --page:1120px;
 }
-:root,:root[data-theme="light"]{
+:root,:root[data-theme="light"],[data-force="light"]{
   color-scheme:light;
   --bg:#FFF8EC;--surface:#FFFFFF;--surface-2:#F7EEDB;
   --text:#10231B;--muted:#46564E;--line:#E5DAC3;
@@ -18,13 +18,13 @@
   --warm:#E2683C;--on-warm:#10231B;
   --focus:#0F3D2E;
 }
-:root[data-theme="dark"]{
+:root[data-theme="dark"],[data-force="dark"]{
   color-scheme:dark;
   --bg:#0A1812;--surface:#112A20;--surface-2:#17362A;
   --text:#FFF8EC;--muted:#B4C2B7;--line:#24463A;
   --action:#B8E04A;--on-action:#10231B;
   --accent:#B8E04A;--on-accent:#10231B;
-  --warm:#E2683C;--on-warm:#10231B;
+  --warm:#B8E04A;--on-warm:#10231B;
   --focus:#B8E04A;
 }
 
@@ -181,7 +181,7 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* dark mode has no terracotta (Junaid, 9 Dec): the warm role becomes sprout */
-:root[data-theme="dark"]{--warm:#B8E04A;--on-warm:#10231B}
+:root[data-theme="dark"],[data-force="dark"]{--warm:#B8E04A;--on-warm:#10231B}
 :root[data-theme="dark"] .tag.open{background:var(--accent);color:var(--on-accent)}
 
 /* logo round 2 */
@@ -201,8 +201,8 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 @media (max-width:560px){.panel.wide{padding:24px 14px}}
 
 /* ---------- decisions page ---------- */
-:root{--line-strong:#CFC2A4;--tint:rgba(184,224,74,.45);--shadow-soft:0 1px 2px rgba(15,61,46,.08),0 10px 28px rgba(15,61,46,.10)}
-:root[data-theme="dark"]{--line-strong:#3A6B58;--tint:rgba(184,224,74,.28);--shadow-soft:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.5)}
+:root,[data-force="light"]{--line-strong:#CFC2A4;--tint:rgba(184,224,74,.45);--shadow-soft:0 1px 2px rgba(15,61,46,.08),0 10px 28px rgba(15,61,46,.10)}
+:root[data-theme="dark"],[data-force="dark"]{--line-strong:#3A6B58;--tint:rgba(184,224,74,.28);--shadow-soft:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.5)}
 .only-dark{display:none}
 :root[data-theme="dark"] .only-light{display:none}
 :root[data-theme="dark"] .only-dark{display:inline}
