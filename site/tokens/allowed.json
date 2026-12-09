@@ -99,7 +99,8 @@
     "danger-tint",
     "info",
     "info-tint",
-    "on-danger"
+    "on-danger",
+    "scrim"
   ],
   "fontFamilies": [
     "Bricolage Grotesque",
@@ -143,9 +144,15 @@
     96
   ],
   "sizesPx": [
+    12,
     16,
     20,
     24,
+    28,
+    30,
+    32,
+    36,
+    40,
     44,
     52,
     56

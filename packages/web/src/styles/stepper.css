@@ -1,0 +1,59 @@
+/* ---- Quantity stepper: minus, number, plus in one sticker box ---- */
+.np-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: var(--np-size-control);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  overflow: hidden;
+}
+.np-stepper__button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--np-size-control);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--np-duration-fast) var(--np-ease-standard),
+    transform var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-stepper__button > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+@media (hover: hover) {
+  .np-stepper__button:hover:not(:disabled) {
+    background: var(--np-tint);
+  }
+}
+.np-stepper__button:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-stepper__button:disabled {
+  color: var(--np-fg-subtle);
+  cursor: not-allowed;
+}
+.np-stepper__button:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: calc(var(--np-border-ring) * -1);
+}
+.np-stepper__value {
+  display: grid;
+  place-items: center;
+  min-width: var(--np-size-control);
+  padding: 0 var(--np-space-2);
+  border-inline: var(--np-border-sticker) solid var(--np-border);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,12 +1,29 @@
 // A first guard for decision D14: the component stylesheet may only use design tokens.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const css = readFileSync(join(here, "..", "src", "styles.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const stylesDir = join(here, "..", "src", "styles");
+const css = readdirSync(stylesDir)
+  .filter((f) => f.endsWith(".css"))
+  .sort()
+  .map((f) => readFileSync(join(stylesDir, f), "utf8"))
+  .join("\n")
+  .replace(/\/\*[\s\S]*?\*\//g, "");
 const tokensCss = readFileSync(join(here, "..", "..", "tokens", "dist", "tokens.css"), "utf8");
+
+// CSS cannot read a variable inside @media, so a breakpoint is written as its number. It must equal a
+// breakpoint token (min-width), or a token minus 0.02 px (max-width, the usual way to say "below the token").
+const breakpoints = [...tokensCss.matchAll(/--np-breakpoint-[a-z]+:\s*(\d+)px/g)].map((m) => Number(m[1]));
+const mediaWidths = [...css.matchAll(/@media[^{]*?\((min|max)-width:\s*([\d.]+)px\)/g)].map((m) => ({ kind: m[1], px: Number(m[2]) }));
+// Everything else in the file is checked after the allowed media widths are taken out.
+// The visually-hidden helper needs a literal 1px by specification (a 0px box is skipped by some screen readers),
+// so that one rule is the single exception.
+const cssWithoutMediaWidths = css
+  .replace(/\((min|max)-width:\s*[\d.]+px\)/g, "($1-width: BREAKPOINT)")
+  .replace(/\.np-sr-only\s*\{[^}]*\}/, "");
 
 describe("styles.css uses only design tokens", () => {
   it("has no raw colours", () => {
@@ -15,7 +32,15 @@ describe("styles.css uses only design tokens", () => {
   });
 
   it("has no raw pixel or rem sizes", () => {
-    expect(css.match(/(?<![\w-])-?\d*\.?\d+(px|rem|em)\b/g) ?? []).toEqual([]);
+    expect(cssWithoutMediaWidths.match(/(?<![\w-])-?\d*\.?\d+(px|rem|em)\b/g) ?? []).toEqual([]);
+  });
+
+  it("writes media query widths only as breakpoint token values", () => {
+    expect(breakpoints.length).toBeGreaterThan(0);
+    for (const { kind, px } of mediaWidths) {
+      const target = kind === "min" ? px : Math.round((px + 0.02) * 100) / 100;
+      expect(breakpoints, `@media ${kind}-width: ${px}px is not a breakpoint token`).toContain(target);
+    }
   });
 
   it("only reads tokens that exist", () => {

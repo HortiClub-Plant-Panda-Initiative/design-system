@@ -21,7 +21,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Regenerate every output
         run: pnpm build
-      - name: The copy served by the style guide must be current
-        run: git diff --exit-code -- site/tokens
+      - name: The copies served by the style guide (tokens and the component demo) must be current
+        run: git diff --exit-code -- site/tokens site/components
       - name: Tests (contrast in both modes, Tailwind, types, PKR format)
         run: pnpm test

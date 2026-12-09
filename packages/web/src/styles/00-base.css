@@ -1,0 +1,19 @@
+/* Shared pieces. Every value is a design token (--np-*). */
+
+.np-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sticker ring for small controls and links (decision 17B: links get the ring). */
+.np-ring:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: var(--np-border-ring-offset);
+}

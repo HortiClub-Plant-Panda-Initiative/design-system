@@ -78,6 +78,15 @@
   --np-size-icon-sm: 16px;
   --np-size-icon: 20px;
   --np-size-icon-lg: 24px;
+  --np-size-control-small: 36px;
+  --np-size-badge: 28px;
+  --np-size-avatar-sm: 32px;
+  --np-size-avatar: 40px;
+  --np-size-avatar-lg: 56px;
+  --np-size-check: 24px;
+  --np-size-switch-width: 52px;
+  --np-size-switch-height: 30px;
+  --np-size-progress: 12px;
 
   /* icon */
   --np-icon-stroke: 2;
@@ -103,6 +112,10 @@
 
   /* layout */
   --np-layout-page-max: 1120px;
+  --np-layout-dialog-max: 480px;
+  --np-layout-drawer: 360px;
+  --np-layout-menu-min: 220px;
+  --np-layout-toast-max: 420px;
 
   /* z */
   --np-z-sticky: 10;
@@ -229,6 +242,7 @@
   --np-info: #1D4ED8;
   --np-info-tint: #DBEAFE;
   --np-on-danger: var(--np-white);
+  --np-scrim: rgba(16, 35, 27, 0.55);
   --np-shadow-sticker-sm: 3px 3px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker: 4px 4px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker-lg: 8px 8px 0px 0px var(--np-shadow-ink);
@@ -270,6 +284,7 @@
   --np-info: #60A5FA;
   --np-info-tint: #14284F;
   --np-on-danger: var(--np-ink);
+  --np-scrim: rgba(0, 0, 0, 0.6);
   --np-shadow-sticker-sm: 3px 3px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker: 4px 4px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker-lg: 8px 8px 0px 0px var(--np-shadow-ink);

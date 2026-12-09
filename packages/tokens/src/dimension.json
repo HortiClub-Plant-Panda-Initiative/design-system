@@ -175,6 +175,87 @@
           "decision": "4B"
         }
       }
+    },
+    "control-small": {
+      "$value": "36px",
+      "$description": "Chips, small buttons and tags. Below the 44 px tap target, so only for controls that sit in a row of their own.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "badge": {
+      "$value": "28px",
+      "$description": "Height of a status label.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "avatar-sm": {
+      "$value": "32px",
+      "$description": "Small avatar.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "avatar": {
+      "$value": "40px",
+      "$description": "Default avatar.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "avatar-lg": {
+      "$value": "56px",
+      "$description": "Large avatar.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "check": {
+      "$value": "24px",
+      "$description": "Checkbox and radio box.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "switch-width": {
+      "$value": "52px",
+      "$description": "Switch track width.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "switch-height": {
+      "$value": "30px",
+      "$description": "Switch track height.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "progress": {
+      "$value": "12px",
+      "$description": "Progress bar height.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
     }
   },
   "icon": {
@@ -316,6 +397,42 @@
     "page-max": {
       "$value": "1120px",
       "$description": "Widest content column on large screens.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "dialog-max": {
+      "$value": "480px",
+      "$description": "Widest dialog on a computer.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "drawer": {
+      "$value": "360px",
+      "$description": "Side drawer width on a computer.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "menu-min": {
+      "$value": "220px",
+      "$description": "Narrowest menu or select panel.",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "toast-max": {
+      "$value": "420px",
+      "$description": "Widest toast.",
       "$extensions": {
         "np": {
           "decision": "proposed"

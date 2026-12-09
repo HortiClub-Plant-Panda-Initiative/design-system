@@ -740,6 +740,16 @@
             "dark": "{color.primitive.ink}"
           }
         }
+      },
+      "scrim": {
+        "$value": "rgba(16, 35, 27, 0.55)",
+        "$description": "Dim layer behind dialogs, sheets and drawers.",
+        "$extensions": {
+          "np": {
+            "decision": "proposed",
+            "dark": "rgba(0, 0, 0, 0.6)"
+          }
+        }
       }
     }
   }

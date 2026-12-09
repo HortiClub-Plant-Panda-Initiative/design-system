@@ -37,6 +37,7 @@
   --color-info: var(--np-info);
   --color-info-tint: var(--np-info-tint);
   --color-on-danger: var(--np-on-danger);
+  --color-scrim: var(--np-scrim);
 
   /* Font families and weights */
   --font-*: initial;
@@ -73,6 +74,7 @@
   --spacing-2\.5: 10px;
   --spacing-control: 44px;
   --spacing-control-large: 56px;
+  --spacing-control-small: 36px;
   --spacing-row: 52px;
   --spacing-icon-sm: 16px;
   --spacing-icon: 20px;

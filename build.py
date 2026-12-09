@@ -75,6 +75,7 @@ HEAD = """<!doctype html>
     <a href="logos.html"{c2}>Logo</a>
     <a href="mascot.html"{c6}>Mascot</a>
     <a href="files.html"{c7}>Files</a>
+    <a href="components.html"{c8}>Components</a>
     <a href="decisions.html"{c3}>Decisions 1</a>
     <a href="decisions2.html"{c4}>Decisions 2</a>
     <a href="decisions3.html"{c5}>Decisions 3</a>
@@ -92,7 +93,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "", c6=cur if page == "mascot" else "", c7=cur if page == "files" else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "", c6=cur if page == "mascot" else "", c7=cur if page == "files" else "", c8=cur if page == "components" else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -494,6 +495,20 @@ def build_files():
     h += FOOT
     open(os.path.join(SITE, "files.html"), "w").write(themed(h))
 
+def build_components():
+    h = head("Nursery Panda web components", "components")
+    h = h.replace('<link rel="stylesheet" href="site.css">', '<link rel="stylesheet" href="site.css">\n<link rel="stylesheet" href="components/components.css">\n<link rel="stylesheet" href="components/demo.css">')
+    h += """<main id="main"><div class="wrap">
+  <div class="head"><h1>Web components</h1>
+  <p class="lede">Step 2.10, tier 1. These are the real components from the <code>@horticlub-plant-panda-initiative/web</code> package, not pictures of them: click, type, press Tab and the arrow keys, switch Light and Dark above, and narrow the window below 768 px wide to see dropdowns become bottom sheets. Part 1 of 4: buttons, links and form controls. Display pieces, overlays and layout follow.</p></div>
+  <noscript><p class="lede">This page needs JavaScript to show the live components.</p></noscript>
+  <div id="demo-root"></div>
+</div></main>
+<script src="components/demo.js" defer></script>
+"""
+    h += FOOT
+    open(os.path.join(SITE, "components.html"), "w").write(themed(h))
+
 def build_decisions():
     h = head("Nursery Panda design decisions, batch 1", "decisions")
     h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
@@ -523,5 +538,5 @@ if __name__ == "__main__":
         for k in lk.WORDMARKS:
             open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
             open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
-    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); build_mascot(); build_files()
+    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); build_mascot(); build_files(); build_components()
     import shutil; shutil.copy(os.path.join(SITE, "icons", "favicon.ico"), os.path.join(SITE, "favicon.ico")); print("built")

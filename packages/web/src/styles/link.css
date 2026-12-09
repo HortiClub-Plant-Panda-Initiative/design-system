@@ -1,0 +1,13 @@
+/* ---- Link: always underlined (decision 17B: links get the ring on focus) ---- */
+.np-link {
+  color: var(--np-fg);
+  font-weight: var(--np-weight-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: var(--np-border-sticker);
+  text-underline-offset: var(--np-space-0_5);
+  border-radius: var(--np-radius-chip);
+  transition: color var(--np-duration-fast) var(--np-ease-standard);
+}
+.np-link:hover {
+  color: var(--np-action);
+}

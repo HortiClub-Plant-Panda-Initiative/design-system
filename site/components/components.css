@@ -1,0 +1,785 @@
+/* 00-base.css */
+/* Shared pieces. Every value is a design token (--np-*). */
+
+.np-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sticker ring for small controls and links (decision 17B: links get the ring). */
+.np-ring:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: var(--np-border-ring-offset);
+}
+
+/* button.css */
+/* Nursery Panda web components. Every value is a design token (--np-*), so a change to the tokens reaches
+   every app. Load tokens.css first. Light and dark come from data-theme on the page or any panel. */
+
+/* ---- Button: sticker look (2C), fill sweep on hover (15C), hard shadow on focus (17B) ---- */
+.np-button {
+  --np-button-bg: var(--np-action);
+  --np-button-fg: var(--np-on-action);
+  --np-button-sweep: var(--np-sweep);
+  --np-button-sweep-fg: var(--np-on-sweep);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
+  min-height: var(--np-size-control);
+  padding: 0 var(--np-space-5);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-button-bg);
+  color: var(--np-button-fg);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+  letter-spacing: var(--np-text-label-tracking);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--np-shadow-sticker-sm);
+  transition:
+    transform var(--np-duration-lively) var(--np-ease-spring),
+    box-shadow var(--np-duration-lively) var(--np-ease-spring),
+    color var(--np-duration-fast) var(--np-ease-standard);
+}
+
+.np-button--secondary {
+  --np-button-bg: var(--np-surface);
+  --np-button-fg: var(--np-fg);
+  --np-button-sweep: var(--np-surface-2);
+  --np-button-sweep-fg: var(--np-fg);
+}
+
+.np-button--warm {
+  --np-button-bg: var(--np-warm);
+  --np-button-fg: var(--np-on-warm);
+}
+
+.np-button--large {
+  min-height: var(--np-size-control-large);
+  font-family: var(--np-text-rider-label-family);
+  font-size: var(--np-text-rider-label-size);
+  font-weight: var(--np-text-rider-label-weight);
+  line-height: var(--np-text-rider-label-lh);
+  letter-spacing: var(--np-text-rider-label-tracking);
+}
+
+.np-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.np-button > svg {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+
+/* The sweep: a fill that slides in from the left. */
+.np-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--np-button-sweep);
+  transform: translateX(-101%);
+  transition: transform var(--np-duration-lively) var(--np-ease-spring);
+}
+
+@media (hover: hover) {
+  .np-button:hover:not(:disabled)::before {
+    transform: none;
+  }
+  .np-button:hover:not(:disabled) {
+    color: var(--np-button-sweep-fg);
+  }
+}
+
+.np-button:active:not(:disabled) {
+  transform: scale(var(--np-scale-press));
+  transition-duration: var(--np-duration-press);
+}
+
+.np-button:focus-visible {
+  outline: 0;
+  box-shadow: var(--np-shadow-focus-button);
+  transform: translate(calc(var(--np-distance-nudge) * -1), calc(var(--np-distance-nudge) * -1));
+}
+
+.np-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Reduced motion: the fill fades in instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .np-button::before {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--np-duration-fast) var(--np-ease-standard);
+  }
+  @media (hover: hover) {
+    .np-button:hover:not(:disabled)::before {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---- Icon button: a square with one icon ---- */
+.np-button--icon {
+  width: var(--np-size-control);
+  padding: 0;
+}
+.np-button--icon.np-button--large {
+  width: var(--np-size-control-large);
+}
+.np-button--icon:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+}
+.np-button--icon > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+
+/* ---- Loading: three dots in place of the label (decision 23A) ---- */
+.np-button--loading,
+.np-button--loading:hover:not(:disabled) {
+  color: transparent;
+  cursor: progress;
+}
+.np-button--loading::before {
+  display: none;
+}
+.np-button .np-dots {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--np-space-1);
+  color: var(--np-button-fg);
+}
+.np-dots i {
+  display: block;
+  width: calc(var(--np-space-1) * 1.5);
+  height: calc(var(--np-space-1) * 1.5);
+  border-radius: var(--np-radius-round);
+  background: currentcolor;
+  animation: np-dot var(--np-duration-reveal) var(--np-ease-spring) infinite alternate;
+}
+.np-dots i:nth-child(2) {
+  animation-delay: var(--np-duration-press);
+}
+.np-dots i:nth-child(3) {
+  animation-delay: calc(var(--np-duration-press) * 2);
+}
+@keyframes np-dot {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(calc(var(--np-space-1) * -1));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-dots i {
+    animation: none;
+  }
+}
+
+/* choice.css */
+/* ---- Choice rows: checkbox, radio, switch with their label (decision 19C: plain sticker controls) ---- */
+.np-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--np-space-3);
+  min-height: var(--np-size-control);
+  padding: var(--np-space-2) 0;
+  cursor: pointer;
+  color: var(--np-fg);
+}
+.np-choice--switch {
+  justify-content: space-between;
+  align-items: center;
+}
+.np-choice__text {
+  display: grid;
+  gap: var(--np-space-0_5);
+  min-width: 0;
+  padding-top: var(--np-space-0_5);
+}
+.np-choice--switch .np-choice__text {
+  padding-top: 0;
+}
+.np-choice__label {
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-text-body-weight);
+  line-height: var(--np-text-body-lh);
+}
+.np-choice__description {
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+  color: var(--np-fg-muted);
+}
+.np-choice:has(:disabled),
+.np-choice:has([data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Checkbox and radio: a sticker box that fills with the action colour ---- */
+.np-check,
+.np-radio {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--np-size-check);
+  height: var(--np-size-check);
+  padding: 0;
+  border: var(--np-border-sticker) solid var(--np-border);
+  background: var(--np-surface);
+  color: var(--np-on-action);
+  cursor: pointer;
+  transition:
+    background-color var(--np-duration-fast) var(--np-ease-standard),
+    transform var(--np-duration-lively) var(--np-ease-spring),
+    box-shadow var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-check {
+  border-radius: var(--np-radius-chip);
+}
+.np-radio {
+  border-radius: var(--np-radius-round);
+}
+.np-check[data-state="checked"],
+.np-check[data-state="indeterminate"],
+.np-radio[data-state="checked"] {
+  background: var(--np-action);
+  box-shadow: var(--np-shadow-sticker-sm);
+}
+.np-check:active:not(:disabled),
+.np-radio:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-check[aria-invalid="true"],
+.np-radio[aria-invalid="true"] {
+  border-color: var(--np-danger);
+}
+.np-check__mark {
+  display: grid;
+  place-items: center;
+}
+.np-check__mark > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  stroke-width: var(--np-border-sticker);
+}
+.np-radio__dot {
+  width: calc(var(--np-size-check) / 2 - var(--np-border-sticker));
+  height: calc(var(--np-size-check) / 2 - var(--np-border-sticker));
+  border-radius: var(--np-radius-round);
+  background: var(--np-on-action);
+}
+.np-radiogroup {
+  display: grid;
+  gap: var(--np-space-1);
+}
+
+/* ---- Switch: a sticker track with a round thumb that springs across ---- */
+.np-switch {
+  --np-switch-gap: var(--np-space-0_5);
+  --np-switch-thumb: calc(var(--np-size-switch-height) - 2 * var(--np-border-sticker) - 2 * var(--np-switch-gap));
+
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--np-size-switch-width);
+  height: var(--np-size-switch-height);
+  padding: 0;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface-2);
+  cursor: pointer;
+  transition:
+    background-color var(--np-duration-fast) var(--np-ease-standard),
+    box-shadow var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-switch[data-state="checked"] {
+  background: var(--np-action);
+  box-shadow: var(--np-shadow-sticker-sm);
+}
+.np-switch__thumb {
+  display: block;
+  box-sizing: border-box;
+  width: var(--np-switch-thumb);
+  height: var(--np-switch-thumb);
+  margin-left: var(--np-switch-gap);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface);
+  transition: transform var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-switch[data-state="checked"] .np-switch__thumb {
+  background: var(--np-on-action);
+  transform: translateX(calc(var(--np-size-switch-width) - var(--np-size-switch-height)));
+}
+.np-switch:active:not(:disabled) .np-switch__thumb {
+  transform: scale(var(--np-scale-press-small));
+}
+.np-switch[data-state="checked"]:active:not(:disabled) .np-switch__thumb {
+  transform: translateX(calc(var(--np-size-switch-width) - var(--np-size-switch-height))) scale(var(--np-scale-press-small));
+}
+
+/* ---- Radio tile: a big tappable card for one choice among a few (decision 19C) ---- */
+.np-tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--np-space-3);
+  row-gap: var(--np-space-0_5);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--np-size-row);
+  padding: var(--np-space-3) var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--np-duration-fast) var(--np-ease-standard),
+    transform var(--np-duration-lively) var(--np-ease-spring),
+    box-shadow var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-tile__title {
+  grid-column: 1;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+}
+.np-tile__description {
+  grid-column: 1;
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+  color: var(--np-fg-muted);
+}
+.np-tile__aside {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+}
+.np-tile__tick {
+  position: absolute;
+  top: calc(var(--np-space-2) * -1);
+  right: calc(var(--np-space-2) * -1);
+  display: grid;
+  place-items: center;
+  width: var(--np-size-check);
+  height: var(--np-size-check);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-accent);
+  color: var(--np-on-accent);
+}
+.np-tile__tick > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  stroke-width: var(--np-border-sticker);
+}
+.np-tile[data-state="checked"] {
+  background: var(--np-tint);
+  box-shadow: var(--np-shadow-sticker-sm);
+  transform: translate(calc(var(--np-distance-nudge) * -1), calc(var(--np-distance-nudge) * -1));
+}
+@media (hover: hover) {
+  .np-tile:hover:not(:disabled):not([data-state="checked"]) {
+    transform: translateY(calc(var(--np-distance-lift) * -1));
+    box-shadow: var(--np-shadow-sticker-sm);
+  }
+}
+.np-tile:active:not(:disabled) {
+  transform: scale(var(--np-scale-press));
+  transition-duration: var(--np-duration-press);
+}
+.np-tile:focus-visible {
+  outline: 0;
+  box-shadow: var(--np-shadow-focus-button);
+}
+.np-tile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-switch__thumb,
+  .np-check,
+  .np-radio,
+  .np-tile {
+    transition-duration: var(--np-duration-fast);
+  }
+}
+
+/* field.css */
+/* ---- Field: label above, control, help or error (decision 18A) ---- */
+.np-field {
+  display: grid;
+  gap: var(--np-space-2);
+  min-width: 0;
+}
+.np-field__label {
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+  color: var(--np-fg);
+}
+.np-field__optional {
+  margin-left: var(--np-space-2);
+  font-weight: var(--np-weight-regular);
+  color: var(--np-fg-muted);
+}
+.np-field__help,
+.np-field__error {
+  margin: 0;
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-field__help {
+  color: var(--np-fg-muted);
+}
+.np-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--np-space-2);
+  color: var(--np-danger);
+  font-weight: var(--np-weight-medium);
+}
+.np-field__error > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  margin-top: var(--np-space-0_5);
+}
+
+/* ---- Input and Textarea: sticker box, hard shadow on focus ---- */
+.np-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--np-size-control);
+  padding: 0 var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-text-body-weight);
+  line-height: var(--np-text-body-lh);
+  outline: 0;
+  transition: box-shadow var(--np-duration-base) var(--np-ease-spring);
+}
+.np-input::placeholder {
+  color: var(--np-fg-subtle);
+}
+.np-input:focus,
+.np-input:focus-visible {
+  box-shadow: var(--np-shadow-focus-field);
+}
+.np-input[aria-invalid="true"] {
+  border-color: var(--np-danger);
+}
+.np-input:disabled {
+  opacity: 0.5;
+  background: var(--np-surface-2);
+  cursor: not-allowed;
+}
+.np-textarea {
+  min-height: calc(var(--np-size-control) * 2.5);
+  padding: var(--np-space-3) var(--np-space-4);
+  resize: vertical;
+}
+
+/* ---- Search bar ---- */
+.np-search {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
+  min-height: var(--np-size-control);
+  padding: 0 var(--np-space-1) 0 var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  transition: box-shadow var(--np-duration-base) var(--np-ease-spring);
+}
+.np-search:focus-within {
+  box-shadow: var(--np-shadow-focus-field);
+}
+.np-search__icon {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  color: var(--np-fg-muted);
+}
+.np-search__input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  outline: 0;
+}
+.np-search__input::placeholder {
+  color: var(--np-fg-subtle);
+}
+.np-search__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.np-search__clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--np-size-control-small);
+  height: var(--np-size-control-small);
+  border: 0;
+  border-radius: var(--np-radius-chip);
+  background: transparent;
+  color: var(--np-fg);
+  cursor: pointer;
+}
+.np-search__clear:hover {
+  background: var(--np-tint);
+}
+.np-search__clear:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: calc(var(--np-border-ring) * -1);
+}
+.np-search__clear > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+
+/* ---- Select: panel on computers, sheet on phones (decision 20B) ---- */
+.np-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-2);
+  text-align: left;
+  cursor: pointer;
+}
+.np-select__trigger > svg {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.np-select__trigger[data-placeholder] .np-select__value {
+  color: var(--np-fg-subtle);
+}
+.np-select__content {
+  z-index: var(--np-z-menu);
+  box-sizing: border-box;
+  min-width: max(var(--radix-select-trigger-width), var(--np-layout-menu-min));
+  max-height: var(--radix-select-content-available-height);
+  overflow: hidden;
+  padding: var(--np-space-1);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker);
+  transform-origin: var(--radix-select-content-transform-origin);
+  animation: np-pop var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-select__viewport {
+  max-height: inherit;
+  overflow-y: auto;
+}
+.np-select__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+  min-height: var(--np-size-control);
+  padding: 0 var(--np-space-3);
+  border-radius: var(--np-radius-chip);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-weight-medium);
+  cursor: pointer;
+  outline: 0;
+  user-select: none;
+}
+.np-select__item[data-highlighted] {
+  background: var(--np-tint);
+}
+.np-select__item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.np-select__check > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+@keyframes np-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(calc(var(--np-space-2) * -1));
+  }
+}
+
+/* On phones the panel becomes a sheet at the bottom with big rows (decision 20B). */
+@media (max-width: 767.98px) {
+  [data-radix-popper-content-wrapper]:has(.np-select__content) {
+    inset: auto 0 0 0 !important;
+    transform: none !important;
+    will-change: auto !important; /* will-change: transform would trap the full-screen scrim inside this box */
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  [data-radix-popper-content-wrapper]:has(.np-select__content)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--np-scrim);
+  }
+  .np-select__content {
+    width: 100%;
+    max-height: 70vh;
+    border-radius: var(--np-radius-sheet) var(--np-radius-sheet) 0 0;
+    border-bottom: 0;
+    padding: var(--np-space-3) var(--np-space-3) var(--np-space-6);
+    animation: np-sheet var(--np-duration-reveal) var(--np-ease-spring);
+  }
+  .np-select__item {
+    min-height: var(--np-size-control-large);
+    font-size: var(--np-text-rider-body-size);
+  }
+}
+@keyframes np-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-select__content {
+    animation: none;
+  }
+}
+
+/* link.css */
+/* ---- Link: always underlined (decision 17B: links get the ring on focus) ---- */
+.np-link {
+  color: var(--np-fg);
+  font-weight: var(--np-weight-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: var(--np-border-sticker);
+  text-underline-offset: var(--np-space-0_5);
+  border-radius: var(--np-radius-chip);
+  transition: color var(--np-duration-fast) var(--np-ease-standard);
+}
+.np-link:hover {
+  color: var(--np-action);
+}
+
+/* stepper.css */
+/* ---- Quantity stepper: minus, number, plus in one sticker box ---- */
+.np-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: var(--np-size-control);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  overflow: hidden;
+}
+.np-stepper__button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--np-size-control);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--np-duration-fast) var(--np-ease-standard),
+    transform var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-stepper__button > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+@media (hover: hover) {
+  .np-stepper__button:hover:not(:disabled) {
+    background: var(--np-tint);
+  }
+}
+.np-stepper__button:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-stepper__button:disabled {
+  color: var(--np-fg-subtle);
+  cursor: not-allowed;
+}
+.np-stepper__button:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: calc(var(--np-border-ring) * -1);
+}
+.np-stepper__value {
+  display: grid;
+  place-items: center;
+  min-width: var(--np-size-control);
+  padding: 0 var(--np-space-2);
+  border-inline: var(--np-border-sticker) solid var(--np-border);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  font-variant-numeric: tabular-nums;
+}
