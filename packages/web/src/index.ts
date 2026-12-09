@@ -53,3 +53,10 @@ export { Breadcrumb, Pagination, pageSlots } from "./navigation.js";
 export type { BreadcrumbProps, Crumb, PaginationProps } from "./navigation.js";
 export { Footer, Header, PageHeader, PortalLayout, Sidebar, useHideOnScroll } from "./shell.js";
 export type { FooterColumn, FooterLink, FooterProps, HeaderProps, NavItem, PageHeaderProps, PortalLayoutProps, SidebarProps } from "./shell.js";
+
+export { DataTable, StatCard, TableToolbar } from "./data.js";
+export type { DataTableColumn, DataTableProps, DeltaDirection, SortDirection, StatCardProps, TableSort, TableToolbarProps } from "./data.js";
+export { AddressPicker, MapFrame, MapMarker } from "./map.js";
+export type { AddressPickerProps, MapFrameProps, MapMarkerProps, MarkerKind } from "./map.js";
+export { BarChart, LineChart, Sparkline, niceTicks } from "./charts.js";
+export type { BarChartProps, ChartSeries, LineChartProps, SparklineProps } from "./charts.js";

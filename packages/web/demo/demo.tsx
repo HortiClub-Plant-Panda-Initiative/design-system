@@ -1,12 +1,15 @@
-import { ArrowRight, Bell, ChartColumn, ChevronDown, Ellipsis, Heart, House, Leaf, LogOut, MapPin, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash, Truck, Users, X } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { ArrowRight, Banknote, Bell, ChartColumn, ChevronDown, Ellipsis, Heart, House, Leaf, LogOut, MapPin, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash, Truck, Users, X } from "lucide-react";
+import { formatPrice } from "@horticlub-plant-panda-initiative/tokens/format";
+import { useState, type FormEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  AddressPicker,
   Accordion,
   AccordionItem,
   Avatar,
   Badge,
   Banner,
+  BarChart,
   Breadcrumb,
   Button,
   CartItem,
@@ -15,6 +18,7 @@ import {
   ChipGroup,
   ChipGroupItem,
   Container,
+  DataTable,
   Dialog,
   DialogClose,
   DialogContent,
@@ -32,7 +36,10 @@ import {
   Header,
   IconButton,
   Input,
+  LineChart,
   Link,
+  MapFrame,
+  MapMarker,
   Menu,
   MenuContent,
   MenuItem,
@@ -41,6 +48,7 @@ import {
   MenuTrigger,
   NurseryCard,
   OrderCard,
+  OrderStatusLabel,
   OrderTimeline,
   PageHeader,
   Pagination,
@@ -62,10 +70,13 @@ import {
   Select,
   Sidebar,
   Skeleton,
+  Sparkline,
   Spinner,
   Stack,
+  StatCard,
   StatusLabel,
   Switch,
+  TableToolbar,
   Tabs,
   TabsContent,
   TabsList,
@@ -75,6 +86,7 @@ import {
   ToastProvider,
   Tooltip,
   useToast,
+  type DataTableColumn,
   type OrderStatus,
 } from "../src/index.js";
 
@@ -1095,6 +1107,248 @@ function PortalDemo() {
   );
 }
 
+interface DemoOrder {
+  id: string;
+  customer: string;
+  area: string;
+  total: number;
+  status: OrderStatus;
+  placed: string;
+}
+
+const demoOrders: DemoOrder[] = [
+  { id: "NP-1042", customer: "Ayesha Khan", area: "Gulberg", total: 3200, status: "packing", placed: "9 Dec, 9:10 am" },
+  { id: "NP-1043", customer: "Bilal Ahmed", area: "DHA Phase 5", total: 450, status: "placed", placed: "9 Dec, 9:42 am" },
+  { id: "NP-1044", customer: "Chaudhry Imran", area: "Model Town", total: 12500, status: "on-the-way", placed: "9 Dec, 10:05 am" },
+  { id: "NP-1045", customer: "Dua Fatima", area: "Johar Town", total: 1850, status: "delivered", placed: "8 Dec, 4:30 pm" },
+  { id: "NP-1046", customer: "Ebad Hussain", area: "Gulberg", total: 980, status: "cancelled", placed: "8 Dec, 1:15 pm" },
+  { id: "NP-1047", customer: "Farah Naz", area: "Bahria Town", total: 6400, status: "packing", placed: "8 Dec, 11:50 am" },
+  { id: "NP-1048", customer: "Ghulam Rasool", area: "Wapda Town", total: 2750, status: "delivered", placed: "7 Dec, 6:20 pm" },
+  { id: "NP-1049", customer: "Hira Malik", area: "DHA Phase 2", total: 1200, status: "placed", placed: "7 Dec, 2:05 pm" },
+];
+
+const orderColumns: DataTableColumn<DemoOrder>[] = [
+  { id: "id", header: "Order", cell: (o) => o.id, sortValue: (o) => o.id },
+  { id: "customer", header: "Customer", cell: (o) => o.customer, sortValue: (o) => o.customer },
+  { id: "area", header: "Area", cell: (o) => o.area, sortValue: (o) => o.area, hideOnPhone: true },
+  { id: "placed", header: "Placed", cell: (o) => o.placed, hideOnPhone: true },
+  { id: "status", header: "Status", cell: (o) => <OrderStatusLabel status={o.status} />, sortValue: (o) => o.status },
+  { id: "total", header: "Total", cell: (o) => formatPrice(o.total), sortValue: (o) => o.total, align: "end" },
+];
+
+function DataTableDemo() {
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("all");
+  const [rows, setRows] = useState(demoOrders);
+  const { toast } = useToast();
+  const shown = rows.filter((o) => (status === "all" || o.status === status) && `${o.id} ${o.customer} ${o.area}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const move = (ids: string[], next: OrderStatus, message: string) => {
+    setRows((all) => all.map((o) => (ids.includes(o.id) ? { ...o, status: next } : o)));
+    toast({ title: message });
+  };
+  return (
+    <>
+      <Row label="A vendor's orders table (38A): search, status filter, sortable headings, row selection with a bar of actions. Pick a heading to sort, tick rows to see the bar. On phones the area and time columns drop out and the table scrolls sideways if it must.">
+        <div className="demo-wide">
+          <TableToolbar
+            search={<SearchBar label="Search orders" placeholder="Search by order, name or area" value={query} onValueChange={setQuery} />}
+            filters={
+              <ChipGroup scroll aria-label="Filter by status" value={status} onValueChange={(v) => setStatus(v || "all")}>
+                <ChipGroupItem value="all">All</ChipGroupItem>
+                <ChipGroupItem value="placed">Placed</ChipGroupItem>
+                <ChipGroupItem value="packing">Packing</ChipGroupItem>
+                <ChipGroupItem value="on-the-way">On the way</ChipGroupItem>
+                <ChipGroupItem value="delivered">Delivered</ChipGroupItem>
+              </ChipGroup>
+            }
+            actions={
+              <Button variant="secondary">
+                <Receipt aria-hidden="true" />
+                Export
+              </Button>
+            }
+          />
+          <DataTable
+            caption="Orders"
+            captionVisible
+            columns={orderColumns}
+            rows={shown}
+            rowId={(o) => o.id}
+            selectable
+            rowLabel={(o) => `Order ${o.id}`}
+            defaultSort={{ column: "id", direction: "descending" }}
+            bulkActions={(ids) => (
+              <>
+                <Button variant="secondary" onClick={() => move(ids, "packing", "Marked as packing")}>
+                  <Package aria-hidden="true" />
+                  Mark as packing
+                </Button>
+                <Button variant="secondary" onClick={() => move(ids, "cancelled", "Orders cancelled")}>
+                  <X aria-hidden="true" />
+                  Cancel orders
+                </Button>
+              </>
+            )}
+            empty={<EmptyState title="No orders match" description="Clear the search or pick another status." headingLevel={3} />}
+          />
+        </div>
+      </Row>
+      <Row label="While the orders load, and with nothing to show.">
+        <div className="demo-wide demo-two">
+          <DataTable caption="Loading orders" columns={orderColumns} rows={[]} rowId={(o) => o.id} loading loadingRows={3} />
+          <DataTable caption="No orders yet" columns={orderColumns} rows={[]} rowId={(o) => o.id} empty={<EmptyState title="No orders yet" description="New orders from customers show up here." headingLevel={3} />} />
+        </div>
+      </Row>
+    </>
+  );
+}
+
+function StatsDemo() {
+  return (
+    <Row label="Stat cards: one number, how it moved in words and an arrow, and a small trend. Cancellations falling is good news, so that card has a green down arrow.">
+      <div className="demo-wide">
+        <Grid cols={1} colsMd={2} colsLg={4} gap="4">
+          <StatCard
+            label="Orders today"
+            value="48"
+            icon={<ShoppingCart aria-hidden="true" />}
+            delta={{ value: "12%", direction: "up", comparedTo: "than yesterday" }}
+            chart={<Sparkline label="Orders over the last 12 days" values={[22, 28, 25, 31, 27, 35, 33, 38, 36, 42, 45, 48]} />}
+          />
+          <StatCard
+            label="Revenue today"
+            value={formatPrice(184500)}
+            icon={<Banknote aria-hidden="true" />}
+            delta={{ value: "4%", direction: "up", comparedTo: "than yesterday" }}
+            chart={<Sparkline label="Revenue over the last 12 days" values={[120, 150, 140, 165, 130, 170, 160, 175, 168, 172, 180, 184]} />}
+          />
+          <StatCard
+            label="Cancellations"
+            value="3"
+            icon={<X aria-hidden="true" />}
+            delta={{ value: "2", direction: "down", comparedTo: "than yesterday", goodDirection: "down" }}
+            chart={<Sparkline label="Cancellations over the last 12 days" values={[6, 5, 7, 5, 6, 4, 5, 4, 5, 3, 4, 3]} />}
+          />
+          <StatCard label="Delivered on time" value="92%" icon={<Truck aria-hidden="true" />} delta={{ value: "No change", direction: "flat", comparedTo: "since last week" }} />
+        </Grid>
+      </div>
+    </Row>
+  );
+}
+
+const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const monthDays = Array.from({ length: 14 }, (_, i) => `${i + 1} Dec`);
+
+function ChartsDemo() {
+  return (
+    <>
+      <Row label="Bar charts (39B). The brand green pair for two series, up to 24 px columns with rounded tops, a hairline grid, one number on the tallest column. Hover or move across to read each value. View as table lists every value.">
+        <div className="demo-wide demo-two">
+          <BarChart title="Orders per day" description="This week" categories={weekDays} series={[{ label: "Orders", values: [32, 41, 28, 47, 52, 66, 48] }]} />
+          <BarChart
+            title="Orders, this week and last"
+            description="Orders per day"
+            categories={weekDays}
+            series={[
+              { label: "This week", values: [32, 41, 28, 47, 52, 66, 48] },
+              { label: "Last week", values: [28, 35, 30, 40, 44, 58, 45] },
+            ]}
+          />
+        </div>
+      </Row>
+      <Row label="Line charts: 2 px lines with an 8 px dot. One series shows its last value; two series use the legend. The third series onward comes from the standard set.">
+        <div className="demo-wide demo-two">
+          <LineChart title="Revenue" description="Last 14 days" categories={monthDays} series={[{ label: "Revenue", values: [92000, 104000, 98000, 121000, 133000, 150000, 118000, 126000, 139000, 144000, 152000, 161000, 170000, 184500] }]} formatValue={formatPrice} />
+          <LineChart
+            title="Orders by city"
+            description="Last 7 days"
+            categories={weekDays}
+            series={[
+              { label: "Lahore", values: [20, 26, 18, 30, 34, 42, 31] },
+              { label: "Faisalabad", values: [8, 10, 7, 12, 13, 18, 12] },
+              { label: "Islamabad", values: [4, 5, 3, 5, 5, 6, 5] },
+            ]}
+          />
+        </div>
+      </Row>
+    </>
+  );
+}
+
+const sampleAddresses = [
+  { line: "House 12, Street 4, Block C", area: "Gulberg III, Lahore" },
+  { line: "House 88, Main Boulevard", area: "DHA Phase 5, Lahore" },
+  { line: "House 5, Street 21", area: "Model Town, Lahore" },
+];
+
+function MapsDemo() {
+  const [moving, setMoving] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [drag, setDrag] = useState<{ x: number; y: number } | null>(null);
+  const [step, setStep] = useState(0);
+  const { toast } = useToast();
+  const down = (e: ReactPointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDrag({ x: e.clientX, y: e.clientY });
+    setMoving(true);
+  };
+  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!drag) return;
+    setOffset((o) => ({ x: o.x + e.clientX - drag.x, y: o.y + e.clientY - drag.y }));
+    setDrag({ x: e.clientX, y: e.clientY });
+  };
+  const up = () => {
+    if (!drag) return;
+    setDrag(null);
+    setMoving(false);
+    setStep((n) => (n + 1) % sampleAddresses.length);
+  };
+  return (
+    <>
+      <Row label="Address picker (decision 35B and 33). The map stays in the middle and moves under the pin: drag the stand-in map below. The pin lifts while you drag, the address line says it is finding the address, and the confirm key stays off until it has one. The real map library is plugged in by each app.">
+        <div className="demo-field demo-field--cart">
+          <AddressPicker
+            search={<SearchBar label="Search for an address" placeholder="Search for your street or area" />}
+            map={
+              <div className="demo-map" style={{ backgroundPosition: `${offset.x}px ${offset.y}px` }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
+            }
+            moving={moving}
+            address={moving ? undefined : sampleAddresses[step]}
+            onUseLocation={() => toast({ title: "Using your location" })}
+            onConfirm={() => toast({ title: "Address saved" })}
+          >
+            <Field label="House number or landmark" help="The rider sees this.">
+              <Input placeholder="For example, green gate" />
+            </Field>
+          </AddressPicker>
+        </div>
+      </Row>
+      <Row label="Map markers: the pin, the rider, the customer's home and a nursery. The follow-the-rider view (33C) puts the map first and shows the rider moving between the nursery and the home.">
+        <div className="demo-field demo-field--cart">
+          <MapFrame
+            label="Rider on the way"
+            overlay={
+              <>
+                <span className="demo-marker demo-marker--nursery">
+                  <MapMarker kind="nursery" label="Green Corner Nursery" />
+                </span>
+                <span className="demo-marker demo-marker--rider">
+                  <MapMarker kind="rider" label="Rider, 6 minutes away" />
+                </span>
+                <span className="demo-marker demo-marker--home">
+                  <MapMarker kind="home" label="Your home" />
+                </span>
+              </>
+            }
+          >
+            <div className="demo-map" />
+          </MapFrame>
+        </div>
+      </Row>
+    </>
+  );
+}
+
 function Demo() {
   return (
     <>
@@ -1178,6 +1432,18 @@ function Demo() {
       </Block>
       <Block id="portal" title="Side menu, tab bar and page frame" note="The vendor and admin frame, decision 40C: one set of items, two layouts.">
         <PortalDemo />
+      </Block>
+      <Block id="data-table" title="Data table" note="Decision 38A: 52 px rows, a header band and the sticker frame. Headings sort with the keyboard as well as the mouse and screen readers hear the direction. Selecting rows brings up a bar of actions and keeps the count in words.">
+        <DataTableDemo />
+      </Block>
+      <Block id="stat-cards" title="Stat card" note="Decisions 39B and 41A: the number first, then how it moved, written out so colour never works alone.">
+        <StatsDemo />
+      </Block>
+      <Block id="charts" title="Bar and line chart" note="Decision 39B. Every chart has a title, a legend when it has two or more series, a hover reading and a table view for anyone who prefers numbers.">
+        <ChartsDemo />
+      </Block>
+      <Block id="maps" title="Address picker and map markers" note="The design system draws the frame, the pin and the markers. The map itself comes from the app, so a map vendor can change without touching the design.">
+        <MapsDemo />
       </Block>
       <Block id="toasts" title="Toast" note="Short messages in the same words as the button that caused them. Screen readers hear them without moving focus.">
         <ToastDemo />

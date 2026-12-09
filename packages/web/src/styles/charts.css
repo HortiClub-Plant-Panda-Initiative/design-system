@@ -1,0 +1,215 @@
+/* ---- Charts (39B): brand green pair first, then the standard set. Marks stay thin, text stays in the text colours. ---- */
+.np-chart {
+  display: grid;
+  gap: var(--np-space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker);
+}
+.np-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+}
+.np-chart__heading {
+  min-width: 0;
+}
+.np-chart__title {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+}
+.np-chart__description {
+  margin: var(--np-space-1) 0 0;
+  color: var(--np-fg-muted);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+
+/* Series colours come from one variable so the same class paints a bar, a line, a dot or a legend swatch. */
+.np-chart__series--1 { --np-series: var(--np-chart-1); }
+.np-chart__series--2 { --np-series: var(--np-chart-2); }
+.np-chart__series--3 { --np-series: var(--np-chart-3); }
+.np-chart__series--4 { --np-series: var(--np-chart-4); }
+.np-chart__series--5 { --np-series: var(--np-chart-5); }
+.np-chart__series--6 { --np-series: var(--np-chart-6); }
+.np-chart__series--7 { --np-series: var(--np-chart-7); }
+.np-chart__series--8 { --np-series: var(--np-chart-8); }
+
+.np-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-2) var(--np-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--np-fg);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-chart__legend-item,
+.np-chart__tooltip-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-2);
+}
+.np-chart__swatch {
+  flex: none;
+  width: var(--np-space-3);
+  height: var(--np-space-3);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-series);
+}
+
+.np-chart__plot {
+  min-width: 0;
+}
+.np-chart__frame {
+  position: relative;
+}
+.np-chart__svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.np-chart__grid {
+  stroke: var(--np-line);
+  stroke-width: var(--np-border-hairline);
+}
+.np-chart__axis {
+  stroke: var(--np-border);
+  stroke-width: var(--np-border-hairline);
+}
+.np-chart__crosshair {
+  stroke: var(--np-fg-subtle);
+}
+.np-chart__tick {
+  fill: var(--np-fg-muted);
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+}
+.np-chart__value {
+  fill: var(--np-fg);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-small-size);
+  font-weight: var(--np-weight-bold);
+}
+.np-chart__bar {
+  fill: var(--np-series);
+}
+.np-chart__band {
+  fill: var(--np-surface-2);
+}
+.np-chart__hit {
+  fill: transparent;
+  pointer-events: all;
+}
+.np-chart__line {
+  fill: none;
+  stroke: var(--np-series);
+  stroke-width: var(--np-border-sticker);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.np-chart__area {
+  fill: var(--np-series);
+  stroke: none;
+  opacity: 0.1;
+}
+.np-chart__dot {
+  fill: var(--np-series);
+  stroke: var(--np-surface);
+  stroke-width: var(--np-border-sticker);
+}
+
+.np-chart__tooltip {
+  position: absolute;
+  top: var(--np-space-2);
+  z-index: 1;
+  display: grid;
+  gap: var(--np-space-1);
+  min-width: calc(var(--np-space-12) * 2);
+  padding: var(--np-space-2) var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker-sm);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.np-chart__tooltip-title,
+.np-chart__tooltip-row {
+  margin: 0;
+}
+.np-chart__tooltip-title {
+  font-family: var(--np-text-label-family);
+  font-weight: var(--np-weight-bold);
+}
+.np-chart__tooltip-label {
+  margin-right: auto;
+}
+.np-chart__tooltip-value {
+  padding-left: var(--np-space-3);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--np-weight-bold);
+}
+
+.np-chart__table-wrap {
+  overflow-x: auto;
+}
+.np-chart__table-wrap:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: calc(var(--np-border-ring) * -1);
+}
+.np-chart__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-chart__table th,
+.np-chart__table td {
+  padding: var(--np-space-2) var(--np-space-3);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+  text-align: start;
+  white-space: nowrap;
+}
+.np-chart__table thead th {
+  background: var(--np-surface-2);
+  font-weight: var(--np-weight-bold);
+}
+.np-chart__table .np-chart__num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Sparkline ---- */
+.np-sparkline {
+  display: block;
+  min-width: 0;
+}
+.np-sparkline > svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.np-sparkline__line {
+  fill: none;
+  stroke: var(--np-fg-subtle);
+  stroke-width: var(--np-border-sticker);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

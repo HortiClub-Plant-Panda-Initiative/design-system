@@ -103,6 +103,7 @@
   --np-border-divider: 2px;
   --np-border-ring: 3px;
   --np-border-ring-offset: 3px;
+  --np-border-hairline: 1px;
 
   /* breakpoint */
   --np-breakpoint-sm: 640px;
@@ -243,6 +244,14 @@
   --np-info-tint: #DBEAFE;
   --np-on-danger: var(--np-white);
   --np-scrim: rgba(16, 35, 27, 0.55);
+  --np-chart-1: #1F7A4D;
+  --np-chart-2: #77B38F;
+  --np-chart-3: #257DE0;
+  --np-chart-4: #F47230;
+  --np-chart-5: #00B894;
+  --np-chart-6: #F2A600;
+  --np-chart-7: #EE7FAC;
+  --np-chart-8: #6A4CE2;
   --np-shadow-sticker-sm: 3px 3px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker: 4px 4px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker-lg: 8px 8px 0px 0px var(--np-shadow-ink);
@@ -285,6 +294,14 @@
   --np-info-tint: #14284F;
   --np-on-danger: var(--np-ink);
   --np-scrim: rgba(0, 0, 0, 0.6);
+  --np-chart-1: #59C28A;
+  --np-chart-2: #3E8C6A;
+  --np-chart-3: #338CED;
+  --np-chart-4: #E76624;
+  --np-chart-5: #00A888;
+  --np-chart-6: #D28E05;
+  --np-chart-7: #E24D8B;
+  --np-chart-8: #9887EF;
   --np-shadow-sticker-sm: 3px 3px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker: 4px 4px 0px 0px var(--np-shadow-ink);
   --np-shadow-sticker-lg: 8px 8px 0px 0px var(--np-shadow-ink);

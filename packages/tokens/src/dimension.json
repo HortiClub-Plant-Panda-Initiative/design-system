@@ -353,6 +353,15 @@
           "decision": "17B"
         }
       }
+    },
+    "hairline": {
+      "$value": "1px",
+      "$description": "Chart gridlines and axes only. Everything else uses the 2 px sticker line.",
+      "$extensions": {
+        "np": {
+          "decision": "39B"
+        }
+      }
     }
   },
   "breakpoint": {

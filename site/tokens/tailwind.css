@@ -38,6 +38,14 @@
   --color-info-tint: var(--np-info-tint);
   --color-on-danger: var(--np-on-danger);
   --color-scrim: var(--np-scrim);
+  --color-chart-1: var(--np-chart-1);
+  --color-chart-2: var(--np-chart-2);
+  --color-chart-3: var(--np-chart-3);
+  --color-chart-4: var(--np-chart-4);
+  --color-chart-5: var(--np-chart-5);
+  --color-chart-6: var(--np-chart-6);
+  --color-chart-7: var(--np-chart-7);
+  --color-chart-8: var(--np-chart-8);
 
   /* Font families and weights */
   --font-*: initial;

@@ -750,6 +750,86 @@
             "dark": "rgba(0, 0, 0, 0.6)"
           }
         }
+      },
+      "chart-1": {
+        "$value": "#1F7A4D",
+        "$description": "Chart series 1: the brand green. The main series, or this period.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#59C28A"
+          }
+        }
+      },
+      "chart-2": {
+        "$value": "#77B38F",
+        "$description": "Chart series 2: the lighter green. The comparison, or the previous period. It passes as a one-hue pair (lighter then darker) and needs value labels or the table view beside it, because it is under 3:1 on white.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#3E8C6A"
+          }
+        }
+      },
+      "chart-3": {
+        "$value": "#257DE0",
+        "$description": "Chart series 3: blue. From the third series on, charts take the standard multi-colour set.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#338CED"
+          }
+        }
+      },
+      "chart-4": {
+        "$value": "#F47230",
+        "$description": "Chart series 4: orange.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#E76624"
+          }
+        }
+      },
+      "chart-5": {
+        "$value": "#00B894",
+        "$description": "Chart series 5: aqua.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#00A888"
+          }
+        }
+      },
+      "chart-6": {
+        "$value": "#F2A600",
+        "$description": "Chart series 6: yellow.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#D28E05"
+          }
+        }
+      },
+      "chart-7": {
+        "$value": "#EE7FAC",
+        "$description": "Chart series 7: magenta.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#E24D8B"
+          }
+        }
+      },
+      "chart-8": {
+        "$value": "#6A4CE2",
+        "$description": "Chart series 8: violet. The ceiling: past eight series, fold the rest into Other.",
+        "$extensions": {
+          "np": {
+            "decision": "39B",
+            "dark": "#9887EF"
+          }
+        }
       }
     }
   }

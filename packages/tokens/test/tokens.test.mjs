@@ -158,6 +158,17 @@ test("allowed.json carries the approved icon set: 71 Lucide icons and 4 drawn on
   for (const name of [...a.lucideIcons, ...a.drawnIcons]) assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/, name);
 });
 
+test("chart colours are the set that passed the colour-blind validator (decision 39B), in this fixed order", () => {
+  const light = ["#1F7A4D", "#77B38F", "#257DE0", "#F47230", "#00B894", "#F2A600", "#EE7FAC", "#6A4CE2"];
+  const dark = ["#59C28A", "#3E8C6A", "#338CED", "#E76624", "#00A888", "#D28E05", "#E24D8B", "#9887EF"];
+  light.forEach((hex, i) => {
+    const t = byPath.get(`color.role.chart-${i + 1}`);
+    assert.equal(resolve(t, "light", byPath).toUpperCase(), hex);
+    assert.equal(resolve(t, "dark", byPath).toUpperCase(), dark[i]);
+  });
+  assert.equal(resolve(byPath.get("border.hairline"), "light", byPath), "1px");
+});
+
 test("formatPrice follows decision 13C: PKR, a space, commas, no decimals", async () => {
   const { dir } = buildToTemp();
   const { formatPrice } = await import(join(dir, "format.js"));
