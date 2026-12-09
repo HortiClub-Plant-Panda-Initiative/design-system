@@ -31,7 +31,7 @@ def sprout(a, b, vein, stem, x=100, y=50, s=1.0, edge=None):
     return defs, body
 
 # ---------- panda face ----------
-def face(dark_bg=False, leaf=("#5FB04F", "#1F6B47"), leaf2=("#9ED34F", "#2F8A55"), vein="#0F3D2E", stem="#0F3D2E", with_sprout=True):
+def face(dark_bg=False, leaf=("#5FB04F", "#1F6B47"), leaf2=("#9ED34F", "#2F8A55"), vein="#0F3D2E", stem="#0F3D2E", with_sprout=True, eyes="open", mouth="smile", brows=None, blush=True):
     """Detailed panda head in a 0..200 box (head centre 100,112). Returns (defs, body)."""
     f_fur, f_ear, f_patch, f_iris = uid(), uid(), uid(), uid()
     defs = rad(f_fur, "#FFFFFF", "#E7EFE9", .5, .36, .75, .5, .3)
@@ -59,20 +59,45 @@ def face(dark_bg=False, leaf=("#5FB04F", "#1F6B47"), leaf2=("#9ED34F", "#2F8A55"
     for cx, rot in ((70, 24), (130, -24)):
         g += (f'<g transform="rotate({rot} {cx} 108)"><path d="M{cx - 17} 100 C{cx - 15} 82 {cx + 15} 82 {cx + 17} 100 '
               f'C{cx + 19} 120 {cx + 10} 134 {cx} 134 C{cx - 10} 134 {cx - 19} 120 {cx - 17} 100Z" fill="url(#{f_patch})"/></g>')
-    # eyes: white, green iris, pupil, two highlights
+    # eyes: white, green iris, pupil, two highlights (variants: joy, down, sleepy)
     for ex, hx in ((75, 1), (125, -1)):
+        if eyes == "joy":
+            g += f'<path d="M{ex - 9} 111 Q{ex} 98 {ex + 9} 111" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" fill="none"/>'
+            continue
+        dy = 3.4 if eyes == "down" else 0
         g += f'<circle cx="{ex}" cy="108" r="7.6" fill="#FFFFFF"/>'
-        g += f'<circle cx="{ex + 0.6 * hx}" cy="108.6" r="5.2" fill="url(#{f_iris})"/>'
-        g += f'<circle cx="{ex + 0.8 * hx}" cy="108.8" r="2.7" fill="{INK}"/>'
-        g += f'<circle cx="{ex - 2.4}" cy="105.4" r="1.9" fill="#FFFFFF"/><circle cx="{ex + 2.4}" cy="111.2" r="0.9" fill="#FFFFFF" opacity=".9"/>'
+        g += f'<circle cx="{ex + 0.6 * hx}" cy="{108.6 + dy}" r="5.2" fill="url(#{f_iris})"/>'
+        g += f'<circle cx="{ex + 0.8 * hx}" cy="{108.8 + dy}" r="2.7" fill="{INK}"/>'
+        g += f'<circle cx="{ex - 2.4}" cy="{105.4 + dy}" r="1.9" fill="#FFFFFF"/><circle cx="{ex + 2.4}" cy="{111.2 + dy}" r="0.9" fill="#FFFFFF" opacity=".9"/>'
         g += f'<path d="M{ex - 9} 101 Q{ex} 97 {ex + 9} 101" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
-    # muzzle shade, blush, nose, mouth, tongue
+        if eyes == "sleepy":
+            g += f'<path d="M{ex - 9} 108 A9 9 0 0 1 {ex + 9} 108 Z" fill="#1A3128"/><path d="M{ex - 9} 108 H{ex + 9}" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>'
+    if brows == "worry":
+        g += f'<path d="M55 86 L84 76 M145 86 L116 76" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" fill="none"/>'
+    elif brows == "raise":
+        g += f'<path d="M57 80 L85 80" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M117 78 Q131 62 146 74" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" fill="none"/>'
+    elif brows == "up":
+        g += f'<path d="M58 79 Q71 67 85 77 M115 77 Q129 67 142 79" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" fill="none"/>'
+    # muzzle shade, blush, nose, mouth, tongue (variants: grin, small, flat, o)
     g += '<ellipse cx="100" cy="132" rx="23" ry="17" fill="#C7D4CB" opacity=".35"/>'
-    g += '<ellipse cx="53" cy="132" rx="10" ry="6.5" fill="#F29A78" opacity=".38"/><ellipse cx="147" cy="132" rx="10" ry="6.5" fill="#F29A78" opacity=".38"/>'
+    if blush:
+        g += '<ellipse cx="53" cy="132" rx="10" ry="6.5" fill="#F29A78" opacity=".38"/><ellipse cx="147" cy="132" rx="10" ry="6.5" fill="#F29A78" opacity=".38"/>'
     g += f'<path d="M87 124 C87 117 113 117 113 124 C113 131 106 136 100 137 C94 136 87 131 87 124Z" fill="{INK}"/>'
     g += '<ellipse cx="95.5" cy="122" rx="4.6" ry="2.2" fill="#FFFFFF" opacity=".45" transform="rotate(-12 95.5 122)"/>'
-    g += f'<path d="M100 137 V142 M100 142 C96 148 87 149 83 143 M100 142 C104 148 113 149 117 143" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-    g += '<path d="M94 146 C95 154 105 154 106 146 C103 148 97 148 94 146Z" fill="#E9745A"/>'
+    if mouth == "smile":
+        g += f'<path d="M100 137 V142 M100 142 C96 148 87 149 83 143 M100 142 C104 148 113 149 117 143" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+        g += '<path d="M94 146 C95 154 105 154 106 146 C103 148 97 148 94 146Z" fill="#E9745A"/>'
+    elif mouth == "grin":
+        g += f'<path d="M100 137 V141" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+        g += f'<path d="M78 141 C84 168 116 168 122 141 C111 147 89 147 78 141Z" fill="{INK}" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round"/>'
+        g += '<path d="M89 157 C92 151 108 151 111 157 C107 164 93 164 89 157Z" fill="#E9745A"/>'
+    elif mouth == "small":
+        g += f'<path d="M100 137 V142 M100 142 C96 147 89 148 85 143 M100 142 C104 147 111 148 115 143" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    elif mouth == "flat":
+        g += f'<path d="M100 137 V141 M89 148 C94 144 98 150 103 146 C107 143 110 147 113 147" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    elif mouth == "o":
+        g += f'<path d="M100 137 V141" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+        g += f'<ellipse cx="100" cy="152" rx="6.5" ry="8" fill="{INK}"/><ellipse cx="100" cy="156" rx="3.6" ry="2.8" fill="#E9745A"/>'
     if with_sprout:
         d2, b2 = sprout(leaf, leaf2, vein, stem, 100, 49, 1.0)
         defs += d2; g += b2

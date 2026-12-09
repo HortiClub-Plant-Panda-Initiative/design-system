@@ -273,3 +273,15 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 .ph .mono{position:relative;font:800 5.5rem/1 var(--font-head);color:var(--action)}
 .phcap{margin:0;color:var(--muted);font-size:.875rem;text-align:center}
 @media (max-width:640px){.bar .wrap{gap:8px}.bar nav{order:3;flex:1 1 100%;margin-left:0;overflow-x:auto;scrollbar-width:none}.bar nav::-webkit-scrollbar{display:none}.bar nav a{white-space:nowrap}}
+
+/* ---------- mascot poses page ---------- */
+.pose-grid{display:grid;gap:20px;margin-top:8px}
+@media (min-width:900px){.pose-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pose{border:1px solid var(--line);border-radius:var(--r-md);padding:20px;background:var(--surface);display:grid;gap:12px;align-content:start;min-width:0}
+.pose h2{font-size:1.5rem}
+.pose-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pt{border-radius:var(--r-md);display:grid;place-items:center;padding:8px;min-width:0;background:var(--bg);border:1px solid var(--line)}
+.pt img{display:block;width:100%;height:auto;max-width:240px}
+.pose-small{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
+.pose-small img{display:block;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
+ul.plain{margin:10px 0 0;padding-left:1.2em;display:grid;gap:8px;max-width:70ch}

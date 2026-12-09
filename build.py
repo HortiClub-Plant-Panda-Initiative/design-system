@@ -70,6 +70,7 @@ HEAD = """<!doctype html>
   <nav aria-label="Pages">
     <a href="./"{c1}>Overview</a>
     <a href="logos.html"{c2}>Logo</a>
+    <a href="mascot.html"{c6}>Mascot</a>
     <a href="decisions.html"{c3}>Decisions 1</a>
     <a href="decisions2.html"{c4}>Decisions 2</a>
     <a href="decisions3.html"{c5}>Decisions 3</a>
@@ -87,7 +88,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "", c3=cur if page == "decisions" else "", c4=cur if page == "decisions2" else "", c5=cur if page == "decisions3" else "", c6=cur if page == "mascot" else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -373,6 +374,47 @@ def build_logos_r2():
     h += FOOT
     open(os.path.join(SITE, "logos.html"), "w").write(themed(h))
 
+POSE_NOTES = {
+    "happy": ("Happy", "Order placed, welcome and success messages."),
+    "delivering": ("Delivering", "Order on the way, and the rider screens."),
+    "empty_cart": ("Empty cart", "Empty cart, no orders and no results."),
+    "error": ("Error", "Rare: page not found and server trouble. Puzzled, never guilty."),
+    "loading": ("Loading", "The app start screen only. The sprout grows and the can waters it; with reduced motion it stays still. Lists use skeleton shapes (23A)."),
+    "order_done": ("Order done", "Delivered, and the review prompt."),
+}
+
+def build_mascot():
+    import poses
+    out = os.path.join(SITE, "mascot")
+    os.makedirs(out, exist_ok=True)
+    for k in poses.POSES:
+        for mode in ("light", "dark"):
+            open(os.path.join(out, f"{k.replace('_', '-')}-{mode}.svg"), "w").write(poses.render(k, mode == "dark", poses.LABELS[k][1]))
+    h = head("Nursery Panda mascot poses", "mascot")
+    h += """<main id="main"><div class="wrap">
+  <div class="head"><h1>Mascot poses</h1>
+  <p class="lede">The panda in the pot, drawn six ways for step 2.3. Each pose exists in light and dark, as a standalone SVG. In dark mode the pose sits on the sprout disc, the same as the logo mascot. Please tell me if any pose should change; otherwise they stand as the six in the approved list (A4).</p></div>
+  <div class="pose-grid">"""
+    for k, (name, where) in POSE_NOTES.items():
+        f = k.replace("_", "-")
+        h += (f'<article class="pose"><h2>{name}</h2><p class="sm">{where}</p>'
+              f'<div class="pose-tiles"><div class="pt" data-theme="light"><img src="mascot/{f}-light.svg" alt="{poses.LABELS[k][1]}, on light" width="240" height="240" loading="lazy"></div>'
+              f'<div class="pt" data-theme="dark"><img src="mascot/{f}-dark.svg" alt="{poses.LABELS[k][1]}, on dark" width="240" height="240" loading="lazy"></div></div>'
+              f'<div class="pose-small"><span>At 96 px</span><img data-theme="light" src="mascot/{f}-light.svg" alt="" width="96" height="96" loading="lazy"><img data-theme="dark" src="mascot/{f}-dark.svg" alt="" width="96" height="96" loading="lazy"><span>and 56 px</span><img data-theme="light" src="mascot/{f}-light.svg" alt="" width="56" height="56" loading="lazy"></div>'
+              f'<p class="sm"><a href="mascot/{f}-light.svg">Light SVG</a> and <a href="mascot/{f}-dark.svg">Dark SVG</a></p></article>')
+    h += """</div>
+  <section class="sec" style="padding-top:28px"><h2>How the poses are used</h2>
+  <ul class="plain">
+    <li>The mascot appears only in these six places, plus the logo and the no-photo tile. Errors that need an exact message use a small icon and plain words (decision 36C).</li>
+    <li>The panda is always the potted panda: same face, same pot, same dark paws. Poses change the expression, the arms and one prop.</li>
+    <li>It never covers text, and it never appears on a coloured fill other than the page, a card or the sprout disc.</li>
+    <li>Every image carries a text description for screen readers. The only moving pose is Loading, and it stops under reduced motion.</li>
+  </ul></section>
+</div></main>
+"""
+    h += FOOT
+    open(os.path.join(SITE, "mascot.html"), "w").write(themed(h))
+
 def build_decisions():
     h = head("Nursery Panda design decisions, batch 1", "decisions")
     h += dc.page() + FOOT.replace('<script src="theme.js"></script>', '<script src="theme.js"></script>' + dc.EXTRA_JS)
@@ -402,4 +444,4 @@ if __name__ == "__main__":
         for k in lk.WORDMARKS:
             open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
             open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
-    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); print("built")
+    build_index(); build_logos_r1(); build_logos_r2(); build_decisions(); build_decisions2(); build_decisions3(); build_mascot(); print("built")
