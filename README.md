@@ -4,12 +4,13 @@ Living style guide for Nursery Panda. Served at design.nurserypanda.com and not 
 
 ## What is here
 - `site/` the static pages (overview, logo options), fonts and logo SVGs
-- `gen_marks.py` draws the logo marks as SVG
-- `build.py` writes `site/index.html` and `site/logos.html` and regenerates `site/logos/*.svg`
+- `gen_marks.py` round 1 logo marks, `gen_marks2.py` round 2 emblem and mascot, `gen_wordmark.py` turns the script fonts in `fonts-src/` (SIL OFL, licences included) into SVG outlines, `lockups.py` composes emblem + wordmark + by-line
+- `build.py` writes `site/index.html`, `site/logos.html` (round 2), `site/logos-round-1.html` and regenerates every SVG under `site/logos/`
 - `Dockerfile` and `nginx.conf` serve `site/` with nginx and send `X-Robots-Tag: noindex, nofollow`
 
 ## Change and preview
 ```
+pip install fonttools brotli uharfbuzz
 python3 build.py
 python3 -m http.server -d site 8080
 ```

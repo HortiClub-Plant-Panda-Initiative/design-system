@@ -1,6 +1,8 @@
 """Builds the Nursery Panda design site (static HTML) into site/."""
 import os, html
 import gen_marks as g
+import gen_marks2 as m2
+import lockups as lk
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -63,7 +65,7 @@ FOOT = """<footer><div class="wrap">Working draft, updated 9 Dec 2026. This site
 
 def head(title, page):
     cur = ' aria-current="page"'
-    return HEAD.format(title=title, brand=mark("a"), c1=cur if page == "home" else "", c2=cur if page == "logos" else "")
+    return HEAD.format(title=title, brand=m2.seal(False, simple=True), c1=cur if page == "home" else "", c2=cur if page in ("logos", "round1") else "")
 
 # ---------------- index.html ----------------
 def swatch(name, hexv, ink, note):
@@ -93,10 +95,10 @@ def build_index():
   </div>
   <div class="ask">
     <div>
-      <h2>Decision needed: pick the logo</h2>
-      <p>Five logo options are on the next page, each on light and dark backgrounds, as a full lockup and as an app icon at 96, 56 and 32 pixels. Every lockup carries the line "by HortiClub". Say which one to keep, or which two to combine.</p>
+      <h2>Decision needed: pick the wordmark</h2>
+      <p>Round 2 of the logo is on the next page. A is the logo and B is the mascot, both redrawn with more detail. The name is now hand-lettered, in three styles with "by HortiClub" under it. Say which style to keep.</p>
     </div>
-    <a class="btn primary" href="logos.html">Open logo options</a>
+    <a class="btn primary" href="logos.html">Open logo round 2</a>
   </div>
 </div>
 
@@ -108,6 +110,8 @@ def build_index():
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Colours: Fresh Grove.</b> <span class="d">Forest, sprout, terracotta, cream and ink. The five hex values stay. Light and dark roles are designed together below.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Fonts.</b> <span class="d">Bricolage Grotesque for headings. Inter for body text and buttons.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Light and dark designed together.</b> <span class="d">Every token has a light and a dark value from the start. <span class="tag open">Open</span> Whether dark mode ships at launch.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo direction.</b> <span class="d">A (the emblem) is the logo and B (the panda in the pot) is the mascot. The name gets a hand-lettered script, not a plain font. Wordmark style is open.</span></div></li>
+    <li><time datetime="2026-12-09">9 Dec</time><div><b>Terracotta is for light mode only.</b> <span class="d">It looks wrong on dark backgrounds, so dark mode has no terracotta text, buttons or accents. Dark mode uses sprout and cream for warm moments.</span></div></li>
     <li><time datetime="2026-12-09">9 Dec</time><div><b>Logo brief.</b> <span class="d">Several real options, shown visually. A "by HortiClub" line in the lockup. The three HortiClub logos are reference only and are not copied.</span></div></li>
   </ol>
 </div></section>
@@ -118,7 +122,7 @@ def build_index():
   <div class="sw5">""" + \
         swatch("Forest", FOREST, CREAM, "Main surfaces and buttons in light mode") + \
         swatch("Sprout", SPROUT, INK, "Highlights, and the main button in dark mode") + \
-        swatch("Terracotta", TERRA, INK, "Warm call to action, one per screen") + \
+        swatch("Terracotta", TERRA, INK, "Warm call to action in light mode only, one per screen") + \
         swatch("Cream", CREAM, INK, "Page background in light mode, text in dark mode") + \
         swatch("Ink", INK, CREAM, "Text in light mode") + \
         """</div>
@@ -138,7 +142,7 @@ def build_index():
       <tr><td><span class="sample" style="background:#E2683C;color:#10231B">Ink on terracotta</span></td><td class="n">""" + ratio(INK, TERRA) + "</td><td>" + verdict(INK, TERRA) + "</td><td>" + verdict(INK, TERRA, True) + """</td></tr>
       <tr><td><span class="sample" style="background:#E2683C;color:#FFFFFF">White on terracotta</span></td><td class="n">""" + ratio("#FFFFFF", TERRA) + "</td><td>" + verdict("#FFFFFF", TERRA) + "</td><td>" + verdict("#FFFFFF", TERRA, True) + """</td></tr>
       <tr><td><span class="sample" style="background:#FFF8EC;color:#E2683C">Terracotta on cream</span></td><td class="n">""" + ratio(TERRA, CREAM) + "</td><td>" + verdict(TERRA, CREAM) + "</td><td>" + verdict(TERRA, CREAM, True) + """</td></tr>
-      <tr><td><span class="sample" style="background:#0A1812;color:#E2683C">Terracotta on dark page</span></td><td class="n">""" + ratio(TERRA, D["bg"]) + "</td><td>" + verdict(TERRA, D["bg"]) + "</td><td>" + verdict(TERRA, D["bg"], True) + """</td></tr>
+      <tr><td><span class="sample" style="background:#0A1812;color:#B4C2B7">Terracotta on dark page</span></td><td class="n">Not used</td><td colspan="2">Dropped by Junaid on 9 Dec: it looks wrong on dark.</td></tr>
       <tr><td><span class="sample" style="background:#FFF8EC;color:#BA4C22">Proposed deep terracotta on cream</span></td><td class="n">""" + ratio(DEEP, CREAM) + "</td><td>" + verdict(DEEP, CREAM) + "</td><td>" + verdict(DEEP, CREAM, True) + """</td></tr>
       <tr><td><span class="sample" style="background:#BA4C22;color:#FFF8EC">Cream on proposed deep terracotta</span></td><td class="n">""" + ratio(CREAM, DEEP) + "</td><td>" + verdict(CREAM, DEEP) + "</td><td>" + verdict(CREAM, DEEP, True) + """</td></tr>
     </tbody></table></div>
@@ -230,12 +234,12 @@ OPTIONS = [
      "Closest in idea to Foodpanda's flat panda face, so people may see it as a copy. Without ears the animal reads less clearly."),
 ]
 
-def build_logos():
-    h = head("Nursery Panda logo options", "logos")
+def build_logos_r1():
+    h = head("Nursery Panda logo options, round 1", "round1")
     h += """<main id="main"><div class="wrap">
   <div class="head">
-    <h1>Logo options</h1>
-    <p class="lede">Five directions, each with the "by HortiClub" line under the wordmark. The wordmark is Bricolage Grotesque Bold in every option so the marks can be compared fairly. The wordmark styling is a separate decision for later.</p>
+    <h1>Logo round 1</h1>
+    <p class="lede"><a href="logos.html">Round 2 is the current one.</a> This page is kept as a record. Five directions, each with the "by HortiClub" line under the wordmark. The wordmark is Bricolage Grotesque Bold in every option so the marks can be compared fairly. The wordmark styling is a separate decision for later.</p>
   </div>
 </div>
 """
@@ -267,6 +271,76 @@ def build_logos():
 </main>
 """
     h += FOOT
+    open(os.path.join(SITE, "logos-round-1.html"), "w").write(h)
+
+# ---------------- logos.html (round 2) ----------------
+WM_NOTES = {
+    "brush": ("Brush script", "Hand-painted and quick, like a signature. The most energetic of the three and the one that feels least like a template.",
+              "The thick and thin strokes soften below about 30 px of height, so small uses fall back to the emblem on its own."),
+    "formal": ("Formal script", "Copperplate-style calligraphy with a flowing capital N and P. The most refined of the three.",
+               "The hairlines are thin on a phone screen and the by-line is delicate. It suits a boutique more than a delivery app."),
+    "heritage": ("Heritage swash", "A bold serif with calligraphic swash capitals. Warm, and the easiest of the three to read at any size.",
+                 "Less of a signature than the brush script. It looks closer to a traditional nursery brand."),
+}
+
+def build_logos_r2():
+    h = head("Nursery Panda logo round 2", "logos")
+    h += """<main id="main"><div class="wrap">
+  <div class="head">
+    <h1>Logo round 2</h1>
+    <p class="lede">A is the logo and B is the mascot, as you picked, both redrawn with more detail. The name is now hand-lettered in a script, with "by HortiClub" under it. Three script styles are below. The emblem and mascot are the same in all three.</p>
+  </div>
+</div>
+<section class="opt"><div class="wrap">
+  <div class="opt-head"><h2>The wordmark: pick a style</h2><p>Each lockup is the A emblem, the hand-lettered name with a sprout growing from the last letter, and "by HortiClub" between two fine rules.</p></div>
+"""
+    for i, k in enumerate(lk.WORDMARKS):
+        name, good, risk = WM_NOTES[k]
+        letter = "WXY"[i]
+        h += f"""  <div class="opt-head" style="margin-top:34px"><h2 style="font-size:1.5rem">{letter}. {html.escape(name)}</h2></div>
+  <div class="rows2">
+    <div class="panel pl wide">{lk.lockup_h(k, False).replace('<svg ', '<svg class="lk" ', 1)}</div>
+    <div class="panel pd wide">{lk.lockup_h(k, True).replace('<svg ', '<svg class="lk" ', 1)}</div>
+  </div>
+  <div class="wm-note">
+    <div class="pros" style="margin:0;display:contents"><div><h3>What works</h3><p>{html.escape(good)}</p></div><div><h3>What to watch</h3><p>{html.escape(risk)}</p></div></div>
+  </div>
+"""
+    h += """</div></section>
+<section class="opt" id="emblem"><div class="wrap">
+  <div class="opt-head"><h2>The emblem (A)</h2><p>A forest ring with an engraved dot border, a sprout-green disc, a laurel of leaves, and a panda with shaded fur, glossy eyes and a sprout on its head. Below 56 px the laurel and dots drop out so the face stays clear.</p></div>
+  <div class="panels">
+    <div class="panel pl tall">""" + m2.seal(False).replace('<svg ', '<svg class="big" ', 1) + """</div>
+    <div class="panel pd tall">""" + m2.seal(True).replace('<svg ', '<svg class="big" ', 1) + """</div>
+  </div>
+  <div class="tiles">"""
+    for s_ in (96, 56, 32):
+        h += f'<figure><div class="tile tl round" style="width:{s_}px;height:{s_}px;box-shadow:none">{m2.seal(False, simple=True)}</div>{s_} px</figure>'
+    h += f'<figure><div class="tile td round" style="width:56px;height:56px;box-shadow:none">{m2.seal(True, simple=True)}</div>56 px, on dark</figure>'
+    h += """</div>
+  <div class="pros"><div><h3>What works</h3><p>The disc carries its own background, so the emblem sits on cream, dark and photos without changes. The detail rewards a large size and the simplified version keeps the face clear in a favicon.</p></div>
+  <div><h3>What to watch</h3><p>The panda drawing is still my own vector illustration. A professional illustrator could push the character further, and the wordmark fonts are open-licence fonts with a custom sprout, so they are not exclusive to Nursery Panda.</p></div></div>
+</div></section>
+<section class="opt" id="mascot"><div class="wrap">
+  <div class="opt-head"><h2>The mascot (B)</h2><p>The panda peeks out of a terracotta pot with its paws on the rim. The pot has a leaf-pattern band and shading, and two leaves flare out behind. On dark it sits on a sprout disc, because terracotta on a dark background is dropped.</p></div>
+  <div class="panels">
+    <div class="panel pl tall">""" + m2.mascot(False).replace('<svg ', '<svg class="big" ', 1) + """</div>
+    <div class="panel pd tall">""" + m2.mascot(True).replace('<svg ', '<svg class="big" ', 1) + """</div>
+  </div>
+  <div class="pros"><div><h3>Use it for</h3><p>Empty cart, order confirmed, onboarding, loading and error screens. Round 3 adds the poses from step 2.3: delivering, happy, empty cart, error, loading and order done.</p></div>
+  <div><h3>What to watch</h3><p>Not for sizes below about 120 px. Use the emblem there.</p></div></div>
+</div></section>
+<section class="opt"><div class="wrap">
+  <div class="rec">
+    <h2>Recommendation: the brush script</h2>
+    <p>It is the most alive of the three and the closest to the signature feel you asked for. Pick the heritage swash instead if you want the name to stay easy to read at small sizes. Reply with a letter (W, X or Y), plus anything to change in the emblem or the mascot. Up to three rounds are planned before the logo is locked.</p>
+    <div class="stack"><div class="panel pl wide" style="padding:24px 32px;width:min(100%,420px)">""" + lk.lockup_v("brush", False).replace('<svg ', '<svg class="lk" ', 1) + """</div></div>
+    <p style="color:var(--muted)"><a href="logos-round-1.html">Round 1</a> is kept for reference.</p>
+  </div>
+</div></section>
+</main>
+"""
+    h += FOOT
     open(os.path.join(SITE, "logos.html"), "w").write(h)
 
 if __name__ == "__main__":
@@ -274,4 +348,12 @@ if __name__ == "__main__":
     for k, (n, fn) in g.MARKS.items():
         for mode in ("light", "dark"):
             open(os.path.join(g_main, f"{k}-{n.lower().replace(' ', '-')}-mark-{mode}.svg"), "w").write(g.wrap(fn(mode == "dark")))
-    build_index(); build_logos(); print("built")
+    r2 = os.path.join(SITE, "logos", "round2"); os.makedirs(r2, exist_ok=True)
+    for mode, dk in (("light", False), ("dark", True)):
+        open(os.path.join(r2, f"emblem-{mode}.svg"), "w").write(m2.seal(dk))
+        open(os.path.join(r2, f"emblem-small-{mode}.svg"), "w").write(m2.seal(dk, simple=True))
+        open(os.path.join(r2, f"mascot-{mode}.svg"), "w").write(m2.mascot(dk))
+        for k in lk.WORDMARKS:
+            open(os.path.join(r2, f"lockup-{k}-{mode}.svg"), "w").write(lk.lockup_h(k, dk))
+            open(os.path.join(r2, f"lockup-stacked-{k}-{mode}.svg"), "w").write(lk.lockup_v(k, dk))
+    build_index(); build_logos_r1(); build_logos_r2(); print("built")

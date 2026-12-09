@@ -179,3 +179,23 @@ footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);f
 .stack .panel{min-height:0;padding:22px 26px}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* dark mode has no terracotta (Junaid, 9 Dec): the warm role becomes sprout */
+:root[data-theme="dark"]{--warm:#B8E04A;--on-warm:#10231B}
+:root[data-theme="dark"] .tag.open{background:var(--accent);color:var(--on-accent)}
+
+/* logo round 2 */
+.panel.wide{display:block;padding:40px 28px}
+.panel.wide svg.lk{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.panel.tall{min-height:380px}
+.panel svg.big{display:block;width:100%;max-width:300px;height:auto}
+.rows2{display:grid;gap:14px}
+.wm-note{margin:14px 0 0;display:grid;gap:14px}
+@media (min-width:820px){.wm-note{grid-template-columns:1fr 1fr}}
+.tiles{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;margin-top:18px;padding:18px 22px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.tiles figure{margin:0;display:grid;gap:8px;justify-items:center;font-size:.8125rem;color:var(--muted)}
+.tile.round{border-radius:50%}
+.tiles .tile svg{width:100%;height:100%}
+.archive{margin-top:8px}
+.panel.wide{min-height:0}
+@media (max-width:560px){.panel.wide{padding:24px 14px}}
