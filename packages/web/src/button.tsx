@@ -74,14 +74,21 @@ export function Button({
       }}
       {...rest}
     >
-      {children}
-      {loading && !asChild ? (
-        <span className="np-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-      ) : null}
+      {/* With asChild the slot needs exactly one child, so the loading dots are only added to a real button. */}
+      {asChild ? (
+        children
+      ) : (
+        <>
+          {children}
+          {loading ? (
+            <span className="np-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          ) : null}
+        </>
+      )}
     </Comp>
   );
 }

@@ -45,4 +45,27 @@ describe("Button", () => {
     expect(buttonClassName({ variant: "warm" })).toBe("np-button np-button--warm");
     expect(buttonClassName()).toBe("np-button np-button--primary");
   });
+
+  it("styles a link as a button with asChild, and renders it without error", () => {
+    render(
+      <Button asChild variant="secondary" block>
+        <a href="/cart">View cart</a>
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "View cart" });
+    expect(link).toHaveAttribute("href", "/cart");
+    expect(link).toHaveClass("np-button", "np-button--secondary", "np-button--block");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("keeps a link-button loading without adding a second child to the slot", () => {
+    render(
+      <Button asChild loading>
+        <a href="/pay">Pay now</a>
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "Pay now" });
+    expect(link).toHaveAttribute("aria-busy", "true");
+    expect(link.querySelector(".np-dots")).toBeNull();
+  });
 });
