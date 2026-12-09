@@ -64,6 +64,8 @@ Web app (Next or Vite):
 import { Button } from "@nurserypanda/web";
 <Button variant="secondary">Details</Button>
 ```
+In a Next layout (a Server Component), put the theme script in the head so the page has its theme before it paints: `import { SkipLink, themeInitScript } from "@nurserypanda/web"` and `<head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>`. `themeInitScript` and `THEME_STORAGE_KEY` live in a file with no hooks (`theme-script.ts`) on purpose. Next hands a Server Component a reference, not the value, for anything exported from a `"use client"` file, and a string passed that way inside the head made the page fail to hydrate for visitors who already had the shared scripts cached (found in step 3.4, release 0.3.6). The web build now fails if a `"use client"` file exports anything but components and functions.
+
 Expo app: wrap the app once in `NpThemeProvider` (light by default, `mode="system"` follows the phone), load `Inter_600SemiBold` and the other Expo font faces named in `tokens/native`, then `import { Button } from "@nurserypanda/native"`. The native package ships ES modules and CommonJS, so Metro and Jest need no extra config.
 
 The native package needs these peer packages in the app: `react-native-svg` (mascot, sparkline), `lucide-react-native` (icons), `react-native-safe-area-context` (notch and home bar; wrap the app in its `SafeAreaProvider`). For vibration, wrap the app in `HapticsProvider adapter={expoHaptics(Haptics)}` with `expo-haptics`; without it nothing vibrates. For toasts, wrap the app once in `ToastProvider`.

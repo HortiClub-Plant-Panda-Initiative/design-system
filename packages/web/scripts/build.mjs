@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const pkg = join(dirname(fileURLToPath(import.meta.url)), "..");
 rmSync(join(pkg, "dist"), { recursive: true, force: true });
@@ -15,6 +15,22 @@ for (const f of readdirSync(join(pkg, "dist")).filter((f) => f.endsWith(".js")))
   const file = join(pkg, "dist", f);
   const code = readFileSync(file, "utf8");
   if (usesClientFeatures.test(code) && !code.startsWith('"use client"')) writeFileSync(file, `"use client";\n${code}`);
+}
+// A value exported from a "use client" file reaches a Server Component as a reference, not as the value. That is fine
+// for a component and wrong for a string or a plain object (the page can then fail to hydrate, found in step 3.4).
+// So a client file may export components, hooks and functions only. Constants live in a file with no hooks.
+const clientConstants = [];
+for (const f of readdirSync(join(pkg, "dist")).filter((f) => f.endsWith(".js"))) {
+  const file = join(pkg, "dist", f);
+  if (!readFileSync(file, "utf8").startsWith('"use client"')) continue;
+  const mod = await import(pathToFileURL(file).href);
+  for (const [name, value] of Object.entries(mod)) {
+    const isComponentOrFunction = typeof value === "function" || (typeof value === "object" && value !== null && "$$typeof" in value);
+    if (!isComponentOrFunction) clientConstants.push(`${f}: ${name}`);
+  }
+}
+if (clientConstants.length > 0) {
+  throw new Error(`These values are exported from "use client" files, so a Server Component cannot read them. Move each into a file with no hooks:\n  ${clientConstants.join("\n  ")}`);
 }
 // One stylesheet from every file in src/styles, in name order (00-base first).
 const styles = readdirSync(join(pkg, "src", "styles")).filter((f) => f.endsWith(".css")).sort();
