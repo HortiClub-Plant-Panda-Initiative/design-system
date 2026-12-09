@@ -8,6 +8,14 @@ const pkg = join(dirname(fileURLToPath(import.meta.url)), "..");
 rmSync(join(pkg, "dist"), { recursive: true, force: true });
 execFileSync("pnpm", ["exec", "tsc", "-p", "tsconfig.json"], { cwd: pkg, stdio: "inherit" });
 mkdirSync(join(pkg, "dist"), { recursive: true });
+// Next's App Router treats every module as a Server Component unless it says "use client". A module that calls a
+// hook or wraps Radix must say so, or an app page that imports it fails to build.
+const usesClientFeatures = /\buse[A-Z][A-Za-z]*\(|createContext|from "radix-ui"/;
+for (const f of readdirSync(join(pkg, "dist")).filter((f) => f.endsWith(".js"))) {
+  const file = join(pkg, "dist", f);
+  const code = readFileSync(file, "utf8");
+  if (usesClientFeatures.test(code) && !code.startsWith('"use client"')) writeFileSync(file, `"use client";\n${code}`);
+}
 // One stylesheet from every file in src/styles, in name order (00-base first).
 const styles = readdirSync(join(pkg, "src", "styles")).filter((f) => f.endsWith(".css")).sort();
 const css = styles.map((f) => `/* ${f} */\n${readFileSync(join(pkg, "src", "styles", f), "utf8")}`).join("\n");

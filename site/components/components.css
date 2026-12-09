@@ -2173,6 +2173,30 @@
   }
 }
 
+/* ---- Password field: the Show / Hide key sits inside the box at the end ---- */
+.np-password {
+  position: relative;
+  display: flex;
+}
+.np-password__input {
+  padding-inline-end: var(--np-space-20);
+}
+.np-password__key {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--np-space-1);
+  min-width: var(--np-size-control);
+  padding: 0 var(--np-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--np-fg);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-weight);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* layout.css */
 /* ---- Layout: Stack, Grid, Container. The gaps come from the spacing scale through inline variables. ---- */
 .np-stack {
@@ -3789,4 +3813,70 @@
   .np-toast[data-state="open"] {
     animation: np-fade-in var(--np-duration-fast) var(--np-ease-standard);
   }
+}
+
+/* typography.css */
+/* ---- Typography: Heading and Text. Sizes and weights are the type tokens. ---- */
+.np-heading {
+  margin: 0;
+  color: var(--np-fg);
+}
+.np-heading--display {
+  font-family: var(--np-text-display-family);
+  font-size: var(--np-text-display-size);
+  font-weight: var(--np-text-display-weight);
+  line-height: var(--np-text-display-lh);
+}
+.np-heading--h1 {
+  font-family: var(--np-text-h1-family);
+  font-size: var(--np-text-h1-size);
+  font-weight: var(--np-text-h1-weight);
+  line-height: var(--np-text-h1-lh);
+}
+.np-heading--h2 {
+  font-family: var(--np-text-h2-family);
+  font-size: var(--np-text-h2-size);
+  font-weight: var(--np-text-h2-weight);
+  line-height: var(--np-text-h2-lh);
+}
+.np-heading--h3 {
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+}
+
+.np-text {
+  margin: 0;
+  color: var(--np-fg);
+}
+.np-text--body {
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-text-body-weight);
+  line-height: var(--np-text-body-lh);
+}
+.np-text--small {
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  font-weight: var(--np-text-small-weight);
+  line-height: var(--np-text-small-lh);
+}
+.np-text--caption {
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+  font-weight: var(--np-text-caption-weight);
+  line-height: var(--np-text-caption-lh);
+}
+.np-text--label {
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+}
+.np-text--muted {
+  color: var(--np-fg-muted);
+}
+.np-text--danger {
+  color: var(--np-danger);
 }

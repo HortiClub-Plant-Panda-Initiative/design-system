@@ -33,6 +33,9 @@ import {
   Field,
   Footer,
   Grid,
+  Heading,
+  PasswordInput,
+  ThemeToggle,
   Header,
   IconButton,
   Input,
@@ -83,6 +86,7 @@ import {
   TabsList,
   TabsTrigger,
   Tag,
+  Text,
   Textarea,
   ToastProvider,
   Tooltip,
@@ -1352,9 +1356,55 @@ function MapsDemo() {
   );
 }
 
+function TypographyDemo() {
+  return (
+    <>
+      <Row label="Heading: the level is what screen readers announce, the look follows it. One level 1 per page.">
+        <Stack gap="2">
+          <Heading level={1}>Plants from nurseries near you</Heading>
+          <Heading level={2}>Nurseries open now</Heading>
+          <Heading level={3}>Delivery details</Heading>
+        </Stack>
+      </Row>
+      <Row label="Text: body, small, caption and label, in the default, muted and danger colours.">
+        <Stack gap="2">
+          <Text>Body: delivered by the nursery's own riders, paid in cash on delivery.</Text>
+          <Text variant="small" tone="muted">Small and muted: Opens at 9 am.</Text>
+          <Text variant="caption" tone="muted">Caption: 3 items in your cart.</Text>
+          <Text variant="label">Label: Delivery address</Text>
+          <Text variant="small" tone="danger">Danger: Enter a phone number with 11 digits.</Text>
+        </Stack>
+      </Row>
+    </>
+  );
+}
+
+function PasswordThemeDemo() {
+  return (
+    <>
+      <Row label="Password field: the Show key reveals the password and becomes Hide.">
+        <div style={{ width: "100%", maxWidth: "24rem" }}>
+          <Field label="Password" help="At least 8 characters.">
+            <PasswordInput autoComplete="new-password" />
+          </Field>
+        </div>
+      </Row>
+      <Row label="Theme switch: the key names the mode it switches to. The same switch drives this page.">
+        <ThemeToggle />
+      </Row>
+    </>
+  );
+}
+
 function Demo() {
   return (
     <>
+      <Block id="password-theme" title="Password field and theme switch" note="The password key is words, not an icon, so it reads the same in every language setting. The theme switch remembers the choice and starts from the phone's own light or dark setting.">
+        <PasswordThemeDemo />
+      </Block>
+      <Block id="typography" title="Heading and text" note="The type scale as two pieces, so a page never sets its own font size. Headings use the display face; text uses the body face.">
+        <TypographyDemo />
+      </Block>
       <Block id="buttons" title="Button and icon button" note="Sticker look, a fill that sweeps across on hover, a spring press, a hard shadow on keyboard focus. Press Tab to see the focus shadow. Dots replace the label while loading.">
         <Buttons />
       </Block>

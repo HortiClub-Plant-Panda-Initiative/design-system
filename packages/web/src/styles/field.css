@@ -258,3 +258,27 @@
     animation: none;
   }
 }
+
+/* ---- Password field: the Show / Hide key sits inside the box at the end ---- */
+.np-password {
+  position: relative;
+  display: flex;
+}
+.np-password__input {
+  padding-inline-end: var(--np-space-20);
+}
+.np-password__key {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--np-space-1);
+  min-width: var(--np-size-control);
+  padding: 0 var(--np-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--np-fg);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-weight);
+  text-decoration: underline;
+  cursor: pointer;
+}
