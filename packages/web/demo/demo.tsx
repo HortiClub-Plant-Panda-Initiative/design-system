@@ -1,4 +1,4 @@
-import { ArrowRight, Banknote, Bell, ChartColumn, ChevronDown, Ellipsis, Heart, House, Leaf, LogOut, MapPin, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash, Truck, Users, X } from "lucide-react";
+import { ArrowRight, Banknote, Bell, ChartColumn, Ellipsis, Heart, House, Leaf, LogOut, MapPin, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash, Truck, Users, X } from "lucide-react";
 import { formatPrice } from "@horticlub-plant-panda-initiative/tokens/format";
 import { useState, type FormEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -40,6 +40,7 @@ import {
   Link,
   MapFrame,
   MapMarker,
+  CityPicker,
   Menu,
   MenuContent,
   MenuItem,
@@ -995,21 +996,23 @@ function Logo({ side = false, responsive = false }: { side?: boolean; responsive
 
 const categories = ["All plants", "Indoor", "Outdoor", "Flowering", "Succulents", "Herbs", "Trees", "Pots", "Soil and care"];
 
+const demoCities = [
+  { value: "faisalabad", label: "Faisalabad" },
+  { value: "lahore", label: "Lahore" },
+  { value: "islamabad", label: "Islamabad" },
+  { value: "karachi", label: "Karachi" },
+];
+
 function HeaderDemo() {
   const [category, setCategory] = useState("All plants");
+  const [city, setCity] = useState("faisalabad");
   return (
     <Row label="Header (35B plus the city button of F2A): logo, city, search and cart on top, categories underneath. Below 768 px the search drops to its own row. On a real page it slides away when you scroll down and returns when you scroll up (27B); here it is pinned open.">
       <div className="demo-frame">
         <Header
           hideOnScroll={false}
           logo={<Logo responsive />}
-          city={
-            <Button variant="secondary" className="demo-city">
-              <MapPin aria-hidden="true" />
-              Faisalabad
-              <ChevronDown aria-hidden="true" />
-            </Button>
-          }
+          city={<CityPicker cities={demoCities} value={city} onChange={setCity} onUseLocation={() => setCity("faisalabad")} />}
           search={<SearchBar label="Search the whole shop" placeholder="Search plants" />}
           actions={
             <>

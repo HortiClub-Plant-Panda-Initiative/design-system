@@ -1,4 +1,5 @@
 import { tokens } from "@horticlub-plant-panda-initiative/tokens/native";
+import { Check } from "lucide-react";
 import { DropdownMenu as RadixMenu } from "radix-ui";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { cx } from "./cx.js";
@@ -38,4 +39,23 @@ export function MenuLabel({ className, ...rest }: ComponentPropsWithRef<typeof R
 
 export function MenuSeparator({ className, ...rest }: ComponentPropsWithRef<typeof RadixMenu.Separator>) {
   return <RadixMenu.Separator {...rest} className={cx("np-menu__separator", className)} />;
+}
+
+/** A group of choices where exactly one is selected, for example the sort order. Use with MenuRadioItem. */
+export const MenuRadioGroup = RadixMenu.RadioGroup;
+
+export interface MenuRadioItemProps extends Omit<ComponentPropsWithRef<typeof RadixMenu.RadioItem>, "children"> {
+  children: ReactNode;
+}
+
+/** One choice in a MenuRadioGroup. The chosen one shows a check mark and is announced as checked. */
+export function MenuRadioItem({ className, children, ...rest }: MenuRadioItemProps) {
+  return (
+    <RadixMenu.RadioItem {...rest} className={cx("np-menu__item", className)}>
+      <span>{children}</span>
+      <RadixMenu.ItemIndicator className="np-menu__check">
+        <Check aria-hidden="true" />
+      </RadixMenu.ItemIndicator>
+    </RadixMenu.RadioItem>
+  );
 }

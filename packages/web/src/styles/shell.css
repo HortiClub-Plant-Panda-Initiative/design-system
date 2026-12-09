@@ -418,3 +418,20 @@
   flex-wrap: wrap;
   gap: var(--np-space-2);
 }
+
+/* ---- City picker button (decision F2A). The panel and the phone sheet are the Menu's. ---- */
+.np-city {
+  min-width: 0;
+  max-width: 100%;
+}
+.np-city__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 767.98px) {
+  .np-city {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -196,11 +196,6 @@
     display: inline-flex;
   }
 }
-.demo-city {
-  width: 100%;
-  min-width: 0;
-  justify-content: space-between;
-}
 .demo-portal {
   position: relative;
   width: 100%;

@@ -226,6 +226,17 @@
 .np-menu__item[data-highlighted] {
   background: var(--np-tint);
 }
+.np-menu__item[data-state="checked"] {
+  font-weight: var(--np-weight-semibold);
+}
+.np-menu__check {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+.np-menu__check > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
 .np-menu__item--destructive {
   color: var(--np-danger);
 }
