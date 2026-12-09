@@ -267,7 +267,7 @@ export function CartItem({ name, variant, image, unitPrice, quantity, onQuantity
           </IconButton>
         </View>
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: space["2"], rowGap: space["2"] }}>
-          <QuantityStepper value={quantity} onValueChange={onQuantityChange} min={1} {...(max !== undefined ? { max } : {})} label={name} />
+          <QuantityStepper value={quantity} onValueChange={onQuantityChange} min={1} {...(max !== undefined ? { max } : {})} label={`${name} quantity`} />
           <View style={{ alignItems: "flex-end", marginLeft: "auto" }}>
             <Price amount={unitPrice * quantity} />
             {quantity > 1 ? (

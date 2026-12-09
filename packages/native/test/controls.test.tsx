@@ -188,20 +188,20 @@ describe("Switch", () => {
 describe("QuantityStepper", () => {
   it("steps within its limits", () => {
     const onValueChange = vi.fn();
-    const { rerender } = render(<QuantityStepper value={2} onValueChange={onValueChange} min={1} max={3} label="plant" />);
-    press(screen.getByRole("button", { name: "Increase plant" }));
+    const { rerender } = render(<QuantityStepper value={2} onValueChange={onValueChange} min={1} max={3} label="Plant quantity" />);
+    press(screen.getByRole("button", { name: "Increase plant quantity" }));
     expect(onValueChange).toHaveBeenLastCalledWith(3);
-    press(screen.getByRole("button", { name: "Decrease plant" }));
+    press(screen.getByRole("button", { name: "Decrease plant quantity" }));
     expect(onValueChange).toHaveBeenLastCalledWith(1);
-    rerender(<QuantityStepper value={1} onValueChange={onValueChange} min={1} max={3} label="plant" />);
-    expect(screen.getByRole("button", { name: "Decrease plant" })).toHaveAttribute("aria-disabled", "true");
-    rerender(<QuantityStepper value={3} onValueChange={onValueChange} min={1} max={3} label="plant" />);
-    expect(screen.getByRole("button", { name: "Increase plant" })).toHaveAttribute("aria-disabled", "true");
+    rerender(<QuantityStepper value={1} onValueChange={onValueChange} min={1} max={3} label="Plant quantity" />);
+    expect(screen.getByRole("button", { name: "Decrease plant quantity" })).toHaveAttribute("aria-disabled", "true");
+    rerender(<QuantityStepper value={3} onValueChange={onValueChange} min={1} max={3} label="Plant quantity" />);
+    expect(screen.getByRole("button", { name: "Increase plant quantity" })).toHaveAttribute("aria-disabled", "true");
   });
 
   it("shows the number", () => {
-    render(<QuantityStepper value={2} onValueChange={() => {}} label="plant" />);
-    expect(within(screen.getByRole("group", { name: "plant" })).getByText("2")).toBeInTheDocument();
+    render(<QuantityStepper value={2} onValueChange={() => {}} label="Plant quantity" />);
+    expect(within(screen.getByRole("group", { name: "Plant quantity" })).getByText("2")).toBeInTheDocument();
   });
 });
 
@@ -294,7 +294,7 @@ describe("Chip and ChipGroup", () => {
           <ChipGroupItem value="4">4 in</ChipGroupItem>
           <ChipGroupItem value="6">6 in</ChipGroupItem>
         </ChipGroup>
-        <QuantityStepper value={1} onValueChange={() => {}} label="plant" />
+        <QuantityStepper value={1} onValueChange={() => {}} label="Plant quantity" />
       </>,
     );
     expect(await a11yProblems(container)).toEqual([]);

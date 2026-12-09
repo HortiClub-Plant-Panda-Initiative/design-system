@@ -146,8 +146,8 @@ describe("CartItem", () => {
     const onQuantityChange = vi.fn();
     const onRemove = vi.fn();
     render(<CartItem name="Money plant" unitPrice={900} quantity={1} onQuantityChange={onQuantityChange} onRemove={onRemove} />);
-    expect(screen.getByRole("button", { name: "Decrease Money plant" })).toHaveAttribute("aria-disabled", "true");
-    click(screen.getByRole("button", { name: "Increase Money plant" }));
+    expect(screen.getByRole("button", { name: "Decrease money plant quantity" })).toHaveAttribute("aria-disabled", "true");
+    click(screen.getByRole("button", { name: "Increase money plant quantity" }));
     expect(onQuantityChange).toHaveBeenCalledWith(2);
     click(screen.getByRole("button", { name: "Remove Money plant from cart" }));
     expect(onRemove).toHaveBeenCalledOnce();

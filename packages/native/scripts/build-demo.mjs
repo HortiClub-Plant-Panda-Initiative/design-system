@@ -24,7 +24,7 @@ await build({
     "react-native": "react-native-web",
     "react-native-safe-area-context": join(pkg, "demo", "safe-area-web.tsx"),
   },
-  define: { "process.env.NODE_ENV": '"production"', __DEV__: "false" },
+  define: { "process.env.NODE_ENV": '"production"', __DEV__: "false", global: "globalThis" },
   logLevel: "warning",
 });
 copyFileSync(join(pkg, "demo", "demo.css"), join(out, "demo.css"));

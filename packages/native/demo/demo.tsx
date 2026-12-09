@@ -200,7 +200,7 @@ function Choices() {
       </RadioGroup>
       <Divider />
       <Switch value={on} onValueChange={setOn} label="Accepting orders" />
-      <QuantityStepper value={qty} onValueChange={setQty} min={1} max={9} label="plant" />
+      <QuantityStepper value={qty} onValueChange={setQty} min={1} max={9} label="Plant quantity" />
     </Section>
   );
 }

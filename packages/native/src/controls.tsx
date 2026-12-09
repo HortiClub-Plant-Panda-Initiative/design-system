@@ -343,12 +343,12 @@ export interface QuantityStepperProps {
   onValueChange: (value: number) => void;
   min?: number | undefined;
   max?: number | undefined;
-  /** Names the item, for example "plant". The keys say "Decrease plant quantity". */
+  /** Names the stepper, for example "Money plant quantity". The keys say "Decrease money plant quantity". */
   label?: string | undefined;
 }
 
 /** One sticker box with two 44 pt keys and the number between (decision 21B). The number is announced when it changes. */
-export function QuantityStepper({ value, onValueChange, min = 1, max = 99, label = "quantity" }: QuantityStepperProps) {
+export function QuantityStepper({ value, onValueChange, min = 1, max = 99, label = "Quantity" }: QuantityStepperProps) {
   const theme = useNpTheme();
   const haptics = useHaptics();
   const c = themes[theme.name].colors;
@@ -366,11 +366,11 @@ export function QuantityStepper({ value, onValueChange, min = 1, max = 99, label
   );
   return (
     <View role="group" aria-label={label} style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-start", ...sticker(theme.name, { radius: "control", shadow: "sm" }) }}>
-      {key(`Decrease ${label}`, Minus, value <= min, value - 1)}
+      {key(`Decrease ${label.toLowerCase()}`, Minus, value <= min, value - 1)}
       <Text variant="label" aria-live="polite" style={{ minWidth: size.control - space["4"], textAlign: "center", color: c.fg }}>
         {value}
       </Text>
-      {key(`Increase ${label}`, Plus, value >= max, value + 1)}
+      {key(`Increase ${label.toLowerCase()}`, Plus, value >= max, value + 1)}
     </View>
   );
 }
