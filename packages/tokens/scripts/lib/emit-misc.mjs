@@ -1,5 +1,8 @@
 // tokens.json (everything, with provenance), allowed.json (the whole vocabulary a lint check can compare against)
 // and format.js (formatPrice, shared by web and React Native).
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { resolve, ROLE_PREFIX } from "./tokens.mjs";
 import { cssName } from "./names.mjs";
 
@@ -15,6 +18,10 @@ export function emitTokensJson({ list, byPath }) {
   }));
   return JSON.stringify({ tokens: out }, null, 2) + "\n";
 }
+
+// The approved icon set lives in src/icons.json, next to the token files.
+const iconsFile = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "src", "icons.json");
+const icons = () => JSON.parse(readFileSync(iconsFile, "utf8"));
 
 const hexes = (vals) => [...new Set(vals.filter((v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)).map((v) => v.toUpperCase()))].sort();
 const nums = (vals) => [...new Set(vals)].sort((a, b) => a - b);
@@ -41,6 +48,8 @@ export function emitAllowed({ list, byPath }) {
     easings: of("motion.ease.").map((t) => r(t)),
     zIndex: nums(of("z.").map((t) => t.value)),
     breakpointsPx: nums(of("breakpoint.").map((t) => pxn(t.value))),
+    lucideIcons: icons().lucide,
+    drawnIcons: icons().drawn,
   };
   return JSON.stringify(allowed, null, 2) + "\n";
 }

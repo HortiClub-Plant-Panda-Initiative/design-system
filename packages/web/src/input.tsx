@@ -61,7 +61,7 @@ export function SearchBar({
     onSearch?.(current);
   };
   return (
-    <form role="search" className={cx("np-search", className)} onSubmit={submit}>
+    <form role="search" aria-label={label} className={cx("np-search", className)} onSubmit={submit}>
       <Search aria-hidden="true" className="np-search__icon" />
       <input
         id={id}

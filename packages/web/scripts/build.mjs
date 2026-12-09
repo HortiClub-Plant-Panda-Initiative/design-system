@@ -1,6 +1,6 @@
 // Compiles src/*.tsx to dist/ (ESM plus .d.ts) and copies the stylesheet next to it.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,4 +12,10 @@ mkdirSync(join(pkg, "dist"), { recursive: true });
 const styles = readdirSync(join(pkg, "src", "styles")).filter((f) => f.endsWith(".css")).sort();
 const css = styles.map((f) => `/* ${f} */\n${readFileSync(join(pkg, "src", "styles", f), "utf8")}`).join("\n");
 writeFileSync(join(pkg, "dist", "styles.css"), css);
-console.log(`web: built dist/ (js, d.ts, styles.css from ${styles.length} files)`);
+// The six mascot poses, light and dark, travel with the package (dist/mascot). The one source is site/mascot.
+const mascotSrc = join(pkg, "..", "..", "site", "mascot");
+const mascotOut = join(pkg, "dist", "mascot");
+mkdirSync(mascotOut, { recursive: true });
+const mascot = readdirSync(mascotSrc).filter((f) => f.endsWith(".svg"));
+for (const f of mascot) copyFileSync(join(mascotSrc, f), join(mascotOut, f));
+console.log(`web: built dist/ (js, d.ts, styles.css from ${styles.length} files, ${mascot.length} mascot drawings)`);

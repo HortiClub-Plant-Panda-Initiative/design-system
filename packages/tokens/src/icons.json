@@ -1,0 +1,12 @@
+{
+  "note": "The approved icon set (decision A1). Lucide icons by their kebab-case name, 2 px round line, plus four drawn for Nursery Panda. An app may not use an icon that is not on this list. To add one, add it here first, with the reason in the decision log.",
+  "lucide": [
+    "shopping-cart", "shopping-bag", "store", "package", "receipt", "truck", "bike", "wallet", "banknote", "credit-card", "tag", "percent",
+    "map-pin", "map", "navigation", "locate-fixed", "house", "phone", "headset", "message-circle",
+    "search", "funnel", "sliders-horizontal", "plus", "minus", "x", "check", "pencil", "trash", "eye", "share-2", "rotate-ccw", "log-out", "menu", "ellipsis", "list", "chevron-down", "chevron-up", "chevron-left", "chevron-right", "arrow-left", "arrow-right",
+    "circle-check", "circle-alert", "triangle-alert", "info", "circle-question-mark", "bell", "bell-ring", "wifi-off", "clock", "calendar", "badge-check", "shield-check", "loader-circle",
+    "user", "users", "heart", "star", "camera", "image", "settings", "chart-column",
+    "leaf", "sprout", "flower-2", "tree-deciduous", "sun", "moon", "droplets", "shovel"
+  ],
+  "drawn": ["pot", "watering-can", "soil-bag", "greenhouse"]
+}

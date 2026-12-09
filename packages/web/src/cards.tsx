@@ -1,4 +1,4 @@
-import { Check, Clock, Leaf, MapPin, Sprout, Store, Trash2 } from "lucide-react";
+import { Check, Clock, Leaf, MapPin, Sprout, Store, Trash } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, IconButton } from "./button.js";
 import { ChipGroup, ChipGroupItem } from "./chip.js";
@@ -241,7 +241,7 @@ export function CartItem({ name, variant, href, image, unitPrice, quantity, onQu
       <div className="np-cart-item__actions">
         <QuantityStepper label={`${name} quantity`} value={quantity} onValueChange={onQuantityChange} max={max ?? 99} />
         <IconButton label={removeLabel ?? `Remove ${name}`} variant="secondary" onClick={onRemove}>
-          <Trash2 aria-hidden="true" />
+          <Trash aria-hidden="true" />
         </IconButton>
       </div>
     </div>

@@ -1,0 +1,141 @@
+/* ---- Mascot: both drawings are in the page, the theme shows one ---- */
+.np-mascot {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+}
+.np-mascot__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--np-size-control-large) * 3);
+  object-fit: contain;
+}
+.np-mascot__img--dark {
+  display: none;
+}
+[data-theme="dark"] .np-mascot__img--light {
+  display: none;
+}
+[data-theme="dark"] .np-mascot__img--dark {
+  display: block;
+}
+
+/* ---- Empty and error states (36C): mascot for empty, a small icon for errors ---- */
+.np-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--np-space-3);
+  box-sizing: border-box;
+  max-width: var(--np-layout-dialog-max);
+  margin-inline: auto;
+  padding: var(--np-space-10) var(--np-space-4);
+  color: var(--np-fg);
+  text-align: center;
+}
+.np-state__title {
+  margin: 0;
+  font-family: var(--np-text-h2-family);
+  font-size: var(--np-text-h2-size);
+  font-weight: var(--np-text-h2-weight);
+  line-height: var(--np-text-h2-lh);
+  letter-spacing: var(--np-text-h2-tracking);
+}
+.np-state__text {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+.np-state__action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--np-space-3);
+  margin-top: var(--np-space-2);
+}
+.np-state__icon {
+  display: grid;
+  place-items: center;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface-2);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker-sm);
+}
+.np-state__icon > svg {
+  width: var(--np-size-icon-lg);
+  height: var(--np-size-icon-lg);
+  stroke-width: var(--np-border-sticker);
+}
+
+/* ---- Banner: a message in the page. Status colour on its tint, with icon and words ---- */
+.np-banner {
+  --np-banner-bg: var(--np-info-tint);
+  --np-banner-accent: var(--np-info);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--np-space-3);
+  box-sizing: border-box;
+  padding: var(--np-space-3) var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-banner-accent);
+  border-radius: var(--np-radius-card);
+  background: var(--np-banner-bg);
+  color: var(--np-fg);
+}
+.np-banner--success {
+  --np-banner-bg: var(--np-success-tint);
+  --np-banner-accent: var(--np-success);
+}
+.np-banner--warning {
+  --np-banner-bg: var(--np-warning-tint);
+  --np-banner-accent: var(--np-warning);
+}
+.np-banner--danger {
+  --np-banner-bg: var(--np-danger-tint);
+  --np-banner-accent: var(--np-danger);
+}
+.np-banner__icon {
+  display: grid;
+  place-items: center;
+  height: calc(var(--np-text-label-size) * var(--np-text-label-lh));
+  color: var(--np-banner-accent);
+}
+.np-banner__icon > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  stroke-width: var(--np-border-sticker);
+}
+.np-banner__body {
+  display: grid;
+  gap: var(--np-space-1);
+  min-width: 0;
+}
+.np-banner__title {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+}
+.np-banner__text {
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-banner__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-2);
+  margin-top: var(--np-space-2);
+}
+.np-banner__dismiss {
+  margin: calc(var(--np-space-1) * -1) calc(var(--np-space-2) * -1) 0 0;
+}

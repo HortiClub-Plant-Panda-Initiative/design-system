@@ -23,7 +23,8 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./mascot/*": "./dist/mascot/*"
   },
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/build-demo.mjs",

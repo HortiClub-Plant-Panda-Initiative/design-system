@@ -1,4 +1,4 @@
-import { CircleX, Download, Ellipsis, Heart, Leaf, MapPin, Package, Search, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash2, Truck } from "lucide-react";
+import { ArrowRight, Bell, ChartColumn, ChevronDown, Ellipsis, Heart, House, Leaf, LogOut, MapPin, Package, Receipt, Search, Settings, ShoppingBag, ShoppingCart, SlidersHorizontal, Trash, Truck, Users, X } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -6,6 +6,8 @@ import {
   AccordionItem,
   Avatar,
   Badge,
+  Banner,
+  Breadcrumb,
   Button,
   CartItem,
   Checkbox,
@@ -22,8 +24,12 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerTrigger,
+  EmptyState,
+  ErrorState,
   Field,
+  Footer,
   Grid,
+  Header,
   IconButton,
   Input,
   Link,
@@ -36,7 +42,10 @@ import {
   NurseryCard,
   OrderCard,
   OrderTimeline,
+  PageHeader,
+  Pagination,
   PlantCard,
+  PortalLayout,
   Popover,
   PopoverClose,
   PopoverContent,
@@ -51,6 +60,7 @@ import {
   RatingInput,
   SearchBar,
   Select,
+  Sidebar,
   Skeleton,
   Spinner,
   Stack,
@@ -384,7 +394,7 @@ function Badges() {
           On the way
         </StatusLabel>
         <StatusLabel tone="success">Delivered</StatusLabel>
-        <StatusLabel tone="danger" icon={<CircleX aria-hidden="true" />}>
+        <StatusLabel tone="danger" icon={<X aria-hidden="true" />}>
           Cancelled
         </StatusLabel>
       </Row>
@@ -546,7 +556,7 @@ function DialogDemo() {
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="secondary">
-              <Trash2 aria-hidden="true" />
+              <Trash aria-hidden="true" />
               Remove plant
             </Button>
           </DialogTrigger>
@@ -624,11 +634,11 @@ function MenuDemo() {
         <MenuContent>
           <MenuLabel>Order 1024</MenuLabel>
           <MenuItem icon={<Truck aria-hidden="true" />}>Track order</MenuItem>
-          <MenuItem icon={<Download aria-hidden="true" />} disabled>
+          <MenuItem icon={<Receipt aria-hidden="true" />} disabled>
             Download receipt
           </MenuItem>
           <MenuSeparator />
-          <MenuItem icon={<Trash2 aria-hidden="true" />} destructive>
+          <MenuItem icon={<Trash aria-hidden="true" />} destructive>
             Cancel order
           </MenuItem>
         </MenuContent>
@@ -888,6 +898,203 @@ function OrdersDemo() {
   );
 }
 
+function StatesDemo() {
+  return (
+    <>
+      <Row label="Empty (36C): the mascot, one line on what is missing, and the next step. The mascot swaps to its dark drawing with the theme.">
+        <div className="demo-grid-wrap">
+          <Grid cols={1} colsMd={2} gap="4">
+            <EmptyState title="Your cart is empty" description="Plants you add show up here, ready to check out." action={<Button>Browse plants</Button>} />
+            <EmptyState pose="happy" title="No orders yet" description="Your first order will appear here with a live tracker." action={<Button variant="secondary">See nurseries near you</Button>} />
+          </Grid>
+        </div>
+      </Row>
+      <Row label="Errors (36C): a small icon and plain words, never the mascot. Each one says what happened and what to do next. No sorry, no oops.">
+        <div className="demo-grid-wrap">
+          <Grid cols={1} colsMd={3} gap="4">
+            <ErrorState kind="offline" action={<Button>Try again</Button>} />
+            <ErrorState kind="failed" action={<Button>Try again</Button>} />
+            <ErrorState kind="not-found" action={<Button variant="secondary">Go to home page</Button>} />
+          </Grid>
+        </div>
+      </Row>
+    </>
+  );
+}
+
+function BannersDemo() {
+  const [shown, setShown] = useState(true);
+  return (
+    <Row label="Banners: one for each status, with the icon and the words carrying the meaning. Only danger is announced at once. The last one can be closed.">
+      <div className="demo-field demo-field--wide demo-stack demo-stack--loose">
+        <Banner tone="info" title="Delivers to Madina Town">And nearby areas. Check your address at checkout.</Banner>
+        <Banner tone="success" title="Order placed">A rider picks it up soon. You can follow it under Orders.</Banner>
+        <Banner tone="warning" title="Delivery is slower today" action={<Button variant="secondary">See details</Button>}>
+          Expect about 60 minutes.
+        </Banner>
+        <Banner tone="danger" title="Address not saved">Add a house number and try again.</Banner>
+        {shown ? (
+          <Banner tone="info" title="Order by 5 pm for same-day delivery" onDismiss={() => setShown(false)}>
+            Plants ordered after that go out the next morning.
+          </Banner>
+        ) : (
+          <Button variant="secondary" onClick={() => setShown(true)}>
+            Show the closable banner again
+          </Button>
+        )}
+      </div>
+    </Row>
+  );
+}
+
+function NavigationDemo() {
+  const [page, setPage] = useState(8);
+  return (
+    <>
+      <Row label="Breadcrumb: the last step is the page you are on and not a link. On a phone the line swipes and the scrollbar is hidden.">
+        <Breadcrumb items={[{ label: "Home", href: "#breadcrumb" }, { label: "Indoor plants", href: "#breadcrumb" }, { label: "Foliage", href: "#breadcrumb" }, { label: "Money plant" }]} />
+      </Row>
+      <Row label={`Pagination, page ${page} of 20. Seven slots whatever the page, so it never changes width. Below 768 px it becomes Previous, Page ${page} of 20, Next.`}>
+        <Pagination page={page} pageCount={20} onPageChange={setPage} />
+      </Row>
+      <Row label="Few pages show every number.">
+        <Pagination page={2} pageCount={5} onPageChange={() => {}} label="Order list pages" />
+      </Row>
+    </>
+  );
+}
+
+/** The wide lockup. With responsive, phones get the round emblem instead, because the lockup leaves no room for the city and the cart. */
+function Logo({ side = false, responsive = false }: { side?: boolean; responsive?: boolean }) {
+  const cls = ["demo-logo", side && "demo-logo--side", responsive && "demo-logo--responsive"].filter(Boolean).join(" ");
+  return (
+    <a href="#header" className={cls} aria-label="Nursery Panda, home">
+      <img className="demo-logo__wide demo-logo__light" src="/logos/round2/lockup-heritage-light.svg" alt="" />
+      <img className="demo-logo__wide demo-logo__dark" src="/logos/round2/lockup-heritage-dark.svg" alt="" />
+      {responsive ? (
+        <>
+          <img className="demo-logo__mark demo-logo__light" src="/logos/round2/emblem-small-light.svg" alt="" />
+          <img className="demo-logo__mark demo-logo__dark" src="/logos/round2/emblem-small-dark.svg" alt="" />
+        </>
+      ) : null}
+    </a>
+  );
+}
+
+const categories = ["All plants", "Indoor", "Outdoor", "Flowering", "Succulents", "Herbs", "Trees", "Pots", "Soil and care"];
+
+function HeaderDemo() {
+  const [category, setCategory] = useState("All plants");
+  return (
+    <Row label="Header (35B plus the city button of F2A): logo, city, search and cart on top, categories underneath. Below 768 px the search drops to its own row. On a real page it slides away when you scroll down and returns when you scroll up (27B); here it is pinned open.">
+      <div className="demo-frame">
+        <Header
+          hideOnScroll={false}
+          logo={<Logo responsive />}
+          city={
+            <Button variant="secondary" className="demo-city">
+              <MapPin aria-hidden="true" />
+              Faisalabad
+              <ChevronDown aria-hidden="true" />
+            </Button>
+          }
+          search={<SearchBar label="Search the whole shop" placeholder="Search plants" />}
+          actions={
+            <>
+              <Button variant="secondary" className="demo-signin">
+                Sign in
+              </Button>
+              <Badge count={3} label="items in cart">
+                <IconButton label="Cart">
+                  <ShoppingCart aria-hidden="true" />
+                </IconButton>
+              </Badge>
+            </>
+          }
+          categories={
+            <ChipGroup aria-label="Category" value={category} onValueChange={setCategory} className="np-chips np-chips--scroll">
+              {categories.map((c) => (
+                <ChipGroupItem key={c} value={c}>
+                  {c}
+                </ChipGroupItem>
+              ))}
+            </ChipGroup>
+          }
+        />
+      </div>
+    </Row>
+  );
+}
+
+function FooterDemo() {
+  return (
+    <Row label="Footer: logo and tagline, link columns that each have a real heading, and a legal line. Columns stack two across on phones.">
+      <div className="demo-frame">
+        <Footer
+          logo={<Logo />}
+          tagline="Plants from nurseries near you, delivered to your door."
+          columns={[
+            { title: "Shop", links: [{ label: "Indoor plants", href: "#footer" }, { label: "Outdoor plants", href: "#footer" }, { label: "Pots and soil", href: "#footer" }] },
+            { title: "Sell with us", links: [{ label: "Vendor portal", href: "#footer" }, { label: "Ride with us", href: "#footer" }] },
+            { title: "Help", links: [{ label: "Delivery", href: "#footer" }, { label: "Returns", href: "#footer" }, { label: "Contact", href: "#footer" }] },
+          ]}
+          legal="2026 Nursery Panda, a HortiClub initiative."
+        />
+      </div>
+    </Row>
+  );
+}
+
+const portalItems = (current: string) => [
+  { id: "home", label: "Home", href: "#portal", icon: <House aria-hidden="true" /> },
+  { id: "orders", label: "Orders", href: "#portal", icon: <ShoppingCart aria-hidden="true" />, count: 3, countLabel: "new orders" },
+  { id: "plants", label: "Plants", href: "#portal", icon: <Package aria-hidden="true" /> },
+  { id: "reports", label: "Reports", href: "#portal", icon: <ChartColumn aria-hidden="true" /> },
+  { id: "settings", label: "Settings", href: "#portal", icon: <Settings aria-hidden="true" /> },
+].map((i) => ({ ...i, current: i.id === current }));
+
+function PortalDemo() {
+  const [current, setCurrent] = useState("orders");
+  const [collapsed, setCollapsed] = useState(false);
+  const items = portalItems(current);
+  return (
+    <Row label="Portal frame (40C): a side menu on computers, a bar along the bottom of the screen on phones. Pick items to move the current marker. Collapse keeps the icons and the names for screen readers. Narrow the window below 768 px to see the tab bar.">
+      <div className="demo-actions">
+        <Chip pressed={collapsed} onPressedChange={setCollapsed}>
+          Icons only
+        </Chip>
+      </div>
+      <div className="demo-portal">
+        <PortalLayout
+          sidebar={
+            <Sidebar
+              items={items}
+              current={current}
+              label="Vendor"
+              collapsed={collapsed}
+              brand={<Logo side />}
+              footer={
+                <Button variant="secondary" block>
+                  <LogOut aria-hidden="true" />
+                  Sign out
+                </Button>
+              }
+              onSelect={(id, e) => {
+                e.preventDefault();
+                setCurrent(id);
+              }}
+            />
+          }
+          topbar={<span className="demo-note">Green Corner Nursery</span>}
+        >
+          <PageHeader title={items.find((i) => i.current)?.label ?? "Home"} description="What needs your attention today." actions={<Button>Add plant</Button>} />
+          <p className="demo-note">The page content goes here.</p>
+        </PortalLayout>
+      </div>
+    </Row>
+  );
+}
+
 function Demo() {
   return (
     <>
@@ -953,6 +1160,24 @@ function Demo() {
       </Block>
       <Block id="orders" title="Order card and order timeline" note="Decision 32B for the state label and 33A and 33B for the timeline. The state is always written in words, and the timeline tells screen readers which step is current.">
         <OrdersDemo />
+      </Block>
+      <Block id="states" title="Empty and error states" note="Decision 36C. Empty screens are an invitation and get the panda. Errors say what happened and what to do, in a calm voice, and never use the panda.">
+        <StatesDemo />
+      </Block>
+      <Block id="banners" title="Banner" note="A message that sits in the page. Status colour on its tint, with an icon and words, so colour never works alone.">
+        <BannersDemo />
+      </Block>
+      <Block id="navigation" title="Breadcrumb and pagination" note="Both are navigation landmarks with names. The current page is marked for screen readers as well as shown.">
+        <NavigationDemo />
+      </Block>
+      <Block id="header" title="Header" note="The customer website header.">
+        <HeaderDemo />
+      </Block>
+      <Block id="footer" title="Footer" note="The page footer.">
+        <FooterDemo />
+      </Block>
+      <Block id="portal" title="Side menu, tab bar and page frame" note="The vendor and admin frame, decision 40C: one set of items, two layouts.">
+        <PortalDemo />
       </Block>
       <Block id="toasts" title="Toast" note="Short messages in the same words as the button that caused them. Screen readers hear them without moving focus.">
         <ToastDemo />

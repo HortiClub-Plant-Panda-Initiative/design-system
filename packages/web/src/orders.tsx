@@ -1,4 +1,4 @@
-import { Check, CircleCheck, CircleX, House, Package, ShoppingBag, Truck, type LucideIcon } from "lucide-react";
+import { Check, CircleCheck, House, Package, ShoppingBag, Truck, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { StatusLabel, type StatusTone } from "./badge.js";
 import { cx } from "./cx.js";
@@ -18,7 +18,7 @@ export const ORDER_STATUS: Record<OrderStatus, OrderStatusInfo> = {
   packing: { label: "Packing", tone: "warning", icon: Package },
   "on-the-way": { label: "On the way", tone: "info", icon: Truck },
   delivered: { label: "Delivered", tone: "success", icon: CircleCheck },
-  cancelled: { label: "Cancelled", tone: "danger", icon: CircleX },
+  cancelled: { label: "Cancelled", tone: "danger", icon: X },
 };
 
 /** The sticker label for an order state (decision 32B). */
@@ -123,7 +123,7 @@ export function OrderTimeline({ status, times, details, layout = "vertical", lab
       {cancelled ? (
         <li className="np-timeline__step" data-state="cancelled" aria-current="step">
           <span className="np-timeline__dot">
-            <CircleX aria-hidden="true" />
+            <X aria-hidden="true" />
           </span>
           <span className="np-timeline__text">
             <span className="np-timeline__label">Cancelled</span>
