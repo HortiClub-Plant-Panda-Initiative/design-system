@@ -70,3 +70,23 @@
   font-size: var(--np-text-small-size);
   font-weight: var(--np-weight-medium);
 }
+.demo-field--narrow {
+  width: min(100%, calc(var(--np-size-control) * 7));
+}
+.demo-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  color: var(--np-fg);
+}
+.demo-card {
+  display: grid;
+  gap: var(--np-space-3);
+  width: min(100%, calc(var(--np-size-control) * 6));
+  padding: var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+}

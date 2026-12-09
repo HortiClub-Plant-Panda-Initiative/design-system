@@ -1,0 +1,139 @@
+/* ---- Count badge: sits on the corner of an icon or button ---- */
+.np-badge-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.np-badge-anchor > .np-badge {
+  position: absolute;
+  top: calc(var(--np-space-2) * -1);
+  right: calc(var(--np-space-2) * -1);
+}
+.np-badge {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  padding: 0 var(--np-space-1);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-accent);
+  color: var(--np-on-accent);
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+  font-weight: var(--np-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.np-badge--bump {
+  animation: np-bump var(--np-duration-reveal) var(--np-ease-spring);
+}
+@keyframes np-bump {
+  from {
+    transform: scale(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-badge--bump {
+    animation: none;
+  }
+}
+
+/* ---- Tag: a short fact or an applied filter ---- */
+.np-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-1);
+  box-sizing: border-box;
+  min-height: var(--np-space-6);
+  padding: 0 var(--np-space-2);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-surface-2);
+  color: var(--np-fg);
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+  font-weight: var(--np-weight-semibold);
+  line-height: var(--np-text-caption-lh);
+  white-space: nowrap;
+}
+.np-tag > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+.np-tag--accent {
+  background: var(--np-tint);
+}
+.np-tag--warm {
+  background: var(--np-warm);
+  color: var(--np-on-warm);
+}
+.np-tag--removable {
+  padding-right: 0;
+}
+.np-tag__remove {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: var(--np-size-control-small);
+  padding: 0;
+  border: 0;
+  border-radius: var(--np-radius-chip);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.np-tag__remove > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+@media (hover: hover) {
+  .np-tag__remove:hover {
+    background: var(--np-tint);
+  }
+}
+
+/* ---- Status label: sticker chip with an icon and the name of the state (decision 32B) ---- */
+.np-status {
+  --np-status-bg: var(--np-surface-2);
+  --np-status-icon: var(--np-fg-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-1);
+  box-sizing: border-box;
+  min-height: var(--np-size-badge);
+  padding: 0 var(--np-space-2_5);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-status-bg);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker-sm);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-sm-lh);
+  white-space: nowrap;
+}
+.np-status > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  color: var(--np-status-icon);
+}
+.np-status--info {
+  --np-status-bg: var(--np-info-tint);
+  --np-status-icon: var(--np-info);
+}
+.np-status--success {
+  --np-status-bg: var(--np-success-tint);
+  --np-status-icon: var(--np-success);
+}
+.np-status--warning {
+  --np-status-bg: var(--np-warning-tint);
+  --np-status-icon: var(--np-warning);
+}
+.np-status--danger {
+  --np-status-bg: var(--np-danger-tint);
+  --np-status-icon: var(--np-danger);
+}

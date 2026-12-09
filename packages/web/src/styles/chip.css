@@ -1,0 +1,68 @@
+/* ---- Chip: an option you switch on and off (size chips, filters) ---- */
+.np-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
+  min-height: var(--np-size-control-small);
+  padding: 0 var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--np-duration-lively) var(--np-ease-spring),
+    background-color var(--np-duration-fast) var(--np-ease-standard),
+    color var(--np-duration-fast) var(--np-ease-standard);
+}
+.np-chip > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+@media (hover: hover) {
+  .np-chip:hover:not(:disabled):not([data-state="on"]) {
+    background: var(--np-tint);
+  }
+}
+.np-chip:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-chip[data-state="on"] {
+  background: var(--np-action);
+  color: var(--np-on-action);
+}
+.np-chip:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: var(--np-border-ring-offset);
+}
+.np-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.np-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-2);
+}
+/* One swipeable row with the scrollbar hidden (decision 28C). The padding keeps focus rings from being clipped. */
+.np-chips--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: var(--np-border-ring-offset) var(--np-border-ring);
+  margin: calc(var(--np-border-ring-offset) * -1) calc(var(--np-border-ring) * -1);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.np-chips--scroll::-webkit-scrollbar {
+  display: none;
+}

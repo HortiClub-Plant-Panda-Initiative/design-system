@@ -1,0 +1,86 @@
+/* ---- Rating: five leaves, then the number (decision 31C) ---- */
+.np-rating {
+  --np-rating-leaf: var(--np-size-icon);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-1);
+  color: var(--np-fg);
+  font-family: var(--np-text-label-sm-family);
+  font-variant-numeric: tabular-nums;
+}
+.np-rating--sm {
+  --np-rating-leaf: var(--np-size-icon-sm);
+}
+.np-rating__leaves {
+  display: inline-flex;
+  gap: var(--np-space-0_5);
+}
+.np-rating__leaf {
+  position: relative;
+  display: block;
+  width: var(--np-rating-leaf);
+  height: var(--np-rating-leaf);
+}
+.np-rating__leaf > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--np-fg);
+  fill: none;
+}
+.np-rating__full {
+  position: absolute;
+  inset: 0;
+}
+/* The first path of the leaf icon is its blade. The second is the stem, which stays unfilled. */
+.np-rating__full path:first-child {
+  fill: var(--np-accent);
+}
+.np-rating__number {
+  margin-left: var(--np-space-1);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+}
+.np-rating__count {
+  color: var(--np-fg-muted);
+  font-size: var(--np-text-caption-size);
+}
+
+/* ---- Rating input: five big leaves you can choose ---- */
+.np-rating-input {
+  display: inline-flex;
+  gap: var(--np-space-1);
+}
+.np-rating-input__item {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--np-size-control);
+  height: var(--np-size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--np-radius-control);
+  background: transparent;
+  color: var(--np-fg);
+  cursor: pointer;
+  transition: transform var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-rating-input__item > svg {
+  width: var(--np-size-icon-lg);
+  height: var(--np-size-icon-lg);
+  stroke: var(--np-fg);
+  fill: none;
+}
+.np-rating-input__item[data-filled] > svg path:first-child {
+  fill: var(--np-accent);
+}
+.np-rating-input__item:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-rating-input__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

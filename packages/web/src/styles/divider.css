@@ -1,0 +1,32 @@
+/* ---- Divider ---- */
+.np-divider {
+  flex: none;
+  border: 0;
+  background: var(--np-line);
+}
+.np-divider--horizontal {
+  width: 100%;
+  height: var(--np-border-divider);
+}
+.np-divider--vertical {
+  align-self: stretch;
+  width: var(--np-border-divider);
+  min-height: var(--np-size-icon);
+}
+.np-divider--label {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  height: auto;
+  background: transparent;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+}
+.np-divider--label::before,
+.np-divider--label::after {
+  content: "";
+  flex: 1;
+  height: var(--np-border-divider);
+  background: var(--np-line);
+}

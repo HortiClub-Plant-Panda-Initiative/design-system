@@ -19,6 +19,191 @@
   outline-offset: var(--np-border-ring-offset);
 }
 
+/* avatar.css */
+/* ---- Avatar ---- */
+.np-avatar {
+  --np-avatar-size: var(--np-size-avatar);
+
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--np-avatar-size);
+  height: var(--np-avatar-size);
+  overflow: hidden;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-tint);
+  color: var(--np-fg);
+  vertical-align: middle;
+  user-select: none;
+}
+.np-avatar--sm {
+  --np-avatar-size: var(--np-size-avatar-sm);
+}
+.np-avatar--lg {
+  --np-avatar-size: var(--np-size-avatar-lg);
+}
+.np-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-avatar__fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+  line-height: 1;
+}
+.np-avatar--lg .np-avatar__fallback {
+  font-size: var(--np-text-label-size);
+}
+
+/* badge.css */
+/* ---- Count badge: sits on the corner of an icon or button ---- */
+.np-badge-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.np-badge-anchor > .np-badge {
+  position: absolute;
+  top: calc(var(--np-space-2) * -1);
+  right: calc(var(--np-space-2) * -1);
+}
+.np-badge {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  padding: 0 var(--np-space-1);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-accent);
+  color: var(--np-on-accent);
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+  font-weight: var(--np-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.np-badge--bump {
+  animation: np-bump var(--np-duration-reveal) var(--np-ease-spring);
+}
+@keyframes np-bump {
+  from {
+    transform: scale(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-badge--bump {
+    animation: none;
+  }
+}
+
+/* ---- Tag: a short fact or an applied filter ---- */
+.np-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-1);
+  box-sizing: border-box;
+  min-height: var(--np-space-6);
+  padding: 0 var(--np-space-2);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-surface-2);
+  color: var(--np-fg);
+  font-family: var(--np-text-caption-family);
+  font-size: var(--np-text-caption-size);
+  font-weight: var(--np-weight-semibold);
+  line-height: var(--np-text-caption-lh);
+  white-space: nowrap;
+}
+.np-tag > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+.np-tag--accent {
+  background: var(--np-tint);
+}
+.np-tag--warm {
+  background: var(--np-warm);
+  color: var(--np-on-warm);
+}
+.np-tag--removable {
+  padding-right: 0;
+}
+.np-tag__remove {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: var(--np-size-control-small);
+  padding: 0;
+  border: 0;
+  border-radius: var(--np-radius-chip);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.np-tag__remove > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+@media (hover: hover) {
+  .np-tag__remove:hover {
+    background: var(--np-tint);
+  }
+}
+
+/* ---- Status label: sticker chip with an icon and the name of the state (decision 32B) ---- */
+.np-status {
+  --np-status-bg: var(--np-surface-2);
+  --np-status-icon: var(--np-fg-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-1);
+  box-sizing: border-box;
+  min-height: var(--np-size-badge);
+  padding: 0 var(--np-space-2_5);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-status-bg);
+  color: var(--np-fg);
+  box-shadow: var(--np-shadow-sticker-sm);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-sm-lh);
+  white-space: nowrap;
+}
+.np-status > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  color: var(--np-status-icon);
+}
+.np-status--info {
+  --np-status-bg: var(--np-info-tint);
+  --np-status-icon: var(--np-info);
+}
+.np-status--success {
+  --np-status-bg: var(--np-success-tint);
+  --np-status-icon: var(--np-success);
+}
+.np-status--warning {
+  --np-status-bg: var(--np-warning-tint);
+  --np-status-icon: var(--np-warning);
+}
+.np-status--danger {
+  --np-status-bg: var(--np-danger-tint);
+  --np-status-icon: var(--np-danger);
+}
+
 /* button.css */
 /* Nursery Panda web components. Every value is a design token (--np-*), so a change to the tokens reaches
    every app. Load tokens.css first. Light and dark come from data-theme on the page or any panel. */
@@ -202,6 +387,76 @@
   .np-dots i {
     animation: none;
   }
+}
+
+/* chip.css */
+/* ---- Chip: an option you switch on and off (size chips, filters) ---- */
+.np-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
+  min-height: var(--np-size-control-small);
+  padding: 0 var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--np-duration-lively) var(--np-ease-spring),
+    background-color var(--np-duration-fast) var(--np-ease-standard),
+    color var(--np-duration-fast) var(--np-ease-standard);
+}
+.np-chip > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+@media (hover: hover) {
+  .np-chip:hover:not(:disabled):not([data-state="on"]) {
+    background: var(--np-tint);
+  }
+}
+.np-chip:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-chip[data-state="on"] {
+  background: var(--np-action);
+  color: var(--np-on-action);
+}
+.np-chip:focus-visible {
+  outline: var(--np-border-ring) solid var(--np-focus);
+  outline-offset: var(--np-border-ring-offset);
+}
+.np-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.np-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-2);
+}
+/* One swipeable row with the scrollbar hidden (decision 28C). The padding keeps focus rings from being clipped. */
+.np-chips--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: var(--np-border-ring-offset) var(--np-border-ring);
+  margin: calc(var(--np-border-ring-offset) * -1) calc(var(--np-border-ring) * -1);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.np-chips--scroll::-webkit-scrollbar {
+  display: none;
 }
 
 /* choice.css */
@@ -444,6 +699,40 @@
   .np-tile {
     transition-duration: var(--np-duration-fast);
   }
+}
+
+/* divider.css */
+/* ---- Divider ---- */
+.np-divider {
+  flex: none;
+  border: 0;
+  background: var(--np-line);
+}
+.np-divider--horizontal {
+  width: 100%;
+  height: var(--np-border-divider);
+}
+.np-divider--vertical {
+  align-self: stretch;
+  width: var(--np-border-divider);
+  min-height: var(--np-size-icon);
+}
+.np-divider--label {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  height: auto;
+  background: transparent;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+}
+.np-divider--label::before,
+.np-divider--label::after {
+  content: "";
+  flex: 1;
+  height: var(--np-border-divider);
+  background: var(--np-line);
 }
 
 /* field.css */
@@ -721,6 +1010,239 @@
 }
 .np-link:hover {
   color: var(--np-action);
+}
+
+/* loading.css */
+/* ---- Skeleton: a grey shape that shimmers while content loads (decision 23A) ---- */
+.np-skeleton {
+  display: block;
+  border-radius: var(--np-radius-chip);
+  background: linear-gradient(90deg, var(--np-line) 25%, var(--np-surface-2) 50%, var(--np-line) 75%);
+  background-size: 200% 100%;
+  animation: np-shimmer calc(var(--np-duration-reveal) * 4) linear infinite;
+}
+.np-skeleton--text {
+  height: calc(var(--np-text-body-size) * 0.75);
+}
+.np-skeleton--short {
+  width: 60%;
+}
+.np-skeleton-lines {
+  display: grid;
+  gap: var(--np-space-2);
+  width: 100%;
+}
+.np-skeleton--block {
+  width: 100%;
+  min-height: var(--np-size-control);
+  border-radius: var(--np-radius-card);
+}
+.np-skeleton--circle {
+  flex: none;
+  border-radius: var(--np-radius-round);
+  width: var(--np-size-avatar);
+  height: var(--np-size-avatar);
+}
+.np-skeleton--circle.np-skeleton--sm {
+  width: var(--np-size-avatar-sm);
+  height: var(--np-size-avatar-sm);
+}
+.np-skeleton--circle.np-skeleton--lg {
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+}
+@keyframes np-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-skeleton {
+    animation: none;
+    background: var(--np-line);
+  }
+}
+
+/* ---- Spinner ---- */
+.np-spinner {
+  display: inline-grid;
+  place-items: center;
+  color: var(--np-fg);
+}
+.np-spinner > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  animation: np-turn calc(var(--np-duration-reveal) * 3) linear infinite;
+}
+.np-spinner--sm > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+.np-spinner--lg > svg {
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+}
+@keyframes np-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-spinner > svg {
+    animation: np-fade calc(var(--np-duration-reveal) * 4) var(--np-ease-standard) infinite alternate;
+  }
+}
+@keyframes np-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* ---- Progress ---- */
+.np-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+}
+.np-progress__track {
+  position: relative;
+  flex: 1;
+  height: var(--np-size-progress);
+  overflow: hidden;
+  box-sizing: border-box;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface);
+}
+.np-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--np-action);
+  transition: transform var(--np-duration-reveal) var(--np-ease-spring);
+}
+.np-progress__track[data-state="indeterminate"] .np-progress__bar {
+  width: 40%;
+  animation: np-slide calc(var(--np-duration-reveal) * 4) var(--np-ease-standard) infinite;
+}
+@keyframes np-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.np-progress__value {
+  min-width: var(--np-size-control);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-progress__bar {
+    transition: none;
+  }
+  .np-progress__track[data-state="indeterminate"] .np-progress__bar {
+    animation: none;
+    width: 100%;
+    opacity: 0.4;
+  }
+}
+
+/* rating.css */
+/* ---- Rating: five leaves, then the number (decision 31C) ---- */
+.np-rating {
+  --np-rating-leaf: var(--np-size-icon);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-1);
+  color: var(--np-fg);
+  font-family: var(--np-text-label-sm-family);
+  font-variant-numeric: tabular-nums;
+}
+.np-rating--sm {
+  --np-rating-leaf: var(--np-size-icon-sm);
+}
+.np-rating__leaves {
+  display: inline-flex;
+  gap: var(--np-space-0_5);
+}
+.np-rating__leaf {
+  position: relative;
+  display: block;
+  width: var(--np-rating-leaf);
+  height: var(--np-rating-leaf);
+}
+.np-rating__leaf > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--np-fg);
+  fill: none;
+}
+.np-rating__full {
+  position: absolute;
+  inset: 0;
+}
+/* The first path of the leaf icon is its blade. The second is the stem, which stays unfilled. */
+.np-rating__full path:first-child {
+  fill: var(--np-accent);
+}
+.np-rating__number {
+  margin-left: var(--np-space-1);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+}
+.np-rating__count {
+  color: var(--np-fg-muted);
+  font-size: var(--np-text-caption-size);
+}
+
+/* ---- Rating input: five big leaves you can choose ---- */
+.np-rating-input {
+  display: inline-flex;
+  gap: var(--np-space-1);
+}
+.np-rating-input__item {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--np-size-control);
+  height: var(--np-size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--np-radius-control);
+  background: transparent;
+  color: var(--np-fg);
+  cursor: pointer;
+  transition: transform var(--np-duration-lively) var(--np-ease-spring);
+}
+.np-rating-input__item > svg {
+  width: var(--np-size-icon-lg);
+  height: var(--np-size-icon-lg);
+  stroke: var(--np-fg);
+  fill: none;
+}
+.np-rating-input__item[data-filled] > svg path:first-child {
+  fill: var(--np-accent);
+}
+.np-rating-input__item:active:not(:disabled) {
+  transform: scale(var(--np-scale-press-small));
+  transition-duration: var(--np-duration-press);
+}
+.np-rating-input__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* stepper.css */
