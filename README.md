@@ -16,7 +16,7 @@ python3 -m http.server -d site 8080
 Open http://localhost:8080.
 
 ## Deploy
-Merging to `main` is deployed by Coolify, which builds the Dockerfile. Fonts: Bricolage Grotesque and Inter (SIL OFL), from the `@fontsource-variable` packages.
+Coolify app `design-system` (production environment) builds the Dockerfile from `main`. Auto-deploy is off: after pushing, deploy with the Coolify API (`POST /deploy?uuid=dwlddz0cqyrjhuo5rbl6l4q4`). Fonts: Bricolage Grotesque and Inter (SIL OFL), from the `@fontsource-variable` packages.
 
 ## Status
 Phase 2 working draft. Locked: voice C, the five Fresh Grove colours, fonts, light and dark designed together. Open: logo.
