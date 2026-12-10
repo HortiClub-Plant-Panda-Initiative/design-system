@@ -524,6 +524,17 @@ function Loading() {
           {loaded ? "Show skeleton again" : "Pretend it loaded"}
         </Button>
       </Row>
+      <Row label="Skeleton card: a wide photo and two lines, for a nursery or plant card">
+        <div className="demo-card" aria-busy="true">
+          <Skeleton shape="card" />
+        </div>
+      </Row>
+      <Row label="Skeleton row: a picture and lines, for a list row (two lines by default)">
+        <div className="demo-card" aria-busy="true">
+          <Skeleton shape="row" />
+          <Skeleton shape="row" lines={3} />
+        </div>
+      </Row>
       <Row label="Spinner: small, medium, large">
         <Spinner size="sm" />
         <Spinner />

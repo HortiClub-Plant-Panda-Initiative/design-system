@@ -2680,6 +2680,28 @@
   width: var(--np-size-avatar-lg);
   height: var(--np-size-avatar-lg);
 }
+.np-skeleton-card {
+  display: grid;
+  gap: var(--np-space-3);
+  width: 100%;
+}
+.np-skeleton--photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--np-radius-card);
+}
+.np-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  width: 100%;
+}
+.np-skeleton--thumb {
+  flex: none;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border-radius: var(--np-radius-card);
+}
 @keyframes np-shimmer {
   from {
     background-position: 200% 0;
