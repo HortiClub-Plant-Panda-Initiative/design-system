@@ -271,9 +271,8 @@
   width: var(--np-size-icon-sm);
   height: var(--np-size-icon-sm);
 }
-.np-nursery-card__delivery > span + span::before {
-  content: "\00b7";
-  margin-right: var(--np-space-2);
+.np-nursery-card__delivery > span + span {
+  color: var(--np-fg-muted);
 }
 .np-nursery-card__categories {
   margin: 0;
