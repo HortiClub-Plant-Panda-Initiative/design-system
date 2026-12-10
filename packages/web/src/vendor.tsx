@@ -1,0 +1,287 @@
+import { formatPrice } from "@nurserypanda/tokens/format";
+import { BellRing, Image as ImageIcon, Store, Trash } from "lucide-react";
+import { Dialog as RadixDialog } from "radix-ui";
+import { useId, useRef, type ChangeEvent, type ReactNode } from "react";
+import { Button, IconButton } from "./button.js";
+import { cx } from "./cx.js";
+import { Input } from "./input.js";
+import { Switch } from "./choice.js";
+import { OrderStatusLabel, type OrderStatus } from "./orders.js";
+import { Progress } from "./loading.js";
+import { Price } from "./price.js";
+
+export interface StickyActionBarProps {
+  children: ReactNode;
+  /** Keeps the bar above the tab bar on phones. Leave on inside a PortalLayout. */
+  aboveTabBar?: boolean | undefined;
+  className?: string | undefined;
+}
+
+/** The Save and Cancel row of a long form. It stays at the bottom of the screen while the form scrolls. */
+export function StickyActionBar({ children, aboveTabBar = true, className }: StickyActionBarProps) {
+  return <div className={cx("np-action-bar", aboveTabBar && "np-action-bar--above-tabs", className)}>{children}</div>;
+}
+
+export interface VendorOrderCardProps {
+  orderNumber: string;
+  /** First name only. */
+  customerName: string;
+  status: OrderStatus;
+  pickup?: boolean | undefined;
+  /** For example "2 plants and 1 pot". */
+  itemsSummary: string;
+  total: number;
+  /** Whole minutes since the order was placed. */
+  minutesWaiting: number;
+  /** For example "Pay on delivery". */
+  paymentNote?: string | undefined;
+  /** Past this many minutes the waiting time turns red. Default 3. */
+  urgentAfter?: number | undefined;
+  href?: string | undefined;
+  /** The big buttons, such as Accept and Reject. */
+  actions?: ReactNode;
+  className?: string | undefined;
+}
+
+/** One order in the nursery's list: who, what, how much, how long it has waited, and the next step. */
+export function VendorOrderCard({ orderNumber, customerName, status, pickup = false, itemsSummary, total, minutesWaiting, paymentNote, urgentAfter = 3, href, actions, className }: VendorOrderCardProps) {
+  const waiting = status === "placed";
+  const urgent = waiting && minutesWaiting >= urgentAfter;
+  return (
+    <article className={cx("np-card", "np-vorder", urgent && "np-vorder--urgent", className)}>
+      <div className="np-card__body">
+        <div className="np-vorder__head">
+          <h3 className="np-card__title">
+            {href ? (
+              <a className="np-card__link" href={href}>
+                {customerName}
+              </a>
+            ) : (
+              customerName
+            )}
+          </h3>
+          <OrderStatusLabel status={status} pickup={pickup} />
+        </div>
+        <p className="np-vorder__meta">
+          Order {orderNumber}
+          {pickup ? ", pickup" : ", delivery"}
+          {waiting ? <span className="np-vorder__wait">{`, waiting ${minutesWaiting} min`}</span> : null}
+        </p>
+        <p className="np-vorder__items">{itemsSummary}</p>
+        <div className="np-vorder__foot">
+          <span className="np-vorder__total">
+            <Price amount={total} />
+            {paymentNote ? <span className="np-vorder__note">{paymentNote}</span> : null}
+          </span>
+        </div>
+        {actions ? <div className="np-vorder__actions">{actions}</div> : null}
+      </div>
+    </article>
+  );
+}
+
+export interface NewOrderAlertProps {
+  open: boolean;
+  orderNumber: string;
+  customerName: string;
+  itemsSummary: string;
+  total: number;
+  pickup?: boolean | undefined;
+  /** Seconds since the order was placed. Past 180 the alert shows a red line. */
+  waitingSeconds?: number | undefined;
+  onAccept: () => void;
+  onReject: () => void;
+  /** Opens the order without answering it. */
+  onOpen: () => void;
+}
+
+/** The full-screen new order alert. It cannot be dismissed by Escape or by a tap outside: the nursery has to accept, reject or open the order. The sound lives in the app, not here. */
+export function NewOrderAlert({ open, orderNumber, customerName, itemsSummary, total, pickup = false, waitingSeconds = 0, onAccept, onReject, onOpen }: NewOrderAlertProps) {
+  const late = waitingSeconds >= 180;
+  return (
+    <RadixDialog.Root open={open}>
+      <RadixDialog.Portal>
+        <RadixDialog.Overlay className="np-overlay" />
+        <RadixDialog.Content
+          role="alertdialog"
+          className="np-dialog np-new-order"
+          aria-describedby={`np-new-order-${orderNumber}`}
+          onEscapeKeyDown={(e) => e.preventDefault()}
+          onPointerDownOutside={(e) => e.preventDefault()}
+          onInteractOutside={(e) => e.preventDefault()}
+        >
+          <span className="np-new-order__bell" aria-hidden="true">
+            <BellRing />
+          </span>
+          <RadixDialog.Title className="np-new-order__title">New order</RadixDialog.Title>
+          <RadixDialog.Description id={`np-new-order-${orderNumber}`} className="np-new-order__summary">
+            {customerName}, order {orderNumber}. {itemsSummary}. {pickup ? "Customer collects." : "Delivery."}
+          </RadixDialog.Description>
+          <p className="np-new-order__total">
+            <Price amount={total} size="large" />
+          </p>
+          {late ? (
+            <p className="np-new-order__late" role="status">
+              This order has been waiting more than 3 minutes.
+            </p>
+          ) : null}
+          <div className="np-new-order__actions">
+            <Button block onClick={onAccept}>
+              Accept
+            </Button>
+            <Button block variant="secondary" onClick={onReject}>
+              Reject
+            </Button>
+            <Button block variant="secondary" onClick={onOpen}>
+              Open order
+            </Button>
+          </div>
+        </RadixDialog.Content>
+      </RadixDialog.Portal>
+    </RadixDialog.Root>
+  );
+}
+
+export interface DayHours {
+  /** False when the nursery is closed that day. */
+  open: boolean;
+  /** 24-hour "HH:MM". */
+  from: string;
+  to: string;
+}
+
+export interface HoursEditorProps {
+  /** Seven days, Monday first. */
+  value: DayHours[];
+  onChange: (next: DayHours[]) => void;
+  className?: string | undefined;
+}
+
+const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+/** Opening hours for the week: a switch and two times for each day, and one key to copy Monday to every day. */
+export function HoursEditor({ value, onChange, className }: HoursEditorProps) {
+  const id = useId();
+  const set = (index: number, patch: Partial<DayHours>) => onChange(value.map((d, i) => (i === index ? { ...d, ...patch } : d)));
+  const first = value[0];
+  return (
+    <div className={cx("np-hours", className)}>
+      <ul className="np-hours__list">
+        {value.map((day, i) => (
+          <li key={DAY_NAMES[i]} className="np-hours__row">
+            <Switch label={DAY_NAMES[i]} checked={day.open} onCheckedChange={(open) => set(i, { open })} />
+            {day.open ? (
+              <span className="np-hours__times">
+                <Input type="time" aria-label={`${DAY_NAMES[i]} opens`} id={`${id}-${i}-from`} value={day.from} onChange={(e) => set(i, { from: e.target.value })} />
+                <span aria-hidden="true">to</span>
+                <Input type="time" aria-label={`${DAY_NAMES[i]} closes`} id={`${id}-${i}-to`} value={day.to} onChange={(e) => set(i, { to: e.target.value })} />
+              </span>
+            ) : (
+              <span className="np-hours__closed">Closed</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {first ? (
+        <Button variant="secondary" onClick={() => onChange(value.map(() => ({ ...first })))}>
+          Copy Monday to all days
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+export interface ImageUploadProps {
+  label: string;
+  /** Address of the current image. */
+  value?: string | undefined;
+  status?: "idle" | "uploading" | "error" | undefined;
+  /** 0 to 100 while uploading. */
+  progress?: number | undefined;
+  /** What went wrong and what to do, for example "The photo is over 5 MB. Choose a smaller one." */
+  error?: string | undefined;
+  onSelect: (file: File) => void;
+  onRemove?: (() => void) | undefined;
+  accept?: string | undefined;
+  /** A wide banner or a square logo. */
+  shape?: "square" | "banner" | undefined;
+  className?: string | undefined;
+}
+
+/** Pick a photo, see it, watch it upload, and remove it. */
+export function ImageUpload({ label, value, status = "idle", progress, error, onSelect, onRemove, accept = "image/jpeg,image/png,image/webp", shape = "square", className }: ImageUploadProps) {
+  const input = useRef<HTMLInputElement>(null);
+  const id = useId();
+  const uploading = status === "uploading";
+  const pick = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) onSelect(file);
+    e.target.value = "";
+  };
+  return (
+    <div className={cx("np-upload", `np-upload--${shape}`, className)} data-status={status}>
+      <p className="np-upload__label" id={`${id}-label`}>
+        {label}
+      </p>
+      <div className="np-upload__frame">
+        {value ? <img className="np-upload__img" src={value} alt={label} /> : <Store className="np-upload__empty" aria-hidden="true" />}
+      </div>
+      <input ref={input} type="file" accept={accept} className="np-sr-only" tabIndex={-1} aria-labelledby={`${id}-label`} onChange={pick} />
+      {uploading ? <Progress label={`Uploading ${label}`} value={progress ?? null} showValue /> : null}
+      {error ? (
+        <p className="np-upload__error" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <div className="np-upload__actions">
+        <Button variant="secondary" disabled={uploading} onClick={() => input.current?.click()}>
+          <ImageIcon aria-hidden="true" />
+          {value ? "Change" : "Choose photo"}
+        </Button>
+        {value && onRemove ? (
+          <IconButton label={`Remove ${label}`} disabled={uploading} onClick={onRemove}>
+            <Trash aria-hidden="true" />
+          </IconButton>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export type LedgerKind = "earning" | "payout" | "fee" | "refund";
+
+export interface LedgerRowProps {
+  kind: LedgerKind;
+  /** For example "Order NP-1042". */
+  title: string;
+  /** Already formatted, for example "9 Dec". */
+  date: string;
+  /** A line under the title, such as "After 10% commission". */
+  note?: string | undefined;
+  /** Always positive. The kind says whether money came in or went out. */
+  amount: number;
+  className?: string | undefined;
+}
+
+const LEDGER_LABEL: Record<LedgerKind, string> = { earning: "Earned", payout: "Paid out", fee: "Fee", refund: "Refunded" };
+
+/** One line of the money list: what happened, when, and the amount with its sign. */
+export function LedgerRow({ kind, title, date, note, amount, className }: LedgerRowProps) {
+  const incoming = kind === "earning";
+  return (
+    <div className={cx("np-ledger", `np-ledger--${kind}`, className)}>
+      <div className="np-ledger__text">
+        <span className="np-ledger__title">{title}</span>
+        <span className="np-ledger__meta">
+          {LEDGER_LABEL[kind]}, {date}
+          {note ? `. ${note}` : ""}
+        </span>
+      </div>
+      <span className="np-ledger__amount">
+        <span className="np-sr-only">{incoming ? "Plus " : "Minus "}</span>
+        <span aria-hidden="true">{incoming ? "+" : "−"}</span>
+        {formatPrice(amount)}
+      </span>
+    </div>
+  );
+}
