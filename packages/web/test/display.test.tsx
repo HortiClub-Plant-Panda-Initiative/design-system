@@ -259,6 +259,37 @@ describe("Skeleton", () => {
   });
 });
 
+describe("Skeleton card and row", () => {
+  it("card shape draws a wide photo block and two lines, hidden from screen readers", async () => {
+    const { container } = render(
+      <div aria-busy="true">
+        <Skeleton shape="card" />
+      </div>,
+    );
+    const card = container.querySelector(".np-skeleton-card");
+    expect(card).toHaveAttribute("aria-hidden", "true");
+    expect(card?.querySelectorAll(".np-skeleton--photo")).toHaveLength(1);
+    expect(card?.querySelectorAll(".np-skeleton--text")).toHaveLength(2);
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("row shape draws a picture and the requested lines", async () => {
+    const { container } = render(
+      <div aria-busy="true">
+        <Skeleton shape="row" lines={3} />
+        <Skeleton shape="row" />
+      </div>,
+    );
+    const rows = container.querySelectorAll(".np-skeleton-row");
+    expect(rows).toHaveLength(2);
+    expect(rows[0]?.querySelectorAll(".np-skeleton--text")).toHaveLength(3);
+    expect(rows[1]?.querySelectorAll(".np-skeleton--text")).toHaveLength(2);
+    expect(rows[0]?.querySelectorAll(".np-skeleton--thumb")).toHaveLength(1);
+    expect(rows[0]).toHaveAttribute("aria-hidden", "true");
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
 describe("Spinner", () => {
   it("announces its label as status", async () => {
     const { container } = render(<Spinner label="Loading plants" />);

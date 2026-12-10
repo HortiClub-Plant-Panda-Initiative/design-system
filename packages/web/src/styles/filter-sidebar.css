@@ -1,0 +1,30 @@
+/* ---- Filter sidebar: sort, rating and open now beside the nursery list ---- */
+.np-filters {
+  display: grid;
+  align-content: start;
+  gap: var(--np-space-5);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-filters__title {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+}
+.np-filters__group {
+  display: grid;
+  gap: var(--np-space-2);
+}
+.np-filters__legend {
+  margin: 0;
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-sm-lh);
+}

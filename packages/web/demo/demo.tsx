@@ -84,7 +84,22 @@ import {
   type SearchSuggestion,
   Select,
   Sidebar,
+  AddOnRow,
+  ReviewCard,
+  StarSpread,
+  CartsDrawer,
+  type NurseryCartSummary,
+  CartPanel,
+  type CartMode,
+  CategoryRow,
+  FilterSidebar,
+  LocationSearch,
+  missingRequiredOptions,
+  OptionGroup,
+  type OptionGroupData,
+  PlantRow,
   Skeleton,
+  TopStrip,
   Sparkline,
   Spinner,
   Stack,
@@ -524,6 +539,17 @@ function Loading() {
           {loaded ? "Show skeleton again" : "Pretend it loaded"}
         </Button>
       </Row>
+      <Row label="Skeleton card: a wide photo and two lines, for a nursery or plant card">
+        <div className="demo-card" aria-busy="true">
+          <Skeleton shape="card" />
+        </div>
+      </Row>
+      <Row label="Skeleton row: a picture and lines, for a list row (two lines by default)">
+        <div className="demo-card" aria-busy="true">
+          <Skeleton shape="row" />
+          <Skeleton shape="row" lines={3} />
+        </div>
+      </Row>
       <Row label="Spinner: small, medium, large">
         <Spinner size="sm" />
         <Spinner />
@@ -855,6 +881,220 @@ function SearchSuggestDemo() {
   );
 }
 
+function LocationSearchDemo() {
+  const [q, setQ] = useState("");
+  const [picked, setPicked] = useState("");
+  const places = [
+    { id: "g1", label: "Gulberg", description: "Lahore" },
+    { id: "g2", label: "Gulshan-e-Ravi", description: "Lahore" },
+    { id: "g3", label: "Gulistan Colony", description: "Faisalabad" },
+  ];
+  const typed = q.trim().toLowerCase();
+  const shown = places.filter((p) => p.label.toLowerCase().includes(typed));
+  return (
+    <>
+      <Row label="Address search: type two letters, for example gu. Arrow keys move, Enter picks, Escape closes. Type zzz to see the no-result look.">
+        <div className="demo-field demo-field--wide">
+          <LocationSearch value={q} onValueChange={setQ} suggestions={shown} onSelect={(s) => setPicked(`${s.label}, ${s.description ?? ""}`)} />
+          {picked ? <p className="demo-note">Chosen: {picked}</p> : null}
+        </div>
+      </Row>
+      <Row label="While suggestions load">
+        <div className="demo-field demo-field--wide">
+          <LocationSearch defaultValue="gul" suggestions={[]} loading onSelect={() => {}} />
+        </div>
+      </Row>
+    </>
+  );
+}
+
+function CategoryRowDemo() {
+  const [c, setC] = useState("indoor");
+  const items = ["All", "Indoor plants", "Outdoor plants", "Flowering", "Pots", "Soil", "Seeds", "Tools", "Gifts"].map((label) => ({ value: label.toLowerCase().split(" ")[0] ?? label, label }));
+  return (
+    <Row label="Category row: round pictures that scroll sideways. The chosen one has a green ring and a bold name. Leaves stand in until real photos are set.">
+      <div className="demo-field demo-field--wide">
+        <CategoryRow label="Categories" items={items} value={c} onValueChange={setC} />
+      </div>
+    </Row>
+  );
+}
+
+function FilterSidebarDemo() {
+  const [sort, setSort] = useState("recommended");
+  const [rating, setRating] = useState(0);
+  const [open, setOpen] = useState(false);
+  return (
+    <Row label="Filter panel for the nursery list: sort, lowest rating, open now. Clear filters appears once a rating or open now is set.">
+      <div className="demo-field">
+        <FilterSidebar
+          sort={{
+            options: [
+              { value: "recommended", label: "Recommended" },
+              { value: "fastest", label: "Fastest delivery" },
+              { value: "rating", label: "Top rated" },
+              { value: "fee", label: "Lowest delivery fee" },
+            ],
+            value: sort,
+            onChange: setSort,
+          }}
+          minRating={{ value: rating, onChange: setRating }}
+          openNow={{ value: open, onChange: setOpen }}
+          onClear={() => {
+            setRating(0);
+            setOpen(false);
+          }}
+        />
+      </div>
+    </Row>
+  );
+}
+
+function PlantRowDemo() {
+  return (
+    <Row label="Plant rows in a nursery list: name, price, badge and a picture with the Add button on it. A sold-out plant is greyed and Add is off.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="3">
+          <PlantRow name="Monstera Deliciosa" description="Large split leaves, bright indirect light." price={2490} badge="Popular" onAdd={() => {}} href="#plant-row" />
+          <PlantRow name="Money plant" description="Easy trailing plant for any shelf." price={500} originalPrice={650} onAdd={() => {}} />
+          <PlantRow name="Snake plant" price={1200} soldOut onAdd={() => {}} />
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
+const demoOptionGroups: OptionGroupData[] = [
+  {
+    id: "pot",
+    title: "Pot",
+    required: true,
+    type: "single",
+    options: [
+      { value: "none", label: "No pot" },
+      { value: "clay", label: "Clay pot", price: 350 },
+      { value: "ceramic", label: "Ceramic pot", price: 900 },
+    ],
+  },
+  {
+    id: "extras",
+    title: "Extras",
+    type: "multiple",
+    options: [
+      { value: "soil", label: "Potting soil", price: 200 },
+      { value: "feed", label: "Plant food", price: 150 },
+    ],
+  },
+];
+
+function OptionGroupDemo() {
+  const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [tried, setTried] = useState(false);
+  const missing = missingRequiredOptions(demoOptionGroups, selected);
+  return (
+    <Row label="Options on a plant. The pot is required: press Add to cart first to see the error, then choose a pot. Extras are optional.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="3">
+          {demoOptionGroups.map((g) => (
+            <OptionGroup key={g.id} group={g} value={selected[g.id] ?? []} onChange={(v) => setSelected({ ...selected, [g.id]: v })} error={tried && missing.includes(g.id) ? "Choose a pot to continue." : undefined} />
+          ))}
+          <Button onClick={() => setTried(true)} {...(missing.length > 0 ? { "aria-disabled": true } : {})}>
+            Add to cart
+          </Button>
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
+function CartPanelDemo() {
+  const [mode, setMode] = useState<CartMode>("delivery");
+  const [lines, setLines] = useState([
+    { id: "a", name: "Monstera Deliciosa", variant: "8 in", unitPrice: 2490, quantity: 1 },
+    { id: "b", name: "Money plant", variant: "6 in", unitPrice: 650, quantity: 2 },
+  ]);
+  return (
+    <Row label="Cart panel for one nursery: lines, subtotal and the Delivery or Pick-up tabs. Remove both lines to see the empty look.">
+      <div className="demo-field demo-field--wide">
+        <CartPanel
+          title="Green Corner Nursery"
+          lines={lines}
+          mode={mode}
+          onModeChange={setMode}
+          onQuantityChange={(id, q) => setLines(lines.map((l) => (l.id === id ? { ...l, quantity: q } : l)))}
+          onRemove={(id) => setLines(lines.filter((l) => l.id !== id))}
+        >
+          <Button block>Go to checkout</Button>
+        </CartPanel>
+      </div>
+    </Row>
+  );
+}
+
+function AddOnRowDemo() {
+  const [added, setAdded] = useState<string[]>([]);
+  const items = [
+    { id: "soil", name: "Potting soil", price: 200 },
+    { id: "feed", name: "Plant food", price: 150 },
+    { id: "pot", name: "Clay pot", price: 350 },
+  ];
+  return (
+    <Row label="Popular with your order: one tap adds the item and turns the key into a tick.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="3">
+          {items.map((i) => (
+            <AddOnRow key={i.id} name={i.name} price={i.price} added={added.includes(i.id)} onAdd={() => setAdded([...added, i.id])} />
+          ))}
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
+function CartsDrawerDemo() {
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"full" | "empty" | "loading">("full");
+  const carts: NurseryCartSummary[] =
+    mode === "full"
+      ? [
+          { id: "c1", nursery: "Green Corner Nursery", items: [{ id: "a", name: "Monstera Deliciosa", variant: "8 in", quantity: 1, unitPrice: 2490 }, { id: "b", name: "Money plant", quantity: 2, unitPrice: 650 }] },
+          { id: "c2", nursery: "Shalimar Plant House", items: [{ id: "c", name: "Snake plant", quantity: 1, unitPrice: 1200 }] },
+        ]
+      : [];
+  return (
+    <Row label="All baskets: one block per nursery, each with its own Check out. Open it with the three looks.">
+      {(["full", "empty", "loading"] as const).map((m) => (
+        <Button
+          key={m}
+          variant="secondary"
+          onClick={() => {
+            setMode(m);
+            setOpen(true);
+          }}
+        >
+          {m === "full" ? "Two baskets" : m === "empty" ? "Empty" : "Loading"}
+        </Button>
+      ))}
+      <CartsDrawer open={open} onOpenChange={setOpen} carts={carts} loading={mode === "loading"} onCheckout={() => setOpen(false)} />
+    </Row>
+  );
+}
+
+function ReviewsDemo() {
+  return (
+    <Row label="Star spread and review cards. The bars show how many reviews gave each star.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="4">
+          <StarSpread counts={{ 5: 60, 4: 25, 3: 10, 2: 3, 1: 2 }} />
+          <ReviewCard name="Ayesha K." rating={4} date="2026-11-28" text="The monstera arrived healthy and well packed. One leaf was bent in the box." />
+          <ReviewCard name="Bilal" rating={5} date="2026-11-01" />
+          <StarSpread counts={{ 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }} />
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -878,6 +1118,9 @@ function NurseryCards() {
       <div className="demo-grid-wrap">
         <Grid cols={1} colsMd={2} colsLg={3} gap="4">
           <NurseryCard name="Green Corner Nursery" href="#nursery-cards" area="Gulberg" distanceKm={2.4} etaMinutes={35} rating={4.6} reviewCount={120} />
+          <NurseryCard name="Lahore Green House" href="#nursery-cards" area="DHA Phase 5" distanceKm={3.2} etaMinutes={40} rating={4.8} reviewCount={212} deliveryFee={250} freeDeliveryOver={3000} categories={["Indoor plants", "Pots", "Soil"]} badges={["Top rated"]} />
+          <NurseryCard name="Shalimar Plant House" area="Madina Town" distanceKm={6.1} etaMinutes={55} rating={4.1} reviewCount={38} deliveryFee={250} categories={["Outdoor plants"]} closed />
+          <Skeleton shape="card" />
           <NurseryCard name="Shalimar Plant House" href="#nursery-cards" area="Madina Town" distanceKm={6.1} etaMinutes={55} rating={4.1} reviewCount={38} closed />
           <NurseryCard name="Bagh-e-Jinnah Garden Shop" href="#nursery-cards" area="Civil Lines" distanceKm={3.8} etaMinutes={45} />
           <NurseryCard name="A nursery with only its item count known" href="#nursery-cards" itemCount={5} />
@@ -1104,6 +1347,13 @@ function HeaderDemo() {
   return (
     <Row label="Header (35B plus the city button of F2A): logo, city, search and cart on top, categories underneath. Below 768 px the search drops to its own row. On a real page it slides away when you scroll down and returns when you scroll up (27B); here it is pinned open.">
       <div className="demo-frame">
+        <TopStrip
+          links={[
+            { label: "Nursery Panda", href: "#header", current: true },
+            { label: "Sell with us", href: "#header" },
+            { label: "Become a rider", href: "#header" },
+          ]}
+        />
         <Header
           hideOnScroll={false}
           logo={<DemoLogo />}
@@ -1621,6 +1871,33 @@ function Demo() {
       </Block>
       <Block id="search-suggest" title="Search suggestions" note="The search bar can list matching plants and nurseries while the person types. It is a combobox for screen readers: the active row is announced and the count is read out. Without the suggestions prop it stays the plain search field.">
         <SearchSuggestDemo />
+      </Block>
+      <Block id="location-search" title="Address search" note="The delivery address box. Suggestions come from the server as the person types, and a place is chosen with the keyboard or a tap. If nothing matches, it points to the map pin.">
+        <LocationSearchDemo />
+      </Block>
+      <Block id="category-row" title="Category row" note="The row of round category pictures under the header on the home page. One category is always chosen. It scrolls sideways by swipe, with the scrollbar hidden.">
+        <CategoryRowDemo />
+      </Block>
+      <Block id="filter-sidebar" title="Filter sidebar" note="The panel beside the nursery list on wide screens. Each control reports its own change, so the page decides how to reload the list.">
+        <FilterSidebarDemo />
+      </Block>
+      <Block id="plant-row" title="Plant row" note="One line of a nursery's plant list. The Add button sits on the picture corner and is a full 44 px target.">
+        <PlantRowDemo />
+      </Block>
+      <Block id="option-group" title="Option choice" note="A required choice such as the pot blocks Add to cart until one is chosen, and the error says what to do. Each option shows the price it adds.">
+        <OptionGroupDemo />
+      </Block>
+      <Block id="cart-panel" title="Cart panel" note="The basket for one nursery. Delivery and Pick-up are tabs, the subtotal sits under the lines, and the checkout button goes in as the content.">
+        <CartPanelDemo />
+      </Block>
+      <Block id="add-on-row" title="Add-on row" note="The small rows under the cart lines, headed Popular with your order.">
+        <AddOnRowDemo />
+      </Block>
+      <Block id="carts-drawer" title="All-carts drawer" note="Opens from the cart button in the header. A nursery's plants check out on their own, so each basket has its own button.">
+        <CartsDrawerDemo />
+      </Block>
+      <Block id="reviews" title="Review card and star spread" note="A review shows who wrote it, the stars, the day and the text. The spread shows the average and one bar per star.">
+        <ReviewsDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />

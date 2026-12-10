@@ -1,8 +1,9 @@
-import { Check, Clock, Leaf, MapPin, Package, Sprout, Store, Trash } from "lucide-react";
+import { Bike, Check, Clock, Leaf, MapPin, Package, Sprout, Store, Trash } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, IconButton } from "./button.js";
 import { ChipGroup, ChipGroupItem } from "./chip.js";
 import { cx } from "./cx.js";
+import { formatPrice } from "@nurserypanda/tokens/format";
 import { discountPercent, Price } from "./price.js";
 import { Rating } from "./rating.js";
 import { QuantityStepper } from "./stepper.js";
@@ -200,16 +201,31 @@ export interface NurseryCardProps {
   reviewCount?: number | undefined;
   closed?: boolean | undefined;
   closedLabel?: string | undefined;
+  /** Delivery fee to the chosen address. 0 shows "Free delivery". Leave out while no address is chosen. */
+  deliveryFee?: number | undefined;
+  /** Order total above which delivery is free. */
+  freeDeliveryOver?: number | undefined;
+  /** What the nursery sells, shown as one line. */
+  categories?: string[] | undefined;
+  /** Small labels on the photo, for example "New" or "Top rated". */
+  badges?: string[] | undefined;
   className?: string | undefined;
 }
 
 /** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and item count are known. */
-export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
+export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", deliveryFee, freeDeliveryOver, categories, badges, className }: NurseryCardProps) {
   const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || itemCount !== undefined;
   return (
     <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
       <Photo src={image} alt={imageAlt} fallback={<Store aria-hidden="true" />} ratio="wide" priority={priority}>
         {closed ? <span className="np-nursery-card__closed">{closedLabel}</span> : null}
+        {badges && badges.length > 0 ? (
+          <ul className="np-nursery-card__badges">
+            {badges.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        ) : null}
       </Photo>
       <div className="np-card__body">
         <div className="np-nursery-card__head">
@@ -247,6 +263,14 @@ export function NurseryCard({ name, href, image, imageAlt, priority, area, dista
             ) : null}
           </ul>
         ) : null}
+        {deliveryFee !== undefined ? (
+          <p className="np-nursery-card__delivery">
+            <Bike aria-hidden="true" />
+            <span>{deliveryFee === 0 ? "Free delivery" : `${formatPrice(deliveryFee)} delivery`}</span>
+            {freeDeliveryOver !== undefined && deliveryFee > 0 ? <span>Free over {formatPrice(freeDeliveryOver)}</span> : null}
+          </p>
+        ) : null}
+        {categories && categories.length > 0 ? <p className="np-nursery-card__categories">{categories.join(" \u00b7 ")}</p> : null}
       </div>
     </article>
   );

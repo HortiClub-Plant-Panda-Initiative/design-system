@@ -104,6 +104,49 @@
   }
 }
 
+/* add-on-row.css */
+/* ---- Add-on row: a small "Popular with your order" line with a one-tap add ---- */
+.np-add-on-row {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  color: var(--np-fg);
+}
+.np-add-on-row__picture {
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface-2);
+}
+.np-add-on-row__picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-add-on-row__picture > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-add-on-row__text {
+  display: grid;
+  flex: 1;
+  gap: var(--np-space-0_5);
+  min-width: 0;
+}
+.np-add-on-row__name {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-lh);
+}
+
 /* avatar.css */
 /* ---- Avatar ---- */
 .np-avatar {
@@ -739,6 +782,59 @@
   font-weight: var(--np-text-label-sm-weight);
   line-height: var(--np-text-label-sm-lh);
 }
+.np-nursery-card__delivery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--np-space-1) var(--np-space-2);
+  margin: 0;
+  color: var(--np-fg);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-nursery-card__delivery > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+.np-nursery-card__delivery > span + span {
+  color: var(--np-fg-muted);
+}
+.np-nursery-card__categories {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-nursery-card__badges {
+  position: absolute;
+  top: var(--np-space-3);
+  right: var(--np-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--np-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-nursery-card__badges > li {
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-action);
+  color: var(--np-on-action);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-nursery-card--closed .np-nursery-card__delivery {
+  color: var(--np-fg-muted);
+}
 .np-nursery-card--closed .np-photo__img {
   filter: grayscale(1);
 }
@@ -1024,6 +1120,198 @@
 .np-timeline--bar .np-timeline__label {
   font-size: var(--np-text-small-size);
   line-height: var(--np-text-small-lh);
+}
+
+/* cart-panel.css */
+/* ---- Cart panel: one nursery's basket with Delivery and Pick-up tabs ---- */
+.np-cart-panel {
+  display: grid;
+  gap: var(--np-space-4);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-cart-panel__title {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+}
+.np-cart-panel__lines {
+  display: grid;
+  gap: var(--np-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-cart-panel__subtotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+  padding-top: var(--np-space-4);
+  margin-top: var(--np-space-4);
+  border-top: var(--np-border-sticker) solid var(--np-border);
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+}
+.np-cart-panel__subtotal + * {
+  margin-top: var(--np-space-4);
+}
+
+/* carts-drawer.css */
+/* ---- Carts drawer: one block per nursery, each with its own checkout ---- */
+.np-carts-drawer {
+  display: grid;
+  gap: var(--np-space-4);
+}
+.np-carts-drawer__block {
+  display: grid;
+  gap: var(--np-space-3);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-carts-drawer__head {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+}
+.np-carts-drawer__logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--np-size-avatar);
+  height: var(--np-size-avatar);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface-2);
+}
+.np-carts-drawer__logo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-carts-drawer__logo > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+.np-carts-drawer__nursery {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-lh);
+}
+.np-carts-drawer__items {
+  display: grid;
+  gap: var(--np-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-carts-drawer__variant {
+  color: var(--np-fg-muted);
+}
+.np-carts-drawer__subtotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+  padding-top: var(--np-space-3);
+  border-top: var(--np-border-sticker) solid var(--np-border);
+  font-weight: var(--np-weight-bold);
+}
+
+/* category-row.css */
+/* ---- Category row: round pictures over names, one row that scrolls sideways ---- */
+.np-category-row {
+  display: flex;
+  gap: var(--np-space-4);
+  overflow-x: auto;
+  padding: var(--np-border-ring-offset) var(--np-border-ring);
+  margin: calc(var(--np-border-ring-offset) * -1) calc(var(--np-border-ring) * -1);
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.np-category-row::-webkit-scrollbar {
+  display: none;
+}
+.np-category-row__item {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: var(--np-space-2);
+  width: var(--np-size-avatar-lg);
+  min-width: calc(var(--np-size-avatar-lg) + var(--np-space-4));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--np-fg-muted);
+  font: inherit;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.np-category-row__picture {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface-2);
+  color: var(--np-fg);
+}
+.np-category-row__picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-category-row__picture > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-category-row__label {
+  max-width: 100%;
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+  text-align: center;
+}
+@media (hover: hover) {
+  .np-category-row__item:hover .np-category-row__picture {
+    background: var(--np-tint);
+  }
+}
+/* The chosen item: a filled ring and bolder, darker name, so colour is not the only cue. */
+.np-category-row__item[data-state="on"] {
+  color: var(--np-fg);
+}
+.np-category-row__item[data-state="on"] .np-category-row__picture {
+  border-color: var(--np-action);
+  box-shadow: 0 0 0 var(--np-border-sticker) var(--np-action);
+}
+.np-category-row__item[data-state="on"] .np-category-row__label {
+  font-weight: var(--np-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: var(--np-space-1);
 }
 
 /* charts.css */
@@ -2412,6 +2700,38 @@
   font-size: var(--np-text-small-size);
 }
 
+/* filter-sidebar.css */
+/* ---- Filter sidebar: sort, rating and open now beside the nursery list ---- */
+.np-filters {
+  display: grid;
+  align-content: start;
+  gap: var(--np-space-5);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-filters__title {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+}
+.np-filters__group {
+  display: grid;
+  gap: var(--np-space-2);
+}
+.np-filters__legend {
+  margin: 0;
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-sm-lh);
+}
+
 /* gallery.css */
 /* ---- Gallery: one large photo, small ones to choose from ---- */
 .np-gallery {
@@ -2679,6 +2999,28 @@
 .np-skeleton--circle.np-skeleton--lg {
   width: var(--np-size-avatar-lg);
   height: var(--np-size-avatar-lg);
+}
+.np-skeleton-card {
+  display: grid;
+  gap: var(--np-space-3);
+  width: 100%;
+}
+.np-skeleton--photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--np-radius-card);
+}
+.np-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  width: 100%;
+}
+.np-skeleton--thumb {
+  flex: none;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border-radius: var(--np-radius-card);
 }
 @keyframes np-shimmer {
   from {
@@ -3160,6 +3502,80 @@
   }
 }
 
+/* option-group.css */
+/* ---- Option group: a choice on a plant, with the price each option adds ---- */
+.np-option-group {
+  display: grid;
+  gap: var(--np-space-3);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-option-group--invalid {
+  border-color: var(--np-danger);
+}
+.np-option-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+}
+.np-option-group__title {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-lh);
+}
+.np-option-group__tag {
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-option-group__tag--required {
+  background: var(--np-tint);
+  color: var(--np-fg);
+  font-weight: var(--np-weight-bold);
+}
+.np-option-group__checks {
+  display: grid;
+  gap: var(--np-space-2);
+}
+.np-option-group .np-choice__label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--np-space-1) var(--np-space-3);
+}
+.np-option-group__price {
+  color: var(--np-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.np-option-group__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--np-space-2);
+  margin: 0;
+  color: var(--np-danger);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-option-group__error > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  margin-top: var(--np-space-0_5);
+}
+
 /* overlay.css */
 /* ---- Shared: scrim behind dialogs and drawers ---- */
 .np-overlay {
@@ -3463,6 +3879,111 @@
   }
 }
 
+/* plant-row.css */
+/* ---- Plant row: name, price and badge on the left, picture with the Add button on the right ---- */
+.np-plant-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--np-space-4);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-plant-row__text {
+  display: grid;
+  flex: 1;
+  gap: var(--np-space-1);
+  min-width: 0;
+}
+.np-plant-row__badge {
+  justify-self: start;
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-action);
+  color: var(--np-on-action);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-plant-row__name {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-body-lh);
+}
+.np-plant-row__name > a {
+  color: inherit;
+  text-decoration: none;
+}
+.np-plant-row__name > a:hover {
+  text-decoration: underline;
+}
+.np-plant-row__description {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-plant-row__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--np-space-1) var(--np-space-3);
+}
+.np-plant-row__sold-out {
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+}
+.np-plant-row__media {
+  position: relative;
+  flex: none;
+  width: calc(var(--np-size-avatar-lg) * 2);
+}
+.np-plant-row__picture {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface-2);
+}
+.np-plant-row__picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-plant-row__picture > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-plant-row__add {
+  position: absolute;
+  right: calc(var(--np-space-2) * -1);
+  bottom: calc(var(--np-space-2) * -1);
+}
+.np-plant-row--sold-out .np-plant-row__picture {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.np-plant-row--sold-out .np-plant-row__name,
+.np-plant-row--sold-out .np-price {
+  color: var(--np-fg-muted);
+}
+
 /* rating.css */
 /* ---- Rating: five leaves, then the number (decision 31C) ---- */
 .np-rating {
@@ -3549,6 +4070,103 @@
 .np-rating-input__item:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* reviews.css */
+/* ---- Review card and star spread ---- */
+.np-review {
+  display: grid;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--np-space-1) var(--np-space-3);
+}
+.np-review__name {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-lh);
+}
+.np-review__date {
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-review__text {
+  margin: 0;
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+.np-star-spread {
+  display: grid;
+  gap: var(--np-space-4);
+  color: var(--np-fg);
+}
+.np-star-spread--empty {
+  margin: 0;
+  color: var(--np-fg-muted);
+}
+.np-star-spread__summary {
+  display: grid;
+  gap: var(--np-space-1);
+  justify-items: start;
+}
+.np-star-spread__total {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-star-spread__bars {
+  display: grid;
+  gap: var(--np-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-star-spread__row {
+  display: grid;
+  grid-template-columns: calc(var(--np-size-control) * 1.5) minmax(0, 1fr) var(--np-size-control);
+  align-items: center;
+  gap: var(--np-space-3);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-star-spread__track {
+  display: block;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface-2);
+}
+.np-star-spread__bar {
+  display: block;
+  height: 100%;
+  background: var(--np-action);
+}
+.np-star-spread__label {
+  white-space: nowrap;
+}
+.np-star-spread__count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* sections.css */
@@ -3700,6 +4318,40 @@
   .np-header {
     transition: none;
   }
+}
+
+/* ---- Top strip: links to the other Nursery Panda sites ---- */
+.np-topstrip {
+  border-bottom: var(--np-border-sticker) solid var(--np-border);
+  background: var(--np-surface-2);
+  color: var(--np-fg);
+}
+.np-topstrip__list {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-4);
+  box-sizing: border-box;
+  max-width: var(--np-layout-page-max);
+  margin: 0 auto;
+  padding: var(--np-space-1) var(--np-space-4);
+  list-style: none;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.np-topstrip__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--np-size-control-small);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  color: inherit;
+  text-decoration: none;
+}
+.np-topstrip__link:hover {
+  text-decoration: underline;
+}
+.np-topstrip__link[aria-current="page"] {
+  font-weight: var(--np-weight-bold);
 }
 
 /* ---- Footer ---- */
