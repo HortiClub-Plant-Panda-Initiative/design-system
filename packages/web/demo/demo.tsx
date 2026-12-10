@@ -84,6 +84,8 @@ import {
   type SearchSuggestion,
   Select,
   Sidebar,
+  CartPanel,
+  type CartMode,
   CategoryRow,
   FilterSidebar,
   LocationSearch,
@@ -1000,6 +1002,30 @@ function OptionGroupDemo() {
   );
 }
 
+function CartPanelDemo() {
+  const [mode, setMode] = useState<CartMode>("delivery");
+  const [lines, setLines] = useState([
+    { id: "a", name: "Monstera Deliciosa", variant: "8 in", unitPrice: 2490, quantity: 1 },
+    { id: "b", name: "Money plant", variant: "6 in", unitPrice: 650, quantity: 2 },
+  ]);
+  return (
+    <Row label="Cart panel for one nursery: lines, subtotal and the Delivery or Pick-up tabs. Remove both lines to see the empty look.">
+      <div className="demo-field demo-field--wide">
+        <CartPanel
+          title="Green Corner Nursery"
+          lines={lines}
+          mode={mode}
+          onModeChange={setMode}
+          onQuantityChange={(id, q) => setLines(lines.map((l) => (l.id === id ? { ...l, quantity: q } : l)))}
+          onRemove={(id) => setLines(lines.filter((l) => l.id !== id))}
+        >
+          <Button block>Go to checkout</Button>
+        </CartPanel>
+      </div>
+    </Row>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -1791,6 +1817,9 @@ function Demo() {
       </Block>
       <Block id="option-group" title="Option choice" note="A required choice such as the pot blocks Add to cart until one is chosen, and the error says what to do. Each option shows the price it adds.">
         <OptionGroupDemo />
+      </Block>
+      <Block id="cart-panel" title="Cart panel" note="The basket for one nursery. Delivery and Pick-up are tabs, the subtotal sits under the lines, and the checkout button goes in as the content.">
+        <CartPanelDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />
