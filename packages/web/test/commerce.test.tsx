@@ -337,3 +337,23 @@ describe("OrderTimeline", () => {
     }
   });
 });
+
+describe("card photos and page speed", () => {
+  const photo = (container: HTMLElement) => container.querySelector("img.np-photo__img");
+
+  it("loads a card photo lazily unless the card says it is at the top of the page", () => {
+    const { container } = render(<NurseryCard name="Green Corner Nursery" image="/n.jpg" />);
+    expect(photo(container)).toHaveAttribute("loading", "lazy");
+    expect(photo(container)).not.toHaveAttribute("fetchpriority");
+  });
+
+  it("loads the photo of a priority card at once and first", () => {
+    const nursery = render(<NurseryCard name="Green Corner Nursery" image="/n.jpg" priority />);
+    expect(photo(nursery.container)).toHaveAttribute("loading", "eager");
+    expect(photo(nursery.container)).toHaveAttribute("fetchpriority", "high");
+    const plant = render(<PlantCard name="Money plant" image="/p.jpg" variants={[{ value: "a", label: "6 in", price: 500 }]} onAdd={() => {}} priority />);
+    expect(photo(plant.container)).toHaveAttribute("fetchpriority", "high");
+    const category = render(<CategoryCard name="Indoor plants" image="/c.jpg" priority />);
+    expect(photo(category.container)).toHaveAttribute("loading", "eager");
+  });
+});

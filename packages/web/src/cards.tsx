@@ -14,14 +14,20 @@ interface PhotoProps {
   alt?: string | undefined;
   fallback: ReactNode;
   ratio: "square" | "wide";
+  /** The photo is near the top of the page and may be the largest thing on screen: load it at once, before other images. */
+  priority?: boolean | undefined;
   children?: ReactNode;
 }
 
 /** The photo area of a card. With no photo it shows a tinted block and an icon. */
-function Photo({ src, alt = "", fallback, ratio, children }: PhotoProps) {
+function Photo({ src, alt = "", fallback, ratio, priority = false, children }: PhotoProps) {
   return (
     <div className={cx("np-photo", `np-photo--${ratio}`)}>
-      {src ? <img className="np-photo__img" src={src} alt={alt} loading="lazy" /> : <span className="np-photo__empty">{fallback}</span>}
+      {src ? (
+        <img className="np-photo__img" src={src} alt={alt} {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : { loading: "lazy" as const })} />
+      ) : (
+        <span className="np-photo__empty">{fallback}</span>
+      )}
       {children}
     </div>
   );
@@ -44,6 +50,8 @@ export interface PlantCardProps {
   href?: string | undefined;
   image?: string | undefined;
   imageAlt?: string | undefined;
+  /** Set on the first card or two of a page, when the photo is in view without scrolling: it then loads at once instead of lazily. */
+  priority?: boolean | undefined;
   /** The nursery that sells it, shown under the name. An order holds plants from one nursery only, so the person must see whose plant this is. */
   nursery?: string | undefined;
   /** Care facts such as "Pet friendly". */
@@ -65,7 +73,7 @@ export interface PlantCardProps {
 const ADDED_MS = 2000;
 
 /** The plant card with the size picker built in (decision 30D): photo, discount, care tags, price, sizes, Add to cart. */
-export function PlantCard({ name, href, image, imageAlt, nursery, tags, variants, defaultVariant, onVariantChange, onAdd, labels, className }: PlantCardProps) {
+export function PlantCard({ name, href, image, imageAlt, priority, nursery, tags, variants, defaultVariant, onVariantChange, onAdd, labels, className }: PlantCardProps) {
   const first = variants.find((v) => !v.outOfStock) ?? variants[0];
   const [chosen, setChosen] = useState(defaultVariant ?? first?.value ?? "");
   const [added, setAdded] = useState(false);
@@ -110,7 +118,7 @@ export function PlantCard({ name, href, image, imageAlt, nursery, tags, variants
 
   return (
     <article className={cx("np-card", "np-plant-card", href && "np-card--interactive", className)}>
-      <Photo src={image} alt={imageAlt} fallback={<Leaf aria-hidden="true" />} ratio="square">
+      <Photo src={image} alt={imageAlt} fallback={<Leaf aria-hidden="true" />} ratio="square" priority={priority}>
         {off > 0 ? <span className="np-plant-card__off">{off}% off</span> : null}
       </Photo>
       <div className="np-card__body">
@@ -180,6 +188,8 @@ export interface NurseryCardProps {
   href?: string | undefined;
   image?: string | undefined;
   imageAlt?: string | undefined;
+  /** Set on the first card or two of a page, when the photo is in view without scrolling: it then loads at once instead of lazily. */
+  priority?: boolean | undefined;
   /** Neighbourhood, never a full address. Leave out whatever the nursery has no real figure for. */
   area?: string | undefined;
   distanceKm?: number | undefined;
@@ -194,11 +204,11 @@ export interface NurseryCardProps {
 }
 
 /** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and item count are known. */
-export function NurseryCard({ name, href, image, imageAlt, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
+export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", className }: NurseryCardProps) {
   const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || itemCount !== undefined;
   return (
     <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
-      <Photo src={image} alt={imageAlt} fallback={<Store aria-hidden="true" />} ratio="wide">
+      <Photo src={image} alt={imageAlt} fallback={<Store aria-hidden="true" />} ratio="wide" priority={priority}>
         {closed ? <span className="np-nursery-card__closed">{closedLabel}</span> : null}
       </Photo>
       <div className="np-card__body">
@@ -247,16 +257,18 @@ export interface CategoryCardProps {
   href?: string | undefined;
   image?: string | undefined;
   imageAlt?: string | undefined;
+  /** Set on the first cards of a page, when the photo is in view without scrolling: it then loads at once instead of lazily. */
+  priority?: boolean | undefined;
   /** How many plants and products are in the category. */
   itemCount?: number | undefined;
   className?: string | undefined;
 }
 
 /** A category to browse: a cover photo, the name and how many items it holds. The photo is a tinted block with a sprout until the category has one. */
-export function CategoryCard({ name, href, image, imageAlt, itemCount, className }: CategoryCardProps) {
+export function CategoryCard({ name, href, image, imageAlt, priority, itemCount, className }: CategoryCardProps) {
   return (
     <article className={cx("np-card", "np-category-card", href && "np-card--interactive", className)}>
-      <Photo src={image} alt={imageAlt} fallback={<Sprout aria-hidden="true" />} ratio="wide" />
+      <Photo src={image} alt={imageAlt} fallback={<Sprout aria-hidden="true" />} ratio="wide" priority={priority} />
       <div className="np-card__body">
         <h3 className="np-card__title">
           {href ? (
