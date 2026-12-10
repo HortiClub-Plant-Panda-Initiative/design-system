@@ -77,3 +77,5 @@ export { AddressPicker, MapFrame, MapMarker, MapPlot } from "./map.js";
 export type { AddressPickerProps, MapFrameProps, MapMarkerProps, MapPlotProps, MarkerKind, PlotPoint } from "./map.js";
 export { BarChart, LineChart, Sparkline, niceTicks } from "./charts.js";
 export type { BarChartProps, ChartSeries, LineChartProps, SparklineProps } from "./charts.js";
+export { LocationSearch } from "./location-search.js";
+export type { LocationSearchProps, LocationSuggestion } from "./location-search.js";

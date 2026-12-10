@@ -84,6 +84,7 @@ import {
   type SearchSuggestion,
   Select,
   Sidebar,
+  LocationSearch,
   Skeleton,
   TopStrip,
   Sparkline,
@@ -867,6 +868,33 @@ function SearchSuggestDemo() {
   );
 }
 
+function LocationSearchDemo() {
+  const [q, setQ] = useState("");
+  const [picked, setPicked] = useState("");
+  const places = [
+    { id: "g1", label: "Gulberg", description: "Lahore" },
+    { id: "g2", label: "Gulshan-e-Ravi", description: "Lahore" },
+    { id: "g3", label: "Gulistan Colony", description: "Faisalabad" },
+  ];
+  const typed = q.trim().toLowerCase();
+  const shown = places.filter((p) => p.label.toLowerCase().includes(typed));
+  return (
+    <>
+      <Row label="Address search: type two letters, for example gu. Arrow keys move, Enter picks, Escape closes. Type zzz to see the no-result look.">
+        <div className="demo-field demo-field--wide">
+          <LocationSearch value={q} onValueChange={setQ} suggestions={shown} onSelect={(s) => setPicked(`${s.label}, ${s.description ?? ""}`)} />
+          {picked ? <p className="demo-note">Chosen: {picked}</p> : null}
+        </div>
+      </Row>
+      <Row label="While suggestions load">
+        <div className="demo-field demo-field--wide">
+          <LocationSearch defaultValue="gul" suggestions={[]} loading onSelect={() => {}} />
+        </div>
+      </Row>
+    </>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -1640,6 +1668,9 @@ function Demo() {
       </Block>
       <Block id="search-suggest" title="Search suggestions" note="The search bar can list matching plants and nurseries while the person types. It is a combobox for screen readers: the active row is announced and the count is read out. Without the suggestions prop it stays the plain search field.">
         <SearchSuggestDemo />
+      </Block>
+      <Block id="location-search" title="Address search" note="The delivery address box. Suggestions come from the server as the person types, and a place is chosen with the keyboard or a tap. If nothing matches, it points to the map pin.">
+        <LocationSearchDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />
