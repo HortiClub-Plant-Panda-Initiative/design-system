@@ -1,0 +1,92 @@
+/* ---- Review card and star spread ---- */
+.np-review {
+  display: grid;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--np-space-1) var(--np-space-3);
+}
+.np-review__name {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-lh);
+}
+.np-review__date {
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-review__text {
+  margin: 0;
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+.np-star-spread {
+  display: grid;
+  gap: var(--np-space-4);
+  color: var(--np-fg);
+}
+.np-star-spread--empty {
+  margin: 0;
+  color: var(--np-fg-muted);
+}
+.np-star-spread__summary {
+  display: grid;
+  gap: var(--np-space-1);
+  justify-items: start;
+}
+.np-star-spread__total {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-star-spread__bars {
+  display: grid;
+  gap: var(--np-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-star-spread__row {
+  display: grid;
+  grid-template-columns: var(--np-size-control) minmax(0, 1fr) var(--np-size-control-small);
+  align-items: center;
+  gap: var(--np-space-3);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-star-spread__track {
+  display: block;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-surface-2);
+}
+.np-star-spread__bar {
+  display: block;
+  height: 100%;
+  background: var(--np-action);
+}
+.np-star-spread__count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

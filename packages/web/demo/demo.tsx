@@ -84,6 +84,11 @@ import {
   type SearchSuggestion,
   Select,
   Sidebar,
+  AddOnRow,
+  ReviewCard,
+  StarSpread,
+  CartsDrawer,
+  type NurseryCartSummary,
   CartPanel,
   type CartMode,
   CategoryRow,
@@ -1026,6 +1031,70 @@ function CartPanelDemo() {
   );
 }
 
+function AddOnRowDemo() {
+  const [added, setAdded] = useState<string[]>([]);
+  const items = [
+    { id: "soil", name: "Potting soil", price: 200 },
+    { id: "feed", name: "Plant food", price: 150 },
+    { id: "pot", name: "Clay pot", price: 350 },
+  ];
+  return (
+    <Row label="Popular with your order: one tap adds the item and turns the key into a tick.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="3">
+          {items.map((i) => (
+            <AddOnRow key={i.id} name={i.name} price={i.price} added={added.includes(i.id)} onAdd={() => setAdded([...added, i.id])} />
+          ))}
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
+function CartsDrawerDemo() {
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"full" | "empty" | "loading">("full");
+  const carts: NurseryCartSummary[] =
+    mode === "full"
+      ? [
+          { id: "c1", nursery: "Green Corner Nursery", items: [{ id: "a", name: "Monstera Deliciosa", variant: "8 in", quantity: 1, unitPrice: 2490 }, { id: "b", name: "Money plant", quantity: 2, unitPrice: 650 }] },
+          { id: "c2", nursery: "Shalimar Plant House", items: [{ id: "c", name: "Snake plant", quantity: 1, unitPrice: 1200 }] },
+        ]
+      : [];
+  return (
+    <Row label="All baskets: one block per nursery, each with its own Check out. Open it with the three looks.">
+      {(["full", "empty", "loading"] as const).map((m) => (
+        <Button
+          key={m}
+          variant="secondary"
+          onClick={() => {
+            setMode(m);
+            setOpen(true);
+          }}
+        >
+          {m === "full" ? "Two baskets" : m === "empty" ? "Empty" : "Loading"}
+        </Button>
+      ))}
+      <CartsDrawer open={open} onOpenChange={setOpen} carts={carts} loading={mode === "loading"} onCheckout={() => setOpen(false)} />
+    </Row>
+  );
+}
+
+function ReviewsDemo() {
+  return (
+    <Row label="Star spread and review cards. The bars show how many reviews gave each star.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="4">
+          <StarSpread counts={{ 5: 60, 4: 25, 3: 10, 2: 3, 1: 2 }} />
+          <ReviewCard name="Ayesha K." rating={4} date="2026-11-28" text="The monstera arrived healthy and well packed. One leaf was bent in the box." />
+          <ReviewCard name="Bilal" rating={5} date="2026-11-01" />
+          <StarSpread counts={{ 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }} />
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -1820,6 +1889,15 @@ function Demo() {
       </Block>
       <Block id="cart-panel" title="Cart panel" note="The basket for one nursery. Delivery and Pick-up are tabs, the subtotal sits under the lines, and the checkout button goes in as the content.">
         <CartPanelDemo />
+      </Block>
+      <Block id="add-on-row" title="Add-on row" note="The small rows under the cart lines, headed Popular with your order.">
+        <AddOnRowDemo />
+      </Block>
+      <Block id="carts-drawer" title="All-carts drawer" note="Opens from the cart button in the header. A nursery's plants check out on their own, so each basket has its own button.">
+        <CartsDrawerDemo />
+      </Block>
+      <Block id="reviews" title="Review card and star spread" note="A review shows who wrote it, the stars, the day and the text. The spread shows the average and one bar per star.">
+        <ReviewsDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />
