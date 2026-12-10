@@ -53,3 +53,22 @@ describe("CartPanel empty look", () => {
     expect(await a11yProblems(container)).toEqual([]);
   });
 });
+
+describe("CartPanel with one way to get the order", () => {
+  it("shows no tabs when only delivery is on offer", () => {
+    render(
+      <CartPanel
+        title="PlantMart"
+        modes={["delivery"]}
+        mode="delivery"
+        onModeChange={() => {}}
+        onQuantityChange={() => {}}
+        onRemove={() => {}}
+        lines={[{ id: "1", name: "Pothos", unitPrice: 1000, quantity: 2 }]}
+      />,
+    );
+    expect(screen.queryByRole("tab")).toBeNull();
+    expect(screen.getByText("Pothos")).toBeTruthy();
+    expect(screen.getByText("Subtotal")).toBeTruthy();
+  });
+});

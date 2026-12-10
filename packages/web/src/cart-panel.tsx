@@ -25,6 +25,8 @@ export interface CartPanelProps {
   lines: CartPanelLine[];
   mode: CartMode;
   onModeChange: (mode: CartMode) => void;
+  /** Which ways to get the order are on offer. With only one, the tabs are not shown. Default: both. */
+  modes?: CartMode[] | undefined;
   onQuantityChange: (id: string, quantity: number) => void;
   onRemove: (id: string) => void;
   /** Under the subtotal, usually the checkout button. */
@@ -41,7 +43,7 @@ export interface CartPanelProps {
 }
 
 /** The basket for one nursery: its lines, the subtotal, and the choice between delivery and pick-up. */
-export function CartPanel({ title, lines, mode, onModeChange, onQuantityChange, onRemove, children, labels, className }: CartPanelProps) {
+export function CartPanel({ title, lines, mode, onModeChange, modes = ["delivery", "pickup"], onQuantityChange, onRemove, children, labels, className }: CartPanelProps) {
   const text = {
     delivery: "Delivery",
     pickup: "Pick-up",
@@ -52,36 +54,51 @@ export function CartPanel({ title, lines, mode, onModeChange, onQuantityChange, 
     ...labels,
   };
   const subtotal = lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0);
+  const renderLines = () => (
+    <ul className="np-cart-panel__lines">
+      {lines.map((l) => (
+        <li key={l.id}>
+          <CartItem
+            name={l.name}
+            variant={l.variant}
+            image={l.image}
+            href={l.href}
+            unitPrice={l.unitPrice}
+            quantity={l.quantity}
+            max={l.max}
+            onQuantityChange={(q) => onQuantityChange(l.id, q)}
+            onRemove={() => onRemove(l.id)}
+          />
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <section className={cx("np-cart-panel", className)} aria-label={title}>
       <h2 className="np-cart-panel__title">{title}</h2>
       {lines.length === 0 ? (
         <EmptyState title={text.emptyTitle} description={text.emptyDescription} headingLevel={3} className="np-cart-panel__empty" />
+      ) : modes.length < 2 ? (
+        <>
+          {renderLines()}
+          <div className="np-cart-panel__subtotal">
+            <span>{text.subtotal}</span>
+            <Price amount={subtotal} />
+          </div>
+          {children}
+        </>
       ) : (
         <Tabs value={mode} onValueChange={(v) => onModeChange(v as CartMode)}>
           <TabsList aria-label={text.modes}>
-            <TabsTrigger value="delivery">{text.delivery}</TabsTrigger>
-            <TabsTrigger value="pickup">{text.pickup}</TabsTrigger>
+            {modes.map((m) => (
+              <TabsTrigger key={m} value={m}>
+                {m === "delivery" ? text.delivery : text.pickup}
+              </TabsTrigger>
+            ))}
           </TabsList>
-          {(["delivery", "pickup"] as const).map((m) => (
+          {modes.map((m) => (
             <TabsContent key={m} value={m}>
-              <ul className="np-cart-panel__lines">
-                {lines.map((l) => (
-                  <li key={l.id}>
-                    <CartItem
-                      name={l.name}
-                      variant={l.variant}
-                      image={l.image}
-                      href={l.href}
-                      unitPrice={l.unitPrice}
-                      quantity={l.quantity}
-                      max={l.max}
-                      onQuantityChange={(q) => onQuantityChange(l.id, q)}
-                      onRemove={() => onRemove(l.id)}
-                    />
-                  </li>
-                ))}
-              </ul>
+              {renderLines()}
               <div className="np-cart-panel__subtotal">
                 <span>{text.subtotal}</span>
                 <Price amount={subtotal} />
