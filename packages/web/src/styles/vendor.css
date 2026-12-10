@@ -243,3 +243,109 @@
 .np-ledger--earning .np-ledger__amount {
   color: var(--np-success);
 }
+
+.np-navrow {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  padding: var(--np-space-3) var(--np-space-4);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+  color: var(--np-fg);
+  text-decoration: none;
+}
+.np-navrow__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--np-size-control);
+  height: var(--np-size-control);
+  border-radius: var(--np-radius-card);
+  background: var(--np-tint);
+  color: var(--np-action);
+}
+.np-navrow__icon > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-navrow__text {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.np-navrow__title {
+  font-weight: var(--np-weight-bold);
+}
+.np-navrow__description {
+  color: var(--np-fg-muted);
+  font-size: var(--np-text-small-size);
+}
+.np-navrow__chevron {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  color: var(--np-fg-muted);
+}
+
+.np-vplant {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--np-space-3);
+  padding: var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+}
+.np-vplant--off .np-vplant__photo,
+.np-vplant--off .np-vplant__name {
+  opacity: 0.6;
+}
+.np-vplant__photo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: calc(var(--np-size-avatar-lg) * 1.25);
+  aspect-ratio: 1;
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface-2);
+  color: var(--np-fg-muted);
+}
+.np-vplant__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-vplant__main {
+  display: grid;
+  gap: var(--np-space-1);
+  align-content: start;
+  min-width: 0;
+}
+.np-vplant__name {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-weight-bold);
+  overflow-wrap: anywhere;
+}
+.np-vplant__link {
+  color: inherit;
+  text-decoration: none;
+}
+.np-vplant__meta {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-size: var(--np-text-small-size);
+}
+.np-vplant__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--np-space-2);
+}
+.np-vplant__controls {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+}

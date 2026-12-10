@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Button, HoursEditor, ImageUpload, LedgerRow, NewOrderAlert, StickyActionBar, VendorOrderCard, type DayHours } from "../src/index.js";
+import { Button, HoursEditor, ImageUpload, LedgerRow, NavRow, NewOrderAlert, StickyActionBar, VendorOrderCard, VendorPlantRow, type DayHours } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const week = (): DayHours[] => Array.from({ length: 7 }, (_, i) => ({ open: i < 6, from: "09:00", to: i === 0 ? "17:00" : "18:00" }));
@@ -21,7 +21,7 @@ describe("StickyActionBar", () => {
 describe("VendorOrderCard", () => {
   const base = { orderNumber: "NP-1042", customerName: "Ayesha", itemsSummary: "2 plants and 1 pot", total: 3200, minutesWaiting: 5 };
   it("shows the customer, the items and how long a new order has waited", async () => {
-    const { container } = render(<VendorOrderCard {...base} status="placed" actions={<Button>Accept</Button>} />);
+    const { container } = render(<VendorOrderCard {...base} stage="new" actions={<Button>Accept</Button>} />);
     expect(screen.getByRole("heading", { name: "Ayesha" })).toBeInTheDocument();
     expect(screen.getByText("2 plants and 1 pot")).toBeInTheDocument();
     expect(screen.getByText(/waiting 5 min/)).toBeInTheDocument();
@@ -29,7 +29,7 @@ describe("VendorOrderCard", () => {
     expect(await a11yProblems(container)).toEqual([]);
   });
   it("does not show waiting time once the order is accepted", () => {
-    render(<VendorOrderCard {...base} status="packing" pickup />);
+    render(<VendorOrderCard {...base} stage="preparing" pickup />);
     expect(screen.queryByText(/waiting/)).toBeNull();
     expect(screen.getByText(/pickup/)).toBeInTheDocument();
   });
@@ -121,5 +121,36 @@ describe("LedgerRow", () => {
     expect(rows[0]).toHaveTextContent("Plus +PKR 2,880");
     expect(rows[1]).toHaveTextContent("Minus −PKR 5,000");
     expect(screen.getByText(/Earned, 9 Dec. After 10% commission/)).toBeInTheDocument();
+  });
+});
+
+describe("NavRow", () => {
+  it("is a link with a title, a line under it and a count", async () => {
+    const { container } = render(<NavRow href="/more/team" title="Team" description="Who can sign in" count={2} countLabel="invites" />);
+    const link = screen.getByRole("link", { name: /Team/ });
+    expect(link).toHaveAttribute("href", "/more/team");
+    expect(link).toHaveTextContent("Who can sign in");
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("VendorPlantRow", () => {
+  const base = { name: "Areca palm", price: 1200, stock: 8, available: true };
+  it("changes stock and availability with one tap each", async () => {
+    const onStock = vi.fn();
+    const onAvailable = vi.fn();
+    const { container } = render(<VendorPlantRow {...base} onStockChange={onStock} onAvailableChange={onAvailable} />);
+    await userEvent.click(screen.getByRole("button", { name: "Increase areca palm stock" }));
+    expect(onStock).toHaveBeenCalledWith(9);
+    await userEvent.click(screen.getByRole("switch", { name: "Areca palm available" }));
+    expect(onAvailable).toHaveBeenCalledWith(false);
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+  it("says Sold out at zero and Low stock near zero", () => {
+    const { rerender } = render(<VendorPlantRow {...base} stock={0} onStockChange={() => {}} onAvailableChange={() => {}} />);
+    expect(screen.getByText("Sold out")).toBeInTheDocument();
+    rerender(<VendorPlantRow {...base} stock={3} onStockChange={() => {}} onAvailableChange={() => {}} />);
+    expect(screen.getByText("Low stock")).toBeInTheDocument();
+    expect(screen.queryByText("Sold out")).toBeNull();
   });
 });
