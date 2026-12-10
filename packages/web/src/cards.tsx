@@ -1,4 +1,4 @@
-import { Bike, Check, Clock, Leaf, MapPin, Package, Sprout, Store, Trash } from "lucide-react";
+import { Bike, Check, Clock, Heart, Leaf, MapPin, Package, Sprout, Store, Trash } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, IconButton } from "./button.js";
 import { ChipGroup, ChipGroupItem } from "./chip.js";
@@ -209,11 +209,17 @@ export interface NurseryCardProps {
   categories?: string[] | undefined;
   /** Small labels on the photo, for example "New" or "Top rated". */
   badges?: string[] | undefined;
+  /** Shows a heart on the photo. True when the visitor has saved this nursery. Needs `onSavedChange`. */
+  saved?: boolean | undefined;
+  /** Called with the new state when the heart is pressed. Leave out to show no heart. */
+  onSavedChange?: ((saved: boolean) => void) | undefined;
+  /** Names for the heart button. Default: "Save {name}" and "Remove {name} from saved". */
+  saveLabels?: { save?: string; remove?: string } | undefined;
   className?: string | undefined;
 }
 
 /** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and item count are known. */
-export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", deliveryFee, freeDeliveryOver, categories, badges, className }: NurseryCardProps) {
+export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", deliveryFee, freeDeliveryOver, categories, badges, saved = false, onSavedChange, saveLabels, className }: NurseryCardProps) {
   const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || itemCount !== undefined;
   return (
     <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
@@ -225,6 +231,16 @@ export function NurseryCard({ name, href, image, imageAlt, priority, area, dista
               <li key={b}>{b}</li>
             ))}
           </ul>
+        ) : null}
+        {onSavedChange ? (
+          <IconButton
+            label={saved ? (saveLabels?.remove ?? `Remove ${name} from saved`) : (saveLabels?.save ?? `Save ${name}`)}
+            className="np-nursery-card__save"
+            aria-pressed={saved}
+            onClick={() => onSavedChange(!saved)}
+          >
+            <Heart aria-hidden="true" />
+          </IconButton>
         ) : null}
       </Photo>
       <div className="np-card__body">
