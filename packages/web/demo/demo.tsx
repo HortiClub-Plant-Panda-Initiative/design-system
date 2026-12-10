@@ -8,6 +8,7 @@ import {
   AccordionItem,
   Avatar,
   Badge,
+  Band,
   Banner,
   BarChart,
   Breadcrumb,
@@ -33,6 +34,8 @@ import {
   DrawerTrigger,
   EmptyState,
   ErrorState,
+  Fact,
+  Feature,
   Field,
   Footer,
   Grid,
@@ -1505,11 +1508,54 @@ function LogoDemo() {
   );
 }
 
+function BandsDemo() {
+  return (
+    <>
+      <Row label="Bands: four backgrounds that break a page into parts. Forest and sprout carry their own colour roles, so the text, cards and buttons inside stay readable in light and in dark. Switch the theme to check.">
+        <div className="demo-wide">
+          {(["forest", "sprout", "tint", "cream"] as const).map((tone) => (
+            <Band key={tone} tone={tone} aria-label={`${tone} band`} className="demo-band">
+              <Stack gap="4">
+                <Heading level={3}>{tone === "forest" ? "Made by a company that has grown plants since 2001" : `The ${tone} band`}</Heading>
+                <Text tone="muted">Body text and a button, to check the colours at a glance.</Text>
+                <Stack direction="row" gap="3" wrap>
+                  <Button>Primary</Button>
+                  <Button variant="secondary">Secondary</Button>
+                </Stack>
+              </Stack>
+            </Band>
+          ))}
+        </div>
+      </Row>
+      <Row label="Feature: an icon, a short title and a sentence. One promise or one step; lay several out in a Grid.">
+        <Grid cols={1} colsMd={3} gap="6">
+          <Feature icon={<Package aria-hidden="true" />} title="Pick a nursery near you">Every plant comes from one nursery, so you see who is packing your order.</Feature>
+          <Feature icon={<Banknote aria-hidden="true" />} title="Pay cash on delivery">You pay the rider when the plants reach your door.</Feature>
+          <Feature icon={<Truck aria-hidden="true" />} title="Track your rider">Follow the order on a map from the nursery to your address.</Feature>
+        </Grid>
+      </Row>
+      <Row label="Fact: one number with a label, for a trust section or a summary.">
+        <Band tone="forest" aria-label="Facts on a forest band" className="demo-band">
+          <Grid cols={2} colsMd={4} gap="6">
+            <Fact value="2001" label="year HortiClub started" />
+            <Fact value="25+" label="years growing plants" />
+            <Fact value="460+" label="team members" />
+            <Fact value="1000+" label="landscaping projects" />
+          </Grid>
+        </Band>
+      </Row>
+    </>
+  );
+}
+
 function Demo() {
   return (
     <>
       <Block id="logo" title="Logo and skip link" note="The logo for the header and footer, and the link that lets a keyboard user jump past the header.">
         <LogoDemo />
+      </Block>
+      <Block id="bands" title="Band, Feature and Fact" note="Bands give a page colour in stripes instead of one flat cream. Features and facts fill a band: a promise with an icon, and a number with a label.">
+        <BandsDemo />
       </Block>
       <Block id="password-theme" title="Password field and theme switch" note="The password key is words, not an icon, so it reads the same in every language setting. The theme switch remembers the choice. A page opens in light until someone changes it (decision 44B).">
         <PasswordThemeDemo />

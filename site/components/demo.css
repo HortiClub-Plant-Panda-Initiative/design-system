@@ -225,3 +225,9 @@
   top: 80%;
   left: 82%;
 }
+
+.demo-band {
+  padding: var(--np-space-6);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+}
