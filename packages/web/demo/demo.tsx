@@ -87,6 +87,7 @@ import {
   CategoryRow,
   FilterSidebar,
   LocationSearch,
+  PlantRow,
   Skeleton,
   TopStrip,
   Sparkline,
@@ -939,6 +940,20 @@ function FilterSidebarDemo() {
   );
 }
 
+function PlantRowDemo() {
+  return (
+    <Row label="Plant rows in a nursery list: name, price, badge and a picture with the Add button on it. A sold-out plant is greyed and Add is off.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="3">
+          <PlantRow name="Monstera Deliciosa" description="Large split leaves, bright indirect light." price={2490} badge="Popular" onAdd={() => {}} href="#plant-row" />
+          <PlantRow name="Money plant" description="Easy trailing plant for any shelf." price={500} originalPrice={650} onAdd={() => {}} />
+          <PlantRow name="Snake plant" price={1200} soldOut onAdd={() => {}} />
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -1724,6 +1739,9 @@ function Demo() {
       </Block>
       <Block id="filter-sidebar" title="Filter sidebar" note="The panel beside the nursery list on wide screens. Each control reports its own change, so the page decides how to reload the list.">
         <FilterSidebarDemo />
+      </Block>
+      <Block id="plant-row" title="Plant row" note="One line of a nursery's plant list. The Add button sits on the picture corner and is a full 44 px target.">
+        <PlantRowDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />

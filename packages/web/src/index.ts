@@ -83,3 +83,5 @@ export { CategoryRow } from "./category-row.js";
 export type { CategoryRowItem, CategoryRowProps } from "./category-row.js";
 export { FilterSidebar } from "./filter-sidebar.js";
 export type { FilterSidebarProps, SortOption } from "./filter-sidebar.js";
+export { PlantRow } from "./plant-row.js";
+export type { PlantRowProps } from "./plant-row.js";

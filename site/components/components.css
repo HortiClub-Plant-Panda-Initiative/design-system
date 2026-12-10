@@ -3648,6 +3648,111 @@
   }
 }
 
+/* plant-row.css */
+/* ---- Plant row: name, price and badge on the left, picture with the Add button on the right ---- */
+.np-plant-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--np-space-4);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-plant-row__text {
+  display: grid;
+  flex: 1;
+  gap: var(--np-space-1);
+  min-width: 0;
+}
+.np-plant-row__badge {
+  justify-self: start;
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-action);
+  color: var(--np-on-action);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-plant-row__name {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-body-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-body-lh);
+}
+.np-plant-row__name > a {
+  color: inherit;
+  text-decoration: none;
+}
+.np-plant-row__name > a:hover {
+  text-decoration: underline;
+}
+.np-plant-row__description {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-plant-row__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--np-space-1) var(--np-space-3);
+}
+.np-plant-row__sold-out {
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-weight-bold);
+}
+.np-plant-row__media {
+  position: relative;
+  flex: none;
+  width: var(--np-size-avatar-lg);
+}
+.np-plant-row__picture {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface-2);
+}
+.np-plant-row__picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-plant-row__picture > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-plant-row__add {
+  position: absolute;
+  right: calc(var(--np-space-2) * -1);
+  bottom: calc(var(--np-space-2) * -1);
+}
+.np-plant-row--sold-out .np-plant-row__picture {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.np-plant-row--sold-out .np-plant-row__name,
+.np-plant-row--sold-out .np-price {
+  color: var(--np-fg-muted);
+}
+
 /* rating.css */
 /* ---- Rating: five leaves, then the number (decision 31C) ---- */
 .np-rating {
