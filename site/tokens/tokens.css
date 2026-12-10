@@ -120,9 +120,9 @@
 
   /* z */
   --np-z-sticky: 10;
-  --np-z-menu: 20;
   --np-z-sheet: 30;
   --np-z-dialog: 40;
+  --np-z-menu: 45;
   --np-z-toast: 50;
 
   /* motion */

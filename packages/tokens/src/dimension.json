@@ -459,14 +459,6 @@
         }
       }
     },
-    "menu": {
-      "$value": 20,
-      "$extensions": {
-        "np": {
-          "decision": "proposed"
-        }
-      }
-    },
     "sheet": {
       "$value": 30,
       "$extensions": {
@@ -477,6 +469,15 @@
     },
     "dialog": {
       "$value": 40,
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "menu": {
+      "$value": 45,
+      "$description": "Menus, selects and popovers sit above dialogs and sheets, so a dropdown opened inside one can be used.",
       "$extensions": {
         "np": {
           "decision": "proposed"

@@ -41,6 +41,13 @@ test("no dark-mode role uses terracotta (decision: terracotta is light mode only
   }
 });
 
+test("menus, selects and popovers sit above dialogs and sheets, and toasts above everything", () => {
+  const z = (name) => byPath.get("z." + name).value;
+  assert.ok(z("sticky") < z("sheet") && z("sheet") < z("dialog"), "sticky < sheet < dialog");
+  assert.ok(z("menu") > z("dialog"), "a Select inside a Dialog would be hidden under its scrim");
+  assert.ok(z("toast") > z("menu"), "toasts stay on top");
+});
+
 test("css variable names are unique and well formed", () => {
   const seen = new Map();
   for (const t of list) {
