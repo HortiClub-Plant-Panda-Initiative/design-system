@@ -46,6 +46,7 @@ import {
   Link,
   Logo,
   MapFrame,
+  MapPlot,
   MapMarker,
   CityPicker,
   Menu,
@@ -1435,6 +1436,19 @@ function MapsDemo() {
           >
             <div className="demo-map" />
           </MapFrame>
+        </div>
+      </Row>
+      <Row label="Map plot: the same three markers on a quiet grid with a dotted route, for an app that has positions but no map library yet. It shows how the places lie against each other, not streets.">
+        <div className="demo-field demo-field--cart">
+          <MapPlot
+            label="Rider on the way"
+            route={["nursery", "rider", "home"]}
+            points={[
+              { id: "nursery", kind: "nursery", label: "Green Corner Nursery", x: 20, y: 72 },
+              { id: "rider", kind: "rider", label: "Rider, 6 minutes away", x: 52, y: 52 },
+              { id: "home", kind: "home", label: "Your home", x: 80, y: 28 },
+            ]}
+          />
         </div>
       </Row>
     </>

@@ -59,6 +59,50 @@ export function MapFrame({ children, overlay, centerPin = false, lifted, label =
   );
 }
 
+export interface PlotPoint {
+  id: string;
+  kind: MarkerKind;
+  /** Read out by screen readers, for example "Green Corner Nursery" or "Your rider". */
+  label: string;
+  /** Distance from the left edge of the frame, 0 to 100. */
+  x: number;
+  /** Distance from the top edge of the frame, 0 to 100. */
+  y: number;
+}
+
+export interface MapPlotProps {
+  points: PlotPoint[];
+  /** The ids of the points a dotted line runs through, in order, for example the nursery, the rider and the home. */
+  route?: string[] | undefined;
+  /** Name for screen readers. */
+  label?: string | undefined;
+  className?: string | undefined;
+}
+
+const GRID = "M10 0V100M20 0V100M30 0V100M40 0V100M50 0V100M60 0V100M70 0V100M80 0V100M90 0V100M0 10H100M0 20H100M0 30H100M0 40H100M0 50H100M0 60H100M0 70H100M0 80H100M0 90H100";
+
+/** A map without a map library: markers on a quiet grid with a dotted route. It shows how places lie against each other, not streets, so use it when the app has positions but no map provider. Say what the picture means in text beside it. */
+export function MapPlot({ points, route, label = "Route", className }: MapPlotProps) {
+  const byId = new Map(points.map((point) => [point.id, point]));
+  const path = (route ?? []).map((id) => byId.get(id)).filter((point): point is PlotPoint => point !== undefined);
+  return (
+    <MapFrame
+      label={label}
+      className={cx("np-plot", className)}
+      overlay={points.map((point) => (
+        <span key={point.id} className="np-plot__point" style={{ left: `${point.x}%`, top: `${point.y}%` }}>
+          <MapMarker kind={point.kind} label={point.label} />
+        </span>
+      ))}
+    >
+      <svg className="np-plot__surface" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path className="np-plot__grid" d={GRID} />
+        {path.length > 1 ? <polyline className="np-plot__route" points={path.map((point) => `${point.x},${point.y}`).join(" ")} /> : null}
+      </svg>
+    </MapFrame>
+  );
+}
+
 export interface AddressPickerProps {
   /** The map from the app's map library. */
   map: ReactNode;

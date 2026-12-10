@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { AddressPicker, Button, DataTable, MapFrame, MapMarker, StatCard, TableToolbar, type DataTableColumn, type TableSort } from "../src/index.js";
+import { AddressPicker, Button, DataTable, MapFrame, MapMarker, MapPlot, StatCard, TableToolbar, type DataTableColumn, type TableSort } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 interface Order {
@@ -224,6 +224,35 @@ describe("MapMarker and MapFrame", () => {
   it("lifts the pin while the map moves", () => {
     const { container } = render(<MapFrame centerPin lifted />);
     expect(container.querySelector(".np-marker--lifted")).not.toBeNull();
+  });
+});
+
+describe("MapPlot", () => {
+  const points = [
+    { id: "nursery", kind: "nursery" as const, label: "Green Corner Nursery", x: 20, y: 70 },
+    { id: "rider", kind: "rider" as const, label: "Your rider", x: 50, y: 50 },
+    { id: "home", kind: "home" as const, label: "Your address", x: 80, y: 30 },
+  ];
+
+  it("puts each marker where it belongs and names it", async () => {
+    const { container } = render(<MapPlot points={points} route={["nursery", "rider", "home"]} label="Rider on the way" />);
+    expect(screen.getByRole("group", { name: "Rider on the way" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Your rider" })).toBeInTheDocument();
+    const spots = [...container.querySelectorAll<HTMLElement>(".np-plot__point")].map((el) => [el.style.left, el.style.top]);
+    expect(spots).toEqual([["20%", "70%"], ["50%", "50%"], ["80%", "30%"]]);
+    expect(container.querySelector(".np-plot__route")?.getAttribute("points")).toBe("20,70 50,50 80,30");
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("draws no route for fewer than two places", () => {
+    const { container } = render(<MapPlot points={points.slice(0, 1)} route={["nursery"]} />);
+    expect(container.querySelector(".np-plot__route")).toBeNull();
+    expect(screen.getByRole("img", { name: "Green Corner Nursery" })).toBeInTheDocument();
+  });
+
+  it("skips route ids it does not know", () => {
+    const { container } = render(<MapPlot points={points} route={["nursery", "missing", "home"]} />);
+    expect(container.querySelector(".np-plot__route")?.getAttribute("points")).toBe("20,70 80,30");
   });
 });
 

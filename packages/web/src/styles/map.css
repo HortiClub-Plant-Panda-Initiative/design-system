@@ -79,6 +79,33 @@
   transform: scale(0.6);
 }
 
+/* ---- Plot: markers on a quiet grid, for places that have positions but no map library ---- */
+.np-plot__surface {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.np-plot__grid {
+  fill: none;
+  stroke: var(--np-line);
+  stroke-width: var(--np-border-hairline);
+  vector-effect: non-scaling-stroke;
+}
+.np-plot__route {
+  fill: none;
+  stroke: var(--np-line-strong);
+  stroke-width: var(--np-border-sticker);
+  stroke-dasharray: var(--np-space-1) var(--np-space-2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.np-plot__point {
+  position: absolute;
+  /* The foot of the marker sits on the point. */
+  transform: translate(-50%, -100%);
+}
+
 /* ---- Address picker ---- */
 .np-address {
   display: grid;
