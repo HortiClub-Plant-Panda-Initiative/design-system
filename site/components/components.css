@@ -2790,7 +2790,7 @@
   object-fit: contain;
 }
 .np-logo__lockup .np-logo__img {
-  height: calc(var(--np-size-control-large) * 1.1);
+  height: var(--np-size-control-large);
 }
 .np-logo__emblem .np-logo__img {
   height: var(--np-size-control);
@@ -2805,11 +2805,11 @@
 [data-theme="dark"] .np-logo__img--dark {
   display: block;
 }
-/* Below 768 px the seal stands in for the whole logo, so the city and the cart fit in the first row. */
+/* Below 1024 px the seal stands in for the whole logo: the full logo is wide and leaves the search and the city no room. */
 .np-logo__emblem {
   display: none;
 }
-@media (max-width: 767.98px) {
+@media (max-width: 1023.98px) {
   .np-logo__lockup {
     display: none;
   }
@@ -3729,7 +3729,13 @@
   min-height: var(--np-size-control-large);
   padding: var(--np-space-3) var(--np-space-4);
 }
-/* The logo inside the side menu is sized to the menu, not to the header. */
+/* The side menu has its own room, so it always shows the full logo, sized to the menu and not to the header. */
+.np-sidebar__brand .np-logo__lockup {
+  display: inline-flex;
+}
+.np-sidebar__brand .np-logo__emblem {
+  display: none;
+}
 .np-sidebar__brand .np-logo__lockup .np-logo__img {
   width: calc(var(--np-layout-menu-min) - var(--np-space-4) * 2);
   max-width: 100%;

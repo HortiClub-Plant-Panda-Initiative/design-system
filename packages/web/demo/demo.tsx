@@ -1495,7 +1495,7 @@ function PasswordThemeDemo() {
 function LogoDemo() {
   return (
     <>
-      <Row label="Logo (locked 9 Dec 2026): the panda seal, the name in the heritage swash with a sprout, and by HortiClub. Light and dark drawings, the page theme picks one. Below 768 px the seal stands in for the whole logo.">
+      <Row label="Logo (locked 9 Dec 2026): the panda seal, the name in the heritage swash with a sprout, and by HortiClub. Light and dark drawings, the page theme picks one. Below 1024 px the seal stands in for the whole logo.">
         <DemoLogo href="#logo" />
       </Row>
       <Row label="Skip link: hidden until the keyboard reaches it. Press Tab at the top of the page to see it.">
