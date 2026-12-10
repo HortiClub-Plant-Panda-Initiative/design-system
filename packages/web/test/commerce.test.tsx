@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { AddressCard, CartItem, CategoryCard, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
@@ -139,6 +139,26 @@ describe("NurseryCard", () => {
     expect(screen.getByText("2.4 km")).toBeInTheDocument();
     expect(screen.getByText("35 min")).toBeInTheDocument();
     expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("shows a heart that says whether the nursery is saved and reports the tap", async () => {
+    const onSavedChange = vi.fn();
+    const { container, rerender } = render(<NurseryCard name="Green Corner" onSavedChange={onSavedChange} />);
+    const heart = screen.getByRole("button", { name: "Save Green Corner" });
+    expect(heart).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(heart);
+    expect(onSavedChange).toHaveBeenCalledWith(true);
+    rerender(<NurseryCard name="Green Corner" saved onSavedChange={onSavedChange} />);
+    const saved = screen.getByRole("button", { name: "Remove Green Corner from saved" });
+    expect(saved).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(saved);
+    expect(onSavedChange).toHaveBeenLastCalledWith(false);
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("shows no heart unless asked", () => {
+    render(<NurseryCard name="Green Corner" />);
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("says when the nursery is closed", () => {

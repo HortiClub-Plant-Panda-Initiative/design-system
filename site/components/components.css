@@ -782,6 +782,15 @@
   font-weight: var(--np-text-label-sm-weight);
   line-height: var(--np-text-label-sm-lh);
 }
+.np-nursery-card__save {
+  position: absolute;
+  right: var(--np-space-3);
+  bottom: var(--np-space-3);
+  z-index: 2;
+}
+.np-nursery-card__save[aria-pressed="true"] svg {
+  fill: currentColor;
+}
 .np-nursery-card__delivery {
   display: flex;
   flex-wrap: wrap;
