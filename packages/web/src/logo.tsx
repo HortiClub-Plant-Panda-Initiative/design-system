@@ -12,7 +12,7 @@ export type LogoProps<T extends ElementType = "a"> = {
 
 /**
  * The Nursery Panda logo as a link to the home page. This is the locked logo (9 Dec 2026): the panda seal, the name in
- * the heritage swash with a sprout growing from the last letter, and "by HortiClub". Below 768 px the seal alone stands in,
+ * the heritage swash with a sprout growing from the last letter, and "by HortiClub". Below 1024 px the seal alone stands in,
  * so the city and the cart fit in the first row. Both drawings come in light and dark, and the page theme shows one.
  */
 export function Logo<T extends ElementType = "a">({ as, label = "Nursery Panda, home", base = "/logo", className, ...rest }: LogoProps<T>) {
