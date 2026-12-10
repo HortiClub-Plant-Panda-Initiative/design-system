@@ -29,6 +29,8 @@ export { Avatar, initials } from "./avatar.js";
 export type { AvatarProps } from "./avatar.js";
 export { Rating, RatingInput } from "./rating.js";
 export type { RatingInputProps, RatingProps } from "./rating.js";
+export { Band, Fact, Feature } from "./sections.js";
+export type { BandProps, BandTone, FactProps, FeatureProps } from "./sections.js";
 export { Divider } from "./divider.js";
 export type { DividerProps } from "./divider.js";
 export { Progress, Skeleton, Spinner } from "./loading.js";
