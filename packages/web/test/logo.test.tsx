@@ -27,6 +27,23 @@ describe("Logo", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
+  it("gives every drawing its own width and height so the page does not shift while they load", () => {
+    const { container } = render(<Logo href="/" />);
+    for (const img of container.querySelectorAll(".np-logo__lockup img")) {
+      expect(img).toHaveAttribute("width", "865");
+      expect(img).toHaveAttribute("height", "158");
+    }
+    for (const img of container.querySelectorAll(".np-logo__emblem img")) {
+      expect(img).toHaveAttribute("width", "240");
+      expect(img).toHaveAttribute("height", "240");
+    }
+  });
+
+  it("lets the browser skip the drawing the page theme hides", () => {
+    const { container } = render(<Logo href="/" />);
+    for (const img of container.querySelectorAll(".np-logo img")) expect(img).toHaveAttribute("loading", "lazy");
+  });
+
   it("looks for the drawings in /logo unless told otherwise", () => {
     const { container } = render(<Logo href="/" />);
     expect(container.querySelector(".np-logo__lockup img")).toHaveAttribute("src", "/logo/lockup-heritage-light.svg");

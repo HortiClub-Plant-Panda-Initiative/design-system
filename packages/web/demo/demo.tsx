@@ -221,6 +221,11 @@ function Fields() {
           <SearchBar value={q} onValueChange={setQ} onSearch={() => {}} />
         </div>
       </Row>
+      <Row label="Search bar, large: for a hero">
+        <div className="demo-field demo-field--wide">
+          <SearchBar size="large" value={q} onValueChange={setQ} onSearch={() => {}} />
+        </div>
+      </Row>
     </>
   );
 }
@@ -765,9 +770,9 @@ function Layout() {
           <Rating value={4.6} count={120} size="sm" />
         </Stack>
       </Row>
-      <Row label="Grid: 2 columns on phones, 3 from 768 px wide, 6 from 1024 px wide. Resize the window to watch it.">
+      <Row label="Grid: 2 columns on phones, 3 from 768 px wide, 4 from 1024 px wide, 6 from 1280 px wide. Resize the window to watch it.">
         <div className="demo-grid-wrap">
-          <Grid cols={2} colsMd={3} colsLg={6} gap="3">
+          <Grid cols={2} colsMd={3} colsLg={4} colsXl={6} gap="3">
             {[1, 2, 3, 4, 5, 6].map(box)}
           </Grid>
         </div>

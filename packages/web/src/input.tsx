@@ -47,6 +47,8 @@ export interface SearchBarProps {
   autoFocus?: boolean | undefined;
   className?: string | undefined;
   id?: string | undefined;
+  /** "large" is a taller field for a hero. Default is the normal control height. */
+  size?: "default" | "large" | undefined;
   /**
    * Turns on suggestions under the field while the person types. Pass an empty list while there is nothing to show.
    * Leave it out for a plain search field.
@@ -74,6 +76,7 @@ export function SearchBar({
   autoFocus,
   className,
   id,
+  size = "default",
   suggestions,
   suggestionsLoading = false,
   onSuggestionSelect,
@@ -155,7 +158,7 @@ export function SearchBar({
     <form
       role="search"
       aria-label={label}
-      className={cx("np-search", suggest && "np-search--suggest", className)}
+      className={cx("np-search", size === "large" && "np-search--large", suggest && "np-search--suggest", className)}
       onSubmit={submit}
       onFocus={suggest ? () => setOpen(true) : undefined}
       onBlur={

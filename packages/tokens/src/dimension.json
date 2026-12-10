@@ -404,8 +404,17 @@
   "layout": {
     "$type": "dimension",
     "page-max": {
-      "$value": "1120px",
-      "$description": "Widest content column on large screens.",
+      "$value": "1600px",
+      "$description": "Widest page on large screens: the header, the footer and browsing pages (decision 10 Dec 2026, was 1120 px).",
+      "$extensions": {
+        "np": {
+          "decision": "proposed"
+        }
+      }
+    },
+    "content-max": {
+      "$value": "1280px",
+      "$description": "Widest column for carts, checkout and account pages, where very long rows are harder to read and fill in.",
       "$extensions": {
         "np": {
           "decision": "proposed"

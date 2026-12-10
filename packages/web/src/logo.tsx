@@ -21,12 +21,12 @@ export function Logo<T extends ElementType = "a">({ as, label = "Nursery Panda, 
   return (
     <Tag {...rest} aria-label={label} className={cx("np-logo", "np-ring", className)}>
       <span className="np-logo__lockup" aria-hidden="true">
-        <img className="np-logo__img np-logo__img--light" src={`${dir}/lockup-heritage-light.svg`} alt="" />
-        <img className="np-logo__img np-logo__img--dark" src={`${dir}/lockup-heritage-dark.svg`} alt="" />
+        <img className="np-logo__img np-logo__img--light" src={`${dir}/lockup-heritage-light.svg`} alt="" width={865} height={158} loading="lazy" decoding="async" />
+        <img className="np-logo__img np-logo__img--dark" src={`${dir}/lockup-heritage-dark.svg`} alt="" width={865} height={158} loading="lazy" decoding="async" />
       </span>
       <span className="np-logo__emblem" aria-hidden="true">
-        <img className="np-logo__img np-logo__img--light" src={`${dir}/emblem-small-light.svg`} alt="" />
-        <img className="np-logo__img np-logo__img--dark" src={`${dir}/emblem-small-dark.svg`} alt="" />
+        <img className="np-logo__img np-logo__img--light" src={`${dir}/emblem-small-light.svg`} alt="" width={240} height={240} loading="lazy" decoding="async" />
+        <img className="np-logo__img np-logo__img--dark" src={`${dir}/emblem-small-dark.svg`} alt="" width={240} height={240} loading="lazy" decoding="async" />
       </span>
     </Tag>
   );

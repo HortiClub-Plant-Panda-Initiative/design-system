@@ -70,6 +70,12 @@
     padding-inline: var(--np-space-8);
   }
 }
+@media (min-width: 1280px) {
+  .np-header__bar,
+  .np-header__categories {
+    padding-inline: var(--np-space-10);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .np-header {
     transition: none;
@@ -169,6 +175,12 @@
   .np-footer__inner,
   .np-footer__legal {
     padding-inline: var(--np-space-8);
+  }
+}
+@media (min-width: 1280px) {
+  .np-footer__inner,
+  .np-footer__legal {
+    padding-inline: var(--np-space-10);
   }
 }
 
