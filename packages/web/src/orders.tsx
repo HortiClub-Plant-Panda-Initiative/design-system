@@ -1,5 +1,5 @@
 import { ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@nurserypanda/tokens/commerce";
-import { Check, CircleCheck, House, Package, ShoppingBag, Truck, X, type LucideIcon } from "lucide-react";
+import { Check, CircleCheck, House, Package, ShoppingBag, Store, Truck, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { StatusLabel, Tag, type StatusTone } from "./badge.js";
 import { cx } from "./cx.js";
@@ -20,13 +20,17 @@ export const ORDER_STATUS = Object.fromEntries(
   (Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((k) => [k, { ...ORDER_STATUS_META[k], icon: STATUS_ICON[k] }]),
 ) as Record<OrderStatus, OrderStatusInfo>;
 
-/** The sticker label for an order state (decision 32B). */
-export function OrderStatusLabel({ status, className }: { status: OrderStatus; className?: string | undefined }) {
+/** An order the customer collects at the nursery has no rider: its third and last states have their own words. */
+const PICKUP_STATUS_LABEL: Partial<Record<OrderStatus, string>> = { "on-the-way": "Ready to collect", delivered: "Collected" };
+const PICKUP_STEP_LABEL: Partial<Record<OrderStatus, string>> = { packing: "Being prepared", "on-the-way": "Ready to collect", delivered: "Collected" };
+
+/** The sticker label for an order state (decision 32B). `pickup` uses the words of an order collected at the nursery. */
+export function OrderStatusLabel({ status, pickup = false, className }: { status: OrderStatus; pickup?: boolean; className?: string | undefined }) {
   const info = ORDER_STATUS[status];
-  const Icon = info.icon;
+  const Icon = pickup && status === "on-the-way" ? Store : info.icon;
   return (
     <StatusLabel tone={info.tone} icon={<Icon aria-hidden="true" />} {...(className ? { className } : {})}>
-      {info.label}
+      {(pickup ? PICKUP_STATUS_LABEL[status] : undefined) ?? info.label}
     </StatusLabel>
   );
 }
@@ -40,6 +44,8 @@ export interface OrderCardProps {
   /** For example "2 plants and 1 pot". */
   itemsSummary: string;
   total: number;
+  /** True when the customer collects the order at the nursery. */
+  pickup?: boolean;
   href?: string | undefined;
   /** Buttons at the bottom, such as Track order or Order again. */
   actions?: ReactNode;
@@ -47,7 +53,7 @@ export interface OrderCardProps {
 }
 
 /** One order in a list: number, nursery, when, state, what is in it, and the total. */
-export function OrderCard({ orderNumber, nurseryName, placedAt, status, itemsSummary, total, href, actions, className }: OrderCardProps) {
+export function OrderCard({ orderNumber, nurseryName, placedAt, status, itemsSummary, total, pickup = false, href, actions, className }: OrderCardProps) {
   return (
     <article className={cx("np-card", "np-order-card", href && "np-card--interactive", className)}>
       <div className="np-card__body">
@@ -61,7 +67,7 @@ export function OrderCard({ orderNumber, nurseryName, placedAt, status, itemsSum
               nurseryName
             )}
           </h3>
-          <OrderStatusLabel status={status} />
+          <OrderStatusLabel status={status} pickup={pickup} />
         </div>
         <p className="np-order-card__meta">
           Order {orderNumber}, {placedAt}
@@ -124,26 +130,28 @@ export interface OrderTimelineProps {
   details?: Partial<Record<OrderStatus, string>>;
   /** "vertical" lists every step with its time. "bar" is the short four-step version for inside a card. */
   layout?: "vertical" | "bar";
+  /** True when the customer collects the order at the nursery: the steps read Being prepared, Ready to collect and Collected. */
+  pickup?: boolean;
   /** Name for screen readers. */
   label?: string;
   className?: string | undefined;
 }
 
 /** How far an order has got (decision 33). The state is written in words as well as shown, so colour never works alone. */
-export function OrderTimeline({ status, times, details, layout = "vertical", label = "Order progress", className }: OrderTimelineProps) {
+export function OrderTimeline({ status, times, details, layout = "vertical", pickup = false, label = "Order progress", className }: OrderTimelineProps) {
   const { steps, reached, cancelled } = timelineSteps(status, times);
   return (
     <ol aria-label={label} className={cx("np-timeline", layout === "bar" && "np-timeline--bar", className)}>
       {steps.map((step, i) => {
         const state = stepState(i, reached, status);
-        const Icon = STEP_ICON[step];
+        const Icon = pickup && step === "on-the-way" ? Store : STEP_ICON[step];
         const spoken = state === "done" ? "Done" : state === "now" ? "Now" : "Next";
         return (
           <li key={step} className="np-timeline__step" data-state={state} {...(state === "now" ? { "aria-current": "step" as const } : {})}>
             <span className="np-timeline__dot">{state === "done" && layout === "vertical" ? <Check aria-hidden="true" /> : <Icon aria-hidden="true" />}</span>
             <span className="np-timeline__text">
               <span className="np-timeline__label">
-                {ORDER_STEP_LABEL[step]}
+                {(pickup ? PICKUP_STEP_LABEL[step] : undefined) ?? ORDER_STEP_LABEL[step]}
                 <span className="np-sr-only">, {spoken}</span>
               </span>
               {times?.[step] && layout === "vertical" ? <span className="np-timeline__time">{times[step]}</span> : null}
