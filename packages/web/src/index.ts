@@ -81,3 +81,5 @@ export { LocationSearch } from "./location-search.js";
 export type { LocationSearchProps, LocationSuggestion } from "./location-search.js";
 export { CategoryRow } from "./category-row.js";
 export type { CategoryRowItem, CategoryRowProps } from "./category-row.js";
+export { FilterSidebar } from "./filter-sidebar.js";
+export type { FilterSidebarProps, SortOption } from "./filter-sidebar.js";

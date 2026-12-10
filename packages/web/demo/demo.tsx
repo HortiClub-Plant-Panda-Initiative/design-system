@@ -85,6 +85,7 @@ import {
   Select,
   Sidebar,
   CategoryRow,
+  FilterSidebar,
   LocationSearch,
   Skeleton,
   TopStrip,
@@ -908,6 +909,36 @@ function CategoryRowDemo() {
   );
 }
 
+function FilterSidebarDemo() {
+  const [sort, setSort] = useState("recommended");
+  const [rating, setRating] = useState(0);
+  const [open, setOpen] = useState(false);
+  return (
+    <Row label="Filter panel for the nursery list: sort, lowest rating, open now. Clear filters appears once a rating or open now is set.">
+      <div className="demo-field">
+        <FilterSidebar
+          sort={{
+            options: [
+              { value: "recommended", label: "Recommended" },
+              { value: "fastest", label: "Fastest delivery" },
+              { value: "rating", label: "Top rated" },
+              { value: "fee", label: "Lowest delivery fee" },
+            ],
+            value: sort,
+            onChange: setSort,
+          }}
+          minRating={{ value: rating, onChange: setRating }}
+          openNow={{ value: open, onChange: setOpen }}
+          onClear={() => {
+            setRating(0);
+            setOpen(false);
+          }}
+        />
+      </div>
+    </Row>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -1690,6 +1721,9 @@ function Demo() {
       </Block>
       <Block id="category-row" title="Category row" note="The row of round category pictures under the header on the home page. One category is always chosen. It scrolls sideways by swipe, with the scrollbar hidden.">
         <CategoryRowDemo />
+      </Block>
+      <Block id="filter-sidebar" title="Filter sidebar" note="The panel beside the nursery list on wide screens. Each control reports its own change, so the page decides how to reload the list.">
+        <FilterSidebarDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />
