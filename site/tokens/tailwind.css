@@ -118,7 +118,7 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --container-*: initial;
-  --container-page: 1120px;
+  --container-page: 1600px;
 }
 
 @utility text-display {

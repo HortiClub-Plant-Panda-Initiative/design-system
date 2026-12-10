@@ -287,6 +287,10 @@
 .np-search--suggest {
   position: relative;
 }
+.np-search--large {
+  min-height: var(--np-size-control-large);
+  padding-left: var(--np-space-5);
+}
 .np-suggest {
   position: absolute;
   inset-inline: calc(var(--np-border-sticker) * -1);

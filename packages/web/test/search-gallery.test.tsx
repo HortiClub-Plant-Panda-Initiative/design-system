@@ -66,6 +66,13 @@ describe("SearchBar suggestions", () => {
     expect(await a11yProblems(container)).toEqual([]);
   });
 
+  it("is a taller field for a hero when asked for the large size", () => {
+    const { container, rerender } = render(<SearchBar />);
+    expect(container.querySelector(".np-search")).not.toHaveClass("np-search--large");
+    rerender(<SearchBar size="large" />);
+    expect(container.querySelector(".np-search")).toHaveClass("np-search--large");
+  });
+
   it("is still the same plain search field when no suggestions are passed", () => {
     render(<SearchBar />);
     expect(screen.getByRole("searchbox", { name: "Search" })).toBeInTheDocument();

@@ -56,6 +56,11 @@
     grid-template-columns: repeat(var(--np-grid-cols-lg, var(--np-grid-cols-md, var(--np-grid-cols, 1))), minmax(0, 1fr));
   }
 }
+@media (min-width: 1280px) {
+  .np-grid {
+    grid-template-columns: repeat(var(--np-grid-cols-xl, var(--np-grid-cols-lg, var(--np-grid-cols-md, var(--np-grid-cols, 1)))), minmax(0, 1fr));
+  }
+}
 
 .np-container {
   box-sizing: border-box;
@@ -63,6 +68,9 @@
   max-width: var(--np-layout-page-max);
   margin-inline: auto;
   padding-inline: var(--np-space-4);
+}
+.np-container--content {
+  max-width: var(--np-layout-content-max);
 }
 .np-container--narrow {
   max-width: var(--np-layout-dialog-max);
@@ -75,5 +83,10 @@
 @media (min-width: 1024px) {
   .np-container {
     padding-inline: var(--np-space-8);
+  }
+}
+@media (min-width: 1280px) {
+  .np-container {
+    padding-inline: var(--np-space-10);
   }
 }

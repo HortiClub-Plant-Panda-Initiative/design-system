@@ -112,7 +112,8 @@
   --np-breakpoint-xl: 1280px;
 
   /* layout */
-  --np-layout-page-max: 1120px;
+  --np-layout-page-max: 1600px;
+  --np-layout-content-max: 1280px;
   --np-layout-dialog-max: 480px;
   --np-layout-drawer: 360px;
   --np-layout-menu-min: 220px;

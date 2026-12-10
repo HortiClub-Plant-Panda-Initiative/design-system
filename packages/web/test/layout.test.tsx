@@ -47,6 +47,15 @@ describe("Grid", () => {
   it("defaults to one column", () => {
     const { container } = render(<Grid />);
     expect((container.firstElementChild as HTMLElement).style.getPropertyValue("--np-grid-cols-lg")).toBe("1");
+    expect((container.firstElementChild as HTMLElement).style.getPropertyValue("--np-grid-cols-xl")).toBe("1");
+  });
+
+  it("takes its own column count from 1280 px wide, and without one keeps the count from 1024 px", () => {
+    const { container, rerender } = render(<Grid cols={2} colsLg={4} colsXl={5} />);
+    const g = () => container.firstElementChild as HTMLElement;
+    expect(g().style.getPropertyValue("--np-grid-cols-xl")).toBe("5");
+    rerender(<Grid cols={2} colsLg={4} />);
+    expect(g().style.getPropertyValue("--np-grid-cols-xl")).toBe("4");
   });
 });
 
@@ -61,5 +70,11 @@ describe("Container", () => {
     );
     expect(container.querySelector("main")).toHaveClass("np-container--narrow");
     expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("has a content width for carts, checkout and account pages that sits between narrow and the full page", () => {
+    const { container } = render(<Container size="content">Hello</Container>);
+    expect(container.firstElementChild).toHaveClass("np-container", "np-container--content");
+    expect(container.firstElementChild).not.toHaveClass("np-container--narrow");
   });
 });

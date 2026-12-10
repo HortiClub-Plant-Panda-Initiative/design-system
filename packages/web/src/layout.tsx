@@ -49,15 +49,18 @@ export interface GridProps extends Base {
   colsMd?: 1 | 2 | 3 | 4 | 5 | 6;
   /** Columns from 1024 px wide. */
   colsLg?: 1 | 2 | 3 | 4 | 5 | 6;
+  /** Columns from 1280 px wide. */
+  colsXl?: 1 | 2 | 3 | 4 | 5 | 6;
   gap?: SpaceKey;
 }
 
 /** Equal columns that never push the page wider: a column shrinks before it overflows. Each breakpoint inherits the one before it. */
-export function Grid({ as: Tag = "div", cols = 1, colsMd, colsLg, gap = "4", className, children, ...rest }: GridProps) {
+export function Grid({ as: Tag = "div", cols = 1, colsMd, colsLg, colsXl, gap = "4", className, children, ...rest }: GridProps) {
   const style: Vars = {
     "--np-grid-cols": cols,
     "--np-grid-cols-md": colsMd ?? cols,
     "--np-grid-cols-lg": colsLg ?? colsMd ?? cols,
+    "--np-grid-cols-xl": colsXl ?? colsLg ?? colsMd ?? cols,
     "--np-grid-gap": space(gap),
   };
   return (
@@ -68,14 +71,14 @@ export function Grid({ as: Tag = "div", cols = 1, colsMd, colsLg, gap = "4", cla
 }
 
 export interface ContainerProps extends Base {
-  /** "page" is the full page width. "narrow" suits forms and checkout. */
-  size?: "page" | "narrow";
+  /** "page" is the full page width, for browsing. "content" is a little narrower, for carts, checkout and account pages. "narrow" suits forms and text pages. */
+  size?: "page" | "content" | "narrow";
 }
 
 /** Centres page content, caps its width and adds the side padding for the screen size. */
 export function Container({ as: Tag = "div", size = "page", className, children, ...rest }: ContainerProps) {
   return (
-    <Tag {...rest} className={cx("np-container", size === "narrow" && "np-container--narrow", className)}>
+    <Tag {...rest} className={cx("np-container", size === "content" && "np-container--content", size === "narrow" && "np-container--narrow", className)}>
       {children}
     </Tag>
   );
