@@ -4140,7 +4140,7 @@
 }
 .np-star-spread__row {
   display: grid;
-  grid-template-columns: var(--np-size-control) minmax(0, 1fr) var(--np-size-control-small);
+  grid-template-columns: calc(var(--np-size-control) * 1.5) minmax(0, 1fr) var(--np-size-control);
   align-items: center;
   gap: var(--np-space-3);
   font-family: var(--np-text-small-family);
@@ -4160,6 +4160,9 @@
   display: block;
   height: 100%;
   background: var(--np-action);
+}
+.np-star-spread__label {
+  white-space: nowrap;
 }
 .np-star-spread__count {
   text-align: right;
