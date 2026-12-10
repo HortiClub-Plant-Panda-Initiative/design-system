@@ -4,8 +4,8 @@ import type { CSSProperties } from "react";
 import { cx } from "./cx.js";
 
 export interface SkeletonProps {
-  shape?: "text" | "block" | "circle";
-  /** For text: how many lines. The last one is shorter. */
+  shape?: "text" | "block" | "circle" | "card" | "row";
+  /** For text and row: how many lines. The last one is shorter. */
   lines?: number | undefined;
   /** For circle: matches the avatar sizes. */
   size?: "sm" | "md" | "lg";
@@ -15,6 +15,30 @@ export interface SkeletonProps {
 
 /** A grey shape that stands in for content while it loads (decision 23A). Hidden from screen readers: put aria-busy on the region and announce it there. */
 export function Skeleton({ shape = "block", lines = 1, size = "md", className, style }: SkeletonProps) {
+  if (shape === "card") {
+    return (
+      <span className={cx("np-skeleton-card", className)} aria-hidden="true" style={style}>
+        <span className="np-skeleton np-skeleton--photo" />
+        <span className="np-skeleton-lines">
+          <span className="np-skeleton np-skeleton--text" />
+          <span className="np-skeleton np-skeleton--text np-skeleton--short" />
+        </span>
+      </span>
+    );
+  }
+  if (shape === "row") {
+    const rowLines = lines === 1 ? 2 : lines;
+    return (
+      <span className={cx("np-skeleton-row", className)} aria-hidden="true" style={style}>
+        <span className="np-skeleton np-skeleton--thumb" />
+        <span className="np-skeleton-lines">
+          {Array.from({ length: rowLines }, (_, i) => (
+            <span key={i} className={cx("np-skeleton", "np-skeleton--text", i === rowLines - 1 && "np-skeleton--short")} />
+          ))}
+        </span>
+      </span>
+    );
+  }
   if (shape === "text") {
     return (
       <span className={cx("np-skeleton-lines", className)} aria-hidden="true" style={style}>
