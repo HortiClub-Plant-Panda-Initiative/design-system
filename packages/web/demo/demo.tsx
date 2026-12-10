@@ -1076,21 +1076,9 @@ function NavigationDemo() {
   );
 }
 
-/** The wide lockup. With responsive, phones get the round emblem instead, because the lockup leaves no room for the city and the cart. */
-function Logo({ side = false, responsive = false }: { side?: boolean; responsive?: boolean }) {
-  const cls = ["demo-logo", side && "demo-logo--side", responsive && "demo-logo--responsive"].filter(Boolean).join(" ");
-  return (
-    <a href="#header" className={cls} aria-label="Nursery Panda, home">
-      <img className="demo-logo__wide demo-logo__light" src="/logos/round2/lockup-heritage-light.svg" alt="" />
-      <img className="demo-logo__wide demo-logo__dark" src="/logos/round2/lockup-heritage-dark.svg" alt="" />
-      {responsive ? (
-        <>
-          <img className="demo-logo__mark demo-logo__light" src="/logos/round2/emblem-small-light.svg" alt="" />
-          <img className="demo-logo__mark demo-logo__dark" src="/logos/round2/emblem-small-dark.svg" alt="" />
-        </>
-      ) : null}
-    </a>
-  );
+/** The design site serves the logo drawings from /logos/round2. An app copies them from the package's dist/logo into its own public/logo. */
+function DemoLogo({ href = "#header" }: { href?: string }) {
+  return <Logo href={href} base="/logos/round2" />;
 }
 
 const categories = ["All plants", "Indoor", "Outdoor", "Flowering", "Succulents", "Herbs", "Trees", "Pots", "Soil and care"];
@@ -1110,7 +1098,7 @@ function HeaderDemo() {
       <div className="demo-frame">
         <Header
           hideOnScroll={false}
-          logo={<Logo responsive />}
+          logo={<DemoLogo />}
           city={<CityPicker cities={demoCities} value={city} onChange={setCity} onUseLocation={() => setCity("faisalabad")} />}
           search={<SearchBar label="Search the whole shop" placeholder="Search plants" />}
           actions={
@@ -1145,7 +1133,7 @@ function FooterDemo() {
     <Row label="Footer: logo and tagline, link columns that each have a real heading, and a legal line. Columns stack two across on phones.">
       <div className="demo-frame">
         <Footer
-          logo={<Logo />}
+          logo={<DemoLogo />}
           tagline="Plants from nurseries near you, delivered to your door."
           columns={[
             { title: "Shop", links: [{ label: "Indoor plants", href: "#footer" }, { label: "Outdoor plants", href: "#footer" }, { label: "Pots and soil", href: "#footer" }] },
@@ -1186,7 +1174,7 @@ function PortalDemo() {
               current={current}
               label="Vendor"
               collapsed={collapsed}
-              brand={<Logo side />}
+              brand={<DemoLogo />}
               footer={
                 <Button variant="secondary" block>
                   <LogOut aria-hidden="true" />
@@ -1507,8 +1495,8 @@ function PasswordThemeDemo() {
 function LogoDemo() {
   return (
     <>
-      <Row label="Logo: the name in the display face, a link to the home page. The drawing is still open.">
-        <Logo href="#logo" />
+      <Row label="Logo (locked 9 Dec 2026): the panda seal, the name in the heritage swash with a sprout, and by HortiClub. Light and dark drawings, the page theme picks one. Below 768 px the seal stands in for the whole logo.">
+        <DemoLogo href="#logo" />
       </Row>
       <Row label="Skip link: hidden until the keyboard reaches it. Press Tab at the top of the page to see it.">
         <Text variant="small" tone="muted">The first Tab press on any page shows it in the top left corner.</Text>
@@ -1520,10 +1508,10 @@ function LogoDemo() {
 function Demo() {
   return (
     <>
-      <Block id="logo" title="Logo and skip link" note="The wordmark for the header and footer, and the link that lets a keyboard user jump past the header.">
+      <Block id="logo" title="Logo and skip link" note="The logo for the header and footer, and the link that lets a keyboard user jump past the header.">
         <LogoDemo />
       </Block>
-      <Block id="password-theme" title="Password field and theme switch" note="The password key is words, not an icon, so it reads the same in every language setting. The theme switch remembers the choice and starts from the phone's own light or dark setting.">
+      <Block id="password-theme" title="Password field and theme switch" note="The password key is words, not an icon, so it reads the same in every language setting. The theme switch remembers the choice. A page opens in light until someone changes it (decision 44B).">
         <PasswordThemeDemo />
       </Block>
       <Block id="typography" title="Heading and text" note="The type scale as two pieces, so a page never sets its own font size. Headings use the display face; text uses the body face.">

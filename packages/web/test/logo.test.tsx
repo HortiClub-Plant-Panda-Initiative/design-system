@@ -12,13 +12,24 @@ describe("Logo", () => {
     expect(link).toHaveClass("np-logo");
   });
 
-  it("carries the name for wide screens and the panda for phones, under one accessible name", () => {
-    const { container } = render(<Logo href="/" mascotBase="/pandas" />);
-    expect(container.querySelector(".np-logo__word")).toHaveTextContent("Nursery Panda");
-    const marks = container.querySelectorAll(".np-logo__mark img");
-    expect(marks).toHaveLength(2);
-    expect(marks[0]).toHaveAttribute("src", "/pandas/happy-light.svg");
+  it("carries the locked logo for wide screens and the emblem for phones, under one accessible name", () => {
+    const { container } = render(<Logo href="/" base="/brand" />);
+    const lockup = container.querySelectorAll(".np-logo__lockup img");
+    expect(lockup).toHaveLength(2);
+    expect(lockup[0]).toHaveAttribute("src", "/brand/lockup-heritage-light.svg");
+    expect(lockup[1]).toHaveAttribute("src", "/brand/lockup-heritage-dark.svg");
+    const emblem = container.querySelectorAll(".np-logo__emblem img");
+    expect(emblem).toHaveLength(2);
+    expect(emblem[0]).toHaveAttribute("src", "/brand/emblem-small-light.svg");
+    expect(emblem[1]).toHaveAttribute("src", "/brand/emblem-small-dark.svg");
+    // The drawings repeat the name, so the link's own label is the only name read out.
+    for (const img of [...lockup, ...emblem]) expect(img).toHaveAttribute("alt", "");
     expect(screen.getAllByRole("link")).toHaveLength(1);
+  });
+
+  it("looks for the drawings in /logo unless told otherwise", () => {
+    const { container } = render(<Logo href="/" />);
+    expect(container.querySelector(".np-logo__lockup img")).toHaveAttribute("src", "/logo/lockup-heritage-light.svg");
   });
 
   it("uses the router link it is given, so the page does not reload", () => {

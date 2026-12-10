@@ -42,4 +42,10 @@ const mascotOut = join(pkg, "dist", "mascot");
 mkdirSync(mascotOut, { recursive: true });
 const mascot = readdirSync(mascotSrc).filter((f) => f.endsWith(".svg"));
 for (const f of mascot) copyFileSync(join(mascotSrc, f), join(mascotOut, f));
-console.log(`web: built dist/ (js, d.ts, styles.css from ${styles.length} files, ${mascot.length} mascot drawings)`);
+// The locked logo (heritage swash lockup and the seal), light and dark, travels with the package too (dist/logo). Source: site/logos/round2.
+const logoSrc = join(pkg, "..", "..", "site", "logos", "round2");
+const logoOut = join(pkg, "dist", "logo");
+mkdirSync(logoOut, { recursive: true });
+const logoFiles = ["lockup-heritage-light.svg", "lockup-heritage-dark.svg", "emblem-small-light.svg", "emblem-small-dark.svg", "emblem-light.svg", "emblem-dark.svg", "lockup-stacked-heritage-light.svg", "lockup-stacked-heritage-dark.svg"];
+for (const f of logoFiles) copyFileSync(join(logoSrc, f), join(logoOut, f));
+console.log(`web: built dist/ (js, d.ts, styles.css from ${styles.length} files, ${mascot.length} mascot drawings, ${logoFiles.length} logo drawings)`);

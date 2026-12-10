@@ -3,6 +3,13 @@ import { Badge } from "./badge.js";
 import { cx } from "./cx.js";
 
 /** True while the page is being scrolled down past the top, false when scrolling up or near the top (decision 27B). */
+const REVEAL_EVENT = "np-reveal-header";
+
+/** Brings a header that has slid away back into view, for example to show the cart count after a plant is added. Scrolling on hides it again as usual. */
+export function revealHeader(): void {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(REVEAL_EVENT));
+}
+
 export function useHideOnScroll(enabled: boolean): boolean {
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
@@ -26,9 +33,16 @@ export function useHideOnScroll(enabled: boolean): boolean {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(read);
     };
+    const onReveal = () => {
+      setHidden(false);
+      // Treat the spot where the page is now as the new starting point, so the next small scroll does not hide it at once.
+      last.current = window.scrollY;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener(REVEAL_EVENT, onReveal);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(REVEAL_EVENT, onReveal);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [enabled]);

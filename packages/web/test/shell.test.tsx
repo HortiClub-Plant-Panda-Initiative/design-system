@@ -10,6 +10,7 @@ import {
   Footer,
   Header,
   Mascot,
+  revealHeader,
   PageHeader,
   Pagination,
   pageSlots,
@@ -240,6 +241,18 @@ describe("Header", () => {
       expect(el).toHaveAttribute("data-hidden");
       scrollTo(20);
       expect(el).not.toHaveAttribute("data-hidden");
+    });
+
+    it("comes back when the page asks for it, for example after a plant goes in the cart", () => {
+      render(header());
+      const el = screen.getByRole("banner");
+      scrollTo(300);
+      expect(el).toHaveAttribute("data-hidden");
+      act(() => revealHeader());
+      expect(el).not.toHaveAttribute("data-hidden");
+      // Scrolling on hides it again as before.
+      scrollTo(500);
+      expect(el).toHaveAttribute("data-hidden");
     });
 
     it("stays put when hideOnScroll is off", () => {

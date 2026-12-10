@@ -25,7 +25,7 @@ Open http://localhost:8080.
 Coolify app `design-system` (production environment) builds the Dockerfile from `main`. Auto-deploy is off: after pushing, deploy with the Coolify API (`POST /deploy?uuid=dwlddz0cqyrjhuo5rbl6l4q4`). Fonts: Bricolage Grotesque and Inter (SIL OFL), from the `@fontsource-variable` packages.
 
 ## Status
-Phase 2 working draft. Locked: voice C, the five Fresh Grove colours, fonts, light and dark designed together. Open: logo.
+Phase 2 working draft. Locked: voice C, the five Fresh Grove colours, fonts, light and dark designed together, the logo (9 Dec 2026).
 
 ## Tokens (step 2.8)
 Every colour, font, size, space, radius, shadow and motion value lives in `packages/tokens/src/*.json`, in the W3C design-token format. Each token carries the decision it came from (`$extensions.np.decision`); a value nobody has signed off is marked `proposed`.
@@ -64,6 +64,8 @@ Web app (Next or Vite):
 import { Button } from "@nurserypanda/web";
 <Button variant="secondary">Details</Button>
 ```
+The logo: `<Logo as={Link} href="/" />` draws the locked logo (seal, the name in the heritage swash, "by HortiClub"; light and dark; the seal alone below 768 px). The drawings ship in the package, so copy `node_modules/@nurserypanda/web/dist/logo/*` into your `public/logo/` (or pass `base` to serve them from elsewhere). The page opens in light unless a choice is saved (`themeInitScript`, decision 44B). `revealHeader()` slides a hidden header back into view, for example when a plant is added to the cart.
+
 In a Next layout (a Server Component), put the theme script in the head so the page has its theme before it paints: `import { SkipLink, themeInitScript } from "@nurserypanda/web"` and `<head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>`. `themeInitScript` and `THEME_STORAGE_KEY` live in a file with no hooks (`theme-script.ts`) on purpose. Next hands a Server Component a reference, not the value, for anything exported from a `"use client"` file, and a string passed that way inside the head made the page fail to hydrate for visitors who already had the shared scripts cached (found in step 3.4, release 0.3.6). The web build now fails if a `"use client"` file exports anything but components and functions.
 
 Expo app: wrap the app once in `NpThemeProvider` (light by default, `mode="system"` follows the phone), load `Inter_600SemiBold` and the other Expo font faces named in `tokens/native`, then `import { Button } from "@nurserypanda/native"`. The native package ships ES modules and CommonJS, so Metro and Jest need no extra config.

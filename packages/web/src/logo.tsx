@@ -1,29 +1,33 @@
 import type { ComponentPropsWithoutRef, ElementType } from "react";
 import { cx } from "./cx.js";
-import { Mascot } from "./feedback.js";
 
 export type LogoProps<T extends ElementType = "a"> = {
   /** The element or router link that does the navigating. Default a. Pass your router's Link so the page does not reload. */
   as?: T;
   /** What screen readers announce. */
   label?: string | undefined;
-  /** Where the mascot SVG files are served from, for the phone version. Default "/mascot". */
-  mascotBase?: string | undefined;
+  /** Where the logo drawings are served from. Default "/logo". Copy them from node_modules/@nurserypanda/web/dist/logo. */
+  base?: string | undefined;
 } & Omit<ComponentPropsWithoutRef<T>, "as">;
 
 /**
- * The Nursery Panda logo as a link to the home page. The logo drawing is still open (Phase 2), so for now it is the
- * name in the display face on wide screens and the panda from the mascot set below 768 px, where the name would
- * leave no room for the city and the cart. When the logo is chosen it changes here once and every app gets it with a version bump.
+ * The Nursery Panda logo as a link to the home page. This is the locked logo (9 Dec 2026): the panda seal, the name in
+ * the heritage swash with a sprout growing from the last letter, and "by HortiClub". Below 768 px the seal alone stands in,
+ * so the city and the cart fit in the first row. Both drawings come in light and dark, and the page theme shows one.
  */
-export function Logo<T extends ElementType = "a">({ as, label = "Nursery Panda, home", mascotBase, className, ...rest }: LogoProps<T>) {
+export function Logo<T extends ElementType = "a">({ as, label = "Nursery Panda, home", base = "/logo", className, ...rest }: LogoProps<T>) {
   const Tag: ElementType = as ?? "a";
+  const dir = base.replace(/\/$/, "");
   return (
     <Tag {...rest} aria-label={label} className={cx("np-logo", "np-ring", className)}>
-      <span className="np-logo__word" aria-hidden="true">
-        Nursery <span className="np-logo__accent">Panda</span>
+      <span className="np-logo__lockup" aria-hidden="true">
+        <img className="np-logo__img np-logo__img--light" src={`${dir}/lockup-heritage-light.svg`} alt="" />
+        <img className="np-logo__img np-logo__img--dark" src={`${dir}/lockup-heritage-dark.svg`} alt="" />
       </span>
-      <Mascot pose="happy" base={mascotBase} className="np-logo__mark" />
+      <span className="np-logo__emblem" aria-hidden="true">
+        <img className="np-logo__img np-logo__img--light" src={`${dir}/emblem-small-light.svg`} alt="" />
+        <img className="np-logo__img np-logo__img--dark" src={`${dir}/emblem-small-dark.svg`} alt="" />
+      </span>
     </Tag>
   );
 }

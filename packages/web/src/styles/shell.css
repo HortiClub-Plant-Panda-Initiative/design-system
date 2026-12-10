@@ -192,6 +192,12 @@
   min-height: var(--np-size-control-large);
   padding: var(--np-space-3) var(--np-space-4);
 }
+/* The logo inside the side menu is sized to the menu, not to the header. */
+.np-sidebar__brand .np-logo__lockup .np-logo__img {
+  width: calc(var(--np-layout-menu-min) - var(--np-space-4) * 2);
+  max-width: 100%;
+  height: auto;
+}
 .np-sidebar__list {
   display: grid;
   flex: 1;

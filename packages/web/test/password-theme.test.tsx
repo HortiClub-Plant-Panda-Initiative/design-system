@@ -53,10 +53,23 @@ describe("ThemeToggle", () => {
     expect(await screen.findByRole("button", { name: "Switch to light mode" })).toBeInTheDocument();
   });
 
-  it("the head script applies the saved choice and falls back to the system setting", () => {
+  it("the head script applies the saved choice", () => {
     localStorage.setItem(THEME_STORAGE_KEY, "dark");
     document.documentElement.removeAttribute("data-theme");
     new Function(themeInitScript)();
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+  });
+
+  it("the head script opens in light when nothing is saved, even on a device set to dark (44B)", () => {
+    localStorage.removeItem(THEME_STORAGE_KEY);
+    document.documentElement.removeAttribute("data-theme");
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ matches: query.includes("dark"), media: query })) as typeof window.matchMedia;
+    try {
+      new Function(themeInitScript)();
+    } finally {
+      window.matchMedia = original;
+    }
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
   });
 });
