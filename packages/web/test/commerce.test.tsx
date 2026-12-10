@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CartItem, CategoryCard, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
+import { AddressCard, CartItem, CategoryCard, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const sizes = [
@@ -248,6 +248,36 @@ describe("OrderCard", () => {
     expect(screen.getByText("PKR 3,200")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Track order" })).toBeInTheDocument();
     expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("AddressCard", () => {
+  it("shows the address, marks the default and holds its actions", async () => {
+    const { container } = render(
+      <AddressCard
+        label="Home"
+        recipient="Ayesha Khan"
+        phone="0300 1234567"
+        address="House 12, Street 4, Allama Iqbal Town, Lahore"
+        instructions="Green gate"
+        isDefault
+        actions={<button type="button">Edit</button>}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: "Home", level: 3 })).toBeInTheDocument();
+    expect(screen.getByText("Default")).toBeInTheDocument();
+    expect(screen.getByText("Ayesha Khan, 0300 1234567")).toBeInTheDocument();
+    expect(screen.getByText("House 12, Street 4, Allama Iqbal Town, Lahore")).toBeInTheDocument();
+    expect(screen.getByText("Directions: Green gate")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("leaves out what it was not given", () => {
+    render(<AddressCard label="Work" recipient="Bilal" address="Shop 4, Madina Town, Faisalabad" />);
+    expect(screen.queryByText("Default")).toBeNull();
+    expect(screen.queryByText(/Directions/)).toBeNull();
+    expect(screen.getByText("Bilal")).toBeInTheDocument();
   });
 });
 

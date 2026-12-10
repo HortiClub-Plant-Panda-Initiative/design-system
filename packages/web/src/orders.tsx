@@ -1,7 +1,7 @@
 import { ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@nurserypanda/tokens/commerce";
 import { Check, CircleCheck, House, Package, ShoppingBag, Truck, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { StatusLabel, type StatusTone } from "./badge.js";
+import { StatusLabel, Tag, type StatusTone } from "./badge.js";
 import { cx } from "./cx.js";
 import { Price } from "./price.js";
 
@@ -71,6 +71,44 @@ export function OrderCard({ orderNumber, nurseryName, placedAt, status, itemsSum
           <Price amount={total} />
           {actions ? <div className="np-order-card__actions">{actions}</div> : null}
         </div>
+      </div>
+    </article>
+  );
+}
+
+export interface AddressCardProps {
+  /** The name the person gave the address, for example "Home". */
+  label: string;
+  /** Who receives the plants. */
+  recipient: string;
+  /** Street, area and city, already joined into one line. */
+  address: string;
+  phone?: string | undefined;
+  /** What the rider was told, for example "Green gate". */
+  instructions?: string | undefined;
+  /** Marks the address used first at checkout. */
+  isDefault?: boolean | undefined;
+  /** Buttons at the bottom, such as Edit and Delete. */
+  actions?: ReactNode;
+  className?: string | undefined;
+}
+
+/** One address in the address book: its name, who it is for, the street, and what you can do with it. */
+export function AddressCard({ label, recipient, address, phone, instructions, isDefault, actions, className }: AddressCardProps) {
+  return (
+    <article className={cx("np-card", "np-address-card", className)}>
+      <div className="np-card__body">
+        <div className="np-address-card__head">
+          <h3 className="np-card__title">{label}</h3>
+          {isDefault ? <Tag tone="accent">Default</Tag> : null}
+        </div>
+        <p className="np-address-card__line">
+          {recipient}
+          {phone ? `, ${phone}` : ""}
+        </p>
+        <p className="np-address-card__line">{address}</p>
+        {instructions ? <p className="np-address-card__note">Directions: {instructions}</p> : null}
+        {actions ? <div className="np-address-card__actions">{actions}</div> : null}
       </div>
     </article>
   );

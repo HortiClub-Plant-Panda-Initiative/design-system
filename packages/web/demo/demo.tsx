@@ -56,6 +56,7 @@ import {
   MenuSeparator,
   MenuTrigger,
   NurseryCard,
+  AddressCard,
   OrderCard,
   OrderStatusLabel,
   OrderTimeline,
@@ -976,6 +977,14 @@ function OrdersDemo() {
                 }
               />
             ))}
+          </Grid>
+        </div>
+      </Row>
+      <Row label="Address cards: one address in the address book, with its name, who it is for and what you can do with it. The default is marked in words.">
+        <div className="demo-grid-wrap">
+          <Grid cols={1} colsMd={2} gap="4">
+            <AddressCard label="Home" recipient="Ayesha Khan" phone="0300 1234567" address="House 12, Street 4, Allama Iqbal Town, Lahore" instructions="Green gate" isDefault actions={<><Button variant="secondary">Edit</Button><Button variant="secondary">Delete</Button></>} />
+            <AddressCard label="Work" recipient="Ayesha Khan" phone="0300 1234567" address="Shop 4, Main Boulevard, Gulberg, Lahore" actions={<><Button variant="secondary">Make default</Button><Button variant="secondary">Edit</Button><Button variant="secondary">Delete</Button></>} />
           </Grid>
         </div>
       </Row>
