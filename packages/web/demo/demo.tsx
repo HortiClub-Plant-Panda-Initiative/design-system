@@ -84,6 +84,7 @@ import {
   type SearchSuggestion,
   Select,
   Sidebar,
+  CategoryRow,
   LocationSearch,
   Skeleton,
   TopStrip,
@@ -895,6 +896,18 @@ function LocationSearchDemo() {
   );
 }
 
+function CategoryRowDemo() {
+  const [c, setC] = useState("indoor");
+  const items = ["All", "Indoor plants", "Outdoor plants", "Flowering", "Pots", "Soil", "Seeds", "Tools", "Gifts"].map((label) => ({ value: label.toLowerCase().split(" ")[0] ?? label, label }));
+  return (
+    <Row label="Category row: round pictures that scroll sideways. The chosen one has a green ring and a bold name. Leaves stand in until real photos are set.">
+      <div className="demo-field demo-field--wide">
+        <CategoryRow label="Categories" items={items} value={c} onValueChange={setC} />
+      </div>
+    </Row>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -1674,6 +1687,9 @@ function Demo() {
       </Block>
       <Block id="location-search" title="Address search" note="The delivery address box. Suggestions come from the server as the person types, and a place is chosen with the keyboard or a tap. If nothing matches, it points to the map pin.">
         <LocationSearchDemo />
+      </Block>
+      <Block id="category-row" title="Category row" note="The row of round category pictures under the header on the home page. One category is always chosen. It scrolls sideways by swipe, with the scrollbar hidden.">
+        <CategoryRowDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />

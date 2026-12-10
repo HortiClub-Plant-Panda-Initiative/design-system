@@ -79,3 +79,5 @@ export { BarChart, LineChart, Sparkline, niceTicks } from "./charts.js";
 export type { BarChartProps, ChartSeries, LineChartProps, SparklineProps } from "./charts.js";
 export { LocationSearch } from "./location-search.js";
 export type { LocationSearchProps, LocationSuggestion } from "./location-search.js";
+export { CategoryRow } from "./category-row.js";
+export type { CategoryRowItem, CategoryRowProps } from "./category-row.js";
