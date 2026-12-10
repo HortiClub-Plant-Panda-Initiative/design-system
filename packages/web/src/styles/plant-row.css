@@ -66,15 +66,15 @@
 .np-plant-row__media {
   position: relative;
   flex: none;
-  width: var(--np-size-avatar-lg);
+  width: calc(var(--np-size-avatar-lg) * 2);
 }
 .np-plant-row__picture {
   display: grid;
   place-items: center;
   overflow: hidden;
   box-sizing: border-box;
-  width: var(--np-size-avatar-lg);
-  height: var(--np-size-avatar-lg);
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border: var(--np-border-sticker) solid var(--np-border);
   border-radius: var(--np-radius-card);
   background: var(--np-surface-2);
