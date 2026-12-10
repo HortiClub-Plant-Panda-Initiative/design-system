@@ -1164,6 +1164,21 @@
   margin-top: var(--np-space-4);
 }
 
+/* The panel sits in a narrow column on every screen, so its lines always use the stacked layout, whatever the window width. */
+.np-cart-panel .np-cart-item {
+  grid-template-columns: var(--np-size-avatar-lg) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "photo info price"
+    "actions actions actions";
+  align-items: start;
+}
+.np-cart-panel .np-cart-item__actions {
+  justify-content: space-between;
+}
+.np-cart-panel .np-cart-item__price {
+  min-width: 0;
+}
+
 /* carts-drawer.css */
 /* ---- Carts drawer: one block per nursery, each with its own checkout ---- */
 .np-carts-drawer {
