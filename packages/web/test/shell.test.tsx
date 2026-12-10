@@ -17,6 +17,7 @@ import {
   PortalLayout,
   SearchBar,
   Sidebar,
+  TopStrip,
 } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
@@ -174,6 +175,31 @@ describe("Pagination", () => {
 
   it("renders nothing for a single page", () => {
     const { container } = render(<Pagination page={1} pageCount={1} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("TopStrip", () => {
+  const links = [
+    { label: "Nursery Panda", href: "/", current: true },
+    { label: "Sell with us", href: "https://vendor.example.com" },
+    { label: "Become a rider", href: "https://rider.example.com" },
+  ];
+
+  it("shows each partner link as a real anchor inside a named navigation", async () => {
+    const { container } = render(<TopStrip links={links} label="Our sites" />);
+    const nav = screen.getByRole("navigation", { name: "Our sites" });
+    const anchors = within(nav).getAllByRole("link");
+    expect(anchors).toHaveLength(3);
+    expect(anchors[1]).toHaveAttribute("href", "https://vendor.example.com");
+    expect(anchors[1]).toHaveTextContent("Sell with us");
+    expect(anchors[0]).toHaveAttribute("aria-current", "page");
+    expect(anchors[1]).not.toHaveAttribute("aria-current");
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("renders nothing when there are no links", () => {
+    const { container } = render(<TopStrip links={[]} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

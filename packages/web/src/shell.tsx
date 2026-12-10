@@ -49,6 +49,38 @@ export function useHideOnScroll(enabled: boolean): boolean {
   return hidden;
 }
 
+export interface TopStripLink {
+  label: string;
+  href: string;
+  /** The site the person is on now. Marked for screen readers and shown bolder. */
+  current?: boolean | undefined;
+}
+
+export interface TopStripProps {
+  links: TopStripLink[];
+  /** Name of the navigation, read out by screen readers. */
+  label?: string | undefined;
+  className?: string | undefined;
+}
+
+/** A thin strip above the header with links to the other Nursery Panda sites, such as selling or riding with us. */
+export function TopStrip({ links, label = "Nursery Panda sites", className }: TopStripProps) {
+  if (links.length === 0) return null;
+  return (
+    <nav aria-label={label} className={cx("np-topstrip", className)}>
+      <ul className="np-topstrip__list">
+        {links.map((link) => (
+          <li key={link.href}>
+            <a className="np-topstrip__link" href={link.href} {...(link.current ? { "aria-current": "page" as const } : {})}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export interface HeaderProps {
   /** The logo, usually a link to the home page. */
   logo: ReactNode;

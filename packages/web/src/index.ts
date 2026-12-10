@@ -68,8 +68,8 @@ export { Banner, EmptyState, ErrorState, Mascot } from "./feedback.js";
 export type { BannerProps, BannerTone, EmptyStateProps, ErrorKind, ErrorStateProps, MascotPose, MascotProps } from "./feedback.js";
 export { Breadcrumb, Pagination, pageSlots } from "./navigation.js";
 export type { BreadcrumbProps, Crumb, PaginationProps } from "./navigation.js";
-export { Footer, Header, PageHeader, PortalLayout, Sidebar, revealHeader, useHideOnScroll } from "./shell.js";
-export type { FooterColumn, FooterLink, FooterProps, HeaderProps, NavItem, PageHeaderProps, PortalLayoutProps, SidebarProps } from "./shell.js";
+export { Footer, Header, PageHeader, PortalLayout, Sidebar, TopStrip, revealHeader, useHideOnScroll } from "./shell.js";
+export type { FooterColumn, FooterLink, FooterProps, HeaderProps, NavItem, PageHeaderProps, PortalLayoutProps, SidebarProps, TopStripLink, TopStripProps } from "./shell.js";
 
 export { DataTable, StatCard, TableToolbar } from "./data.js";
 export type { DataTableColumn, DataTableProps, DeltaDirection, SortDirection, StatCardProps, TableSort, TableToolbarProps } from "./data.js";
