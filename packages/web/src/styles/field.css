@@ -390,3 +390,12 @@
   font-family: var(--np-text-small-family);
   font-size: var(--np-text-small-size);
 }
+
+/* ---- Location search inside a dialog: the suggestions sit in the flow, so the dialog grows instead of scrolling inside itself ---- */
+.np-dialog .np-location-search .np-suggest {
+  position: static;
+  inset-inline: auto;
+  max-height: none;
+  margin-top: var(--np-space-3);
+  box-shadow: none;
+}

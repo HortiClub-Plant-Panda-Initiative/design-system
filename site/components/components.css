@@ -2700,6 +2700,15 @@
   font-size: var(--np-text-small-size);
 }
 
+/* ---- Location search inside a dialog: the suggestions sit in the flow, so the dialog grows instead of scrolling inside itself ---- */
+.np-dialog .np-location-search .np-suggest {
+  position: static;
+  inset-inline: auto;
+  max-height: none;
+  margin-top: var(--np-space-3);
+  box-shadow: none;
+}
+
 /* filter-sidebar.css */
 /* ---- Filter sidebar: sort, rating and open now beside the nursery list ---- */
 .np-filters {
@@ -3607,7 +3616,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--np-space-3);
+  gap: var(--np-space-4);
   width: min(calc(100% - var(--np-space-8)), var(--np-layout-dialog-max));
   height: fit-content;
   max-height: calc(100% - var(--np-space-8));
@@ -4271,6 +4280,7 @@
 .np-header__city {
   grid-area: city;
   display: flex;
+  gap: var(--np-space-3);
   min-width: 0;
 }
 .np-header__search {
@@ -4282,7 +4292,7 @@
   grid-area: actions;
   display: flex;
   align-items: center;
-  gap: var(--np-space-2);
+  gap: var(--np-space-3);
 }
 .np-header__categories {
   min-width: 0;
