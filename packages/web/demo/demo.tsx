@@ -85,6 +85,7 @@ import {
   Select,
   Sidebar,
   Skeleton,
+  TopStrip,
   Sparkline,
   Spinner,
   Stack,
@@ -1115,6 +1116,13 @@ function HeaderDemo() {
   return (
     <Row label="Header (35B plus the city button of F2A): logo, city, search and cart on top, categories underneath. Below 768 px the search drops to its own row. On a real page it slides away when you scroll down and returns when you scroll up (27B); here it is pinned open.">
       <div className="demo-frame">
+        <TopStrip
+          links={[
+            { label: "Nursery Panda", href: "#header", current: true },
+            { label: "Sell with us", href: "#header" },
+            { label: "Become a rider", href: "#header" },
+          ]}
+        />
         <Header
           hideOnScroll={false}
           logo={<DemoLogo />}
