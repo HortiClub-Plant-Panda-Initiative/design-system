@@ -5,30 +5,43 @@
   min-height: var(--np-size-control);
   border-radius: var(--np-radius-chip);
   color: var(--np-fg);
-  font-family: var(--np-font-head);
-  font-size: var(--np-text-h3-size);
-  font-weight: var(--np-weight-extrabold);
-  letter-spacing: var(--np-text-h3-tracking);
-  line-height: 1;
   text-decoration: none;
-  white-space: nowrap;
 }
-.np-logo__accent {
-  color: var(--np-action);
+.np-logo__lockup,
+.np-logo__emblem {
+  display: inline-flex;
+  line-height: 0;
 }
-/* Below 768 px the panda stands in for the name, so the city and the cart fit in the first row. */
-.np-logo__mark {
-  display: none;
-}
-.np-logo__mark .np-mascot__img {
+.np-logo__img {
+  display: block;
   width: auto;
+  object-fit: contain;
+}
+.np-logo__lockup .np-logo__img {
+  height: calc(var(--np-size-control-large) * 1.1);
+}
+.np-logo__emblem .np-logo__img {
   height: var(--np-size-control);
 }
+/* The page theme shows one drawing of each. */
+.np-logo__img--dark {
+  display: none;
+}
+[data-theme="dark"] .np-logo__img--light {
+  display: none;
+}
+[data-theme="dark"] .np-logo__img--dark {
+  display: block;
+}
+/* Below 768 px the seal stands in for the whole logo, so the city and the cart fit in the first row. */
+.np-logo__emblem {
+  display: none;
+}
 @media (max-width: 767.98px) {
-  .np-logo__word {
+  .np-logo__lockup {
     display: none;
   }
-  .np-logo__mark {
+  .np-logo__emblem {
     display: inline-flex;
   }
 }
