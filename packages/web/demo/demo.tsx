@@ -918,6 +918,9 @@ function NurseryCards() {
       <div className="demo-grid-wrap">
         <Grid cols={1} colsMd={2} colsLg={3} gap="4">
           <NurseryCard name="Green Corner Nursery" href="#nursery-cards" area="Gulberg" distanceKm={2.4} etaMinutes={35} rating={4.6} reviewCount={120} />
+          <NurseryCard name="Lahore Green House" href="#nursery-cards" area="DHA Phase 5" distanceKm={3.2} etaMinutes={40} rating={4.8} reviewCount={212} deliveryFee={250} freeDeliveryOver={3000} categories={["Indoor plants", "Pots", "Soil"]} badges={["Top rated"]} />
+          <NurseryCard name="Shalimar Plant House" area="Madina Town" distanceKm={6.1} etaMinutes={55} rating={4.1} reviewCount={38} deliveryFee={250} categories={["Outdoor plants"]} closed />
+          <Skeleton shape="card" />
           <NurseryCard name="Shalimar Plant House" href="#nursery-cards" area="Madina Town" distanceKm={6.1} etaMinutes={55} rating={4.1} reviewCount={38} closed />
           <NurseryCard name="Bagh-e-Jinnah Garden Shop" href="#nursery-cards" area="Civil Lines" distanceKm={3.8} etaMinutes={45} />
           <NurseryCard name="A nursery with only its item count known" href="#nursery-cards" itemCount={5} />

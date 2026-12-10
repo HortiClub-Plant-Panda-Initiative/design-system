@@ -739,6 +739,60 @@
   font-weight: var(--np-text-label-sm-weight);
   line-height: var(--np-text-label-sm-lh);
 }
+.np-nursery-card__delivery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--np-space-1) var(--np-space-2);
+  margin: 0;
+  color: var(--np-fg);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-nursery-card__delivery > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
+.np-nursery-card__delivery > span + span::before {
+  content: "\00b7";
+  margin-right: var(--np-space-2);
+}
+.np-nursery-card__categories {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-nursery-card__badges {
+  position: absolute;
+  top: var(--np-space-3);
+  right: var(--np-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--np-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-nursery-card__badges > li {
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-action);
+  color: var(--np-on-action);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-nursery-card--closed .np-nursery-card__delivery {
+  color: var(--np-fg-muted);
+}
 .np-nursery-card--closed .np-photo__img {
   filter: grayscale(1);
 }

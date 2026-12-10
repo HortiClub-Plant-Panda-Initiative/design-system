@@ -154,6 +154,41 @@ describe("NurseryCard", () => {
     expect(await a11yProblems(container)).toEqual([]);
   });
 
+  it("shows the delivery line, the rating row and the category line", async () => {
+    const { container } = render(
+      <NurseryCard
+        name="Green Corner Nursery"
+        href="/nurseries/green-corner"
+        area="Gulberg"
+        etaMinutes={35}
+        distanceKm={2.4}
+        rating={4.5}
+        reviewCount={120}
+        deliveryFee={250}
+        freeDeliveryOver={3000}
+        categories={["Indoor plants", "Pots", "Soil"]}
+      />,
+    );
+    expect(screen.getByText("PKR 250 delivery")).toBeInTheDocument();
+    expect(screen.getByText(/Free over PKR 3,000/)).toBeInTheDocument();
+    expect(screen.getByText("Indoor plants \u00b7 Pots \u00b7 Soil")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /4\.5/ })).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("says free delivery when the fee is 0 and leaves the line out when the fee is not known", () => {
+    const { rerender } = render(<NurseryCard name="Green Corner Nursery" deliveryFee={0} />);
+    expect(screen.getByText("Free delivery")).toBeInTheDocument();
+    rerender(<NurseryCard name="Green Corner Nursery" />);
+    expect(screen.queryByText(/delivery/i)).toBeNull();
+  });
+
+  it("keeps the closed label beside the badges", () => {
+    render(<NurseryCard name="Green Corner Nursery" closed badges={["New", "Top rated"]} deliveryFee={250} />);
+    expect(screen.getByText("Closed now")).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["New", "Top rated"]);
+  });
+
   it("says item, not items, for one", () => {
     render(<NurseryCard name="Small Nursery" itemCount={1} />);
     expect(screen.getByText("1 item")).toBeInTheDocument();
