@@ -87,6 +87,9 @@ import {
   CategoryRow,
   FilterSidebar,
   LocationSearch,
+  missingRequiredOptions,
+  OptionGroup,
+  type OptionGroupData,
   PlantRow,
   Skeleton,
   TopStrip,
@@ -954,6 +957,49 @@ function PlantRowDemo() {
   );
 }
 
+const demoOptionGroups: OptionGroupData[] = [
+  {
+    id: "pot",
+    title: "Pot",
+    required: true,
+    type: "single",
+    options: [
+      { value: "none", label: "No pot" },
+      { value: "clay", label: "Clay pot", price: 350 },
+      { value: "ceramic", label: "Ceramic pot", price: 900 },
+    ],
+  },
+  {
+    id: "extras",
+    title: "Extras",
+    type: "multiple",
+    options: [
+      { value: "soil", label: "Potting soil", price: 200 },
+      { value: "feed", label: "Plant food", price: 150 },
+    ],
+  },
+];
+
+function OptionGroupDemo() {
+  const [selected, setSelected] = useState<Record<string, string[]>>({});
+  const [tried, setTried] = useState(false);
+  const missing = missingRequiredOptions(demoOptionGroups, selected);
+  return (
+    <Row label="Options on a plant. The pot is required: press Add to cart first to see the error, then choose a pot. Extras are optional.">
+      <div className="demo-field demo-field--wide">
+        <Stack gap="3">
+          {demoOptionGroups.map((g) => (
+            <OptionGroup key={g.id} group={g} value={selected[g.id] ?? []} onChange={(v) => setSelected({ ...selected, [g.id]: v })} error={tried && missing.includes(g.id) ? "Choose a pot to continue." : undefined} />
+          ))}
+          <Button onClick={() => setTried(true)} {...(missing.length > 0 ? { "aria-disabled": true } : {})}>
+            Add to cart
+          </Button>
+        </Stack>
+      </div>
+    </Row>
+  );
+}
+
 function GalleryDemo() {
   return (
     <Row label="Photos of one plant: arrows, swipe or the small photos. The first photo loads at once and a video never plays by itself.">
@@ -1742,6 +1788,9 @@ function Demo() {
       </Block>
       <Block id="plant-row" title="Plant row" note="One line of a nursery's plant list. The Add button sits on the picture corner and is a full 44 px target.">
         <PlantRowDemo />
+      </Block>
+      <Block id="option-group" title="Option choice" note="A required choice such as the pot blocks Add to cart until one is chosen, and the error says what to do. Each option shows the price it adds.">
+        <OptionGroupDemo />
       </Block>
       <Block id="gallery" title="Photo gallery" note="The plant page photo area. One large photo, small ones to choose from, previous and next keys, and a swipe on touch screens. Video has controls and never starts on its own.">
         <GalleryDemo />

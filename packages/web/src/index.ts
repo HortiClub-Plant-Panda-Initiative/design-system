@@ -85,3 +85,5 @@ export { FilterSidebar } from "./filter-sidebar.js";
 export type { FilterSidebarProps, SortOption } from "./filter-sidebar.js";
 export { PlantRow } from "./plant-row.js";
 export type { PlantRowProps } from "./plant-row.js";
+export { missingRequiredOptions, OptionGroup } from "./option-group.js";
+export type { OptionData, OptionGroupData, OptionGroupProps } from "./option-group.js";

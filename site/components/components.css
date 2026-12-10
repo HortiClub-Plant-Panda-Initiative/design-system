@@ -3345,6 +3345,80 @@
   }
 }
 
+/* option-group.css */
+/* ---- Option group: a choice on a plant, with the price each option adds ---- */
+.np-option-group {
+  display: grid;
+  gap: var(--np-space-3);
+  box-sizing: border-box;
+  padding: var(--np-space-4);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+}
+.np-option-group--invalid {
+  border-color: var(--np-danger);
+}
+.np-option-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-3);
+}
+.np-option-group__title {
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-text-label-lh);
+}
+.np-option-group__tag {
+  box-sizing: border-box;
+  padding: var(--np-space-0_5) var(--np-space-2);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-chip);
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  line-height: var(--np-text-label-sm-lh);
+}
+.np-option-group__tag--required {
+  background: var(--np-tint);
+  color: var(--np-fg);
+  font-weight: var(--np-weight-bold);
+}
+.np-option-group__checks {
+  display: grid;
+  gap: var(--np-space-2);
+}
+.np-option-group .np-choice__label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--np-space-1) var(--np-space-3);
+}
+.np-option-group__price {
+  color: var(--np-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.np-option-group__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--np-space-2);
+  margin: 0;
+  color: var(--np-danger);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-option-group__error > svg {
+  flex: none;
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+  margin-top: var(--np-space-0_5);
+}
+
 /* overlay.css */
 /* ---- Shared: scrim behind dialogs and drawers ---- */
 .np-overlay {
