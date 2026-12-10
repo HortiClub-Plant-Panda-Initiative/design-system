@@ -1,12 +1,13 @@
 import { formatPrice } from "@nurserypanda/tokens/format";
-import { BellRing, Image as ImageIcon, Store, Trash } from "lucide-react";
+import { BellRing, ChevronRight, Image as ImageIcon, Store, Trash } from "lucide-react";
 import { Dialog as RadixDialog } from "radix-ui";
-import { useId, useRef, type ChangeEvent, type ReactNode } from "react";
+import { useId, useRef, type ChangeEvent, type ElementType, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { Badge, StatusLabel, type StatusTone } from "./badge.js";
 import { Button, IconButton } from "./button.js";
 import { cx } from "./cx.js";
 import { Input } from "./input.js";
 import { Switch } from "./choice.js";
-import { OrderStatusLabel, type OrderStatus } from "./orders.js";
+import { QuantityStepper } from "./stepper.js";
 import { Progress } from "./loading.js";
 import { Price } from "./price.js";
 
@@ -22,11 +23,23 @@ export function StickyActionBar({ children, aboveTabBar = true, className }: Sti
   return <div className={cx("np-action-bar", aboveTabBar && "np-action-bar--above-tabs", className)}>{children}</div>;
 }
 
+/** Where an order stands for the nursery. */
+export type VendorOrderStage = "new" | "preparing" | "ready" | "with-rider" | "done" | "cancelled";
+
+const STAGE: Record<VendorOrderStage, { tone: StatusTone; label: string; pickupLabel?: string }> = {
+  new: { tone: "warning", label: "New" },
+  preparing: { tone: "info", label: "Preparing" },
+  ready: { tone: "success", label: "Ready for the rider", pickupLabel: "Ready to collect" },
+  "with-rider": { tone: "info", label: "With the rider" },
+  done: { tone: "success", label: "Delivered", pickupLabel: "Picked up" },
+  cancelled: { tone: "danger", label: "Cancelled" },
+};
+
 export interface VendorOrderCardProps {
   orderNumber: string;
   /** First name only. */
   customerName: string;
-  status: OrderStatus;
+  stage: VendorOrderStage;
   pickup?: boolean | undefined;
   /** For example "2 plants and 1 pot". */
   itemsSummary: string;
@@ -44,8 +57,9 @@ export interface VendorOrderCardProps {
 }
 
 /** One order in the nursery's list: who, what, how much, how long it has waited, and the next step. */
-export function VendorOrderCard({ orderNumber, customerName, status, pickup = false, itemsSummary, total, minutesWaiting, paymentNote, urgentAfter = 3, href, actions, className }: VendorOrderCardProps) {
-  const waiting = status === "placed";
+export function VendorOrderCard({ orderNumber, customerName, stage, pickup = false, itemsSummary, total, minutesWaiting, paymentNote, urgentAfter = 3, href, actions, className }: VendorOrderCardProps) {
+  const waiting = stage === "new";
+  const info = STAGE[stage];
   const urgent = waiting && minutesWaiting >= urgentAfter;
   return (
     <article className={cx("np-card", "np-vorder", urgent && "np-vorder--urgent", className)}>
@@ -60,7 +74,7 @@ export function VendorOrderCard({ orderNumber, customerName, status, pickup = fa
               customerName
             )}
           </h3>
-          <OrderStatusLabel status={status} pickup={pickup} />
+          <StatusLabel tone={info.tone}>{(pickup ? info.pickupLabel : undefined) ?? info.label}</StatusLabel>
         </div>
         <p className="np-vorder__meta">
           Order {orderNumber}
@@ -283,5 +297,94 @@ export function LedgerRow({ kind, title, date, note, amount, className }: Ledger
         {formatPrice(amount)}
       </span>
     </div>
+  );
+}
+
+export type NavRowProps<T extends ElementType = "a"> = {
+  /** The element or router link that does the navigating. Default a. */
+  as?: T;
+  icon?: ReactNode;
+  title: string;
+  description?: string | undefined;
+  /** A count, such as unread messages. Hidden at 0. */
+  count?: number | undefined;
+  countLabel?: string | undefined;
+} & Omit<ComponentPropsWithoutRef<T>, "as" | "title">;
+
+/** One tappable row of a menu list, such as the rows on More: icon, title, a line under it, and a chevron. */
+export function NavRow<T extends ElementType = "a">({ as, icon, title, description, count, countLabel, className, ...rest }: NavRowProps<T>) {
+  const Tag: ElementType = as ?? "a";
+  return (
+    <Tag {...rest} className={cx("np-navrow", "np-ring", className)}>
+      {icon ? <span className="np-navrow__icon">{icon}</span> : null}
+      <span className="np-navrow__text">
+        <span className="np-navrow__title">{title}</span>
+        {description ? <span className="np-navrow__description">{description}</span> : null}
+      </span>
+      {count !== undefined && count > 0 ? <Badge count={count} label={countLabel} /> : null}
+      <ChevronRight className="np-navrow__chevron" aria-hidden="true" />
+    </Tag>
+  );
+}
+
+export interface VendorPlantRowProps {
+  name: string;
+  /** Address of the cover photo. */
+  photoUrl?: string | undefined;
+  /** For example "Indoor plants". */
+  categoryName?: string | undefined;
+  /** PKR, in whole rupees. */
+  price: number;
+  salePrice?: number | undefined;
+  stock: number;
+  /** At or below this many the row says Low stock. Default 5. */
+  lowStockAt?: number | undefined;
+  available: boolean;
+  /** Shown as a badge, for example "Popular". */
+  badge?: string | undefined;
+  /** True while a change is being saved. */
+  busy?: boolean | undefined;
+  onStockChange: (stock: number) => void;
+  onAvailableChange: (available: boolean) => void;
+  /** Where tapping the name goes, such as the edit page. */
+  href?: string | undefined;
+  /** Router link for the name, if the app has one. */
+  linkAs?: ElementType | undefined;
+  className?: string | undefined;
+}
+
+/** One plant in the nursery's list: photo, name, price, a stock stepper and an Available switch, so the two daily jobs take one tap. */
+export function VendorPlantRow({ name, photoUrl, categoryName, price, salePrice, stock, lowStockAt = 5, available, badge, busy = false, onStockChange, onAvailableChange, href, linkAs, className }: VendorPlantRowProps) {
+  const soldOut = stock <= 0;
+  const low = !soldOut && stock <= lowStockAt;
+  const Link: ElementType = linkAs ?? "a";
+  return (
+    <article className={cx("np-vplant", !available && "np-vplant--off", className)} aria-busy={busy || undefined}>
+      <div className="np-vplant__photo">{photoUrl ? <img src={photoUrl} alt="" /> : <Store aria-hidden="true" />}</div>
+      <div className="np-vplant__main">
+        <h3 className="np-vplant__name">
+          {href ? (
+            <Link className="np-vplant__link np-ring" {...(linkAs ? { to: href } : { href })}>
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </h3>
+        <p className="np-vplant__meta">
+          {categoryName ? `${categoryName}. ` : ""}
+          <Price amount={salePrice ?? price} {...(salePrice !== undefined && salePrice < price ? { original: price } : {})} />
+        </p>
+        <div className="np-vplant__flags">
+          {soldOut ? <StatusLabel tone="danger">Sold out</StatusLabel> : null}
+          {low ? <StatusLabel tone="warning">Low stock</StatusLabel> : null}
+          {badge ? <StatusLabel tone="neutral" icon={false}>{badge}</StatusLabel> : null}
+        </div>
+      </div>
+      <div className="np-vplant__controls">
+        <QuantityStepper label={`${name} stock`} value={stock} min={0} max={9999} onValueChange={onStockChange} />
+        <Switch label="Available" checked={available} onCheckedChange={onAvailableChange} aria-label={`${name} available`} />
+      </div>
+    </article>
   );
 }
