@@ -340,6 +340,14 @@ describe("OrderTimeline", () => {
     expect(screen.getAllByRole("listitem").some((li) => li.hasAttribute("aria-current"))).toBe(false);
   });
 
+  it("uses the words of a collected order when the order is picked up at the nursery", () => {
+    render(<OrderTimeline status="on-the-way" pickup />);
+    const items = screen.getAllByRole("listitem");
+    expect(items[1]).toHaveTextContent("Being prepared, Done");
+    expect(items[2]).toHaveTextContent("Ready to collect, Now");
+    expect(items[3]).toHaveTextContent("Collected, Next");
+  });
+
   it("shows only the steps a cancelled order got through, then Cancelled", () => {
     render(<OrderTimeline status="cancelled" times={{ placed: "2:10 pm", packing: "2:25 pm", cancelled: "2:40 pm" }} />);
     expect(states("cancelled")).toEqual(["done", "done", "cancelled"]);
