@@ -1,5 +1,5 @@
 import { formatPrice } from "@nurserypanda/tokens/format";
-import { BellRing, Check, ChevronRight, FileText, Image as ImageIcon, Store, Trash, Upload } from "lucide-react";
+import { BellRing, Check, ChevronRight, Image as ImageIcon, Plus, Store, Trash } from "lucide-react";
 import { Dialog as RadixDialog } from "radix-ui";
 import { useId, useRef, useState, type ChangeEvent, type DragEvent, type ElementType, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { Badge, StatusLabel, type StatusTone } from "./badge.js";
@@ -441,7 +441,7 @@ export function FileDrop({ label, help, file, error, onSelect, onRemove, accept 
         {file ? (
           <div className="np-drop__file">
             <span className="np-drop__tick" aria-hidden="true">
-              {placed ? <Check /> : <FileText />}
+              {placed ? <Check /> : <ImageIcon />}
             </span>
             <span className="np-drop__name">
               <span className="np-drop__filename">{file.name}</span>
@@ -458,7 +458,7 @@ export function FileDrop({ label, help, file, error, onSelect, onRemove, accept 
           </div>
         ) : (
           <button type="button" className="np-drop__empty" onClick={() => input.current?.click()}>
-            <Upload aria-hidden="true" />
+            <Plus aria-hidden="true" />
             <span className="np-drop__prompt">Drop a file here or choose one</span>
             {help ? <span className="np-drop__meta">{help}</span> : null}
           </button>
