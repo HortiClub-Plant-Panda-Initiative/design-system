@@ -4117,6 +4117,55 @@ html::-webkit-scrollbar-thumb {
   color: var(--np-action);
 }
 
+.np-detail-list {
+  margin: 0;
+  padding: 0;
+}
+.np-detail-list__row {
+  display: grid;
+  grid-template-columns: var(--np-size-avatar) 1fr;
+  grid-template-areas:
+    "icon label"
+    "icon value";
+  column-gap: var(--np-space-3);
+  align-items: center;
+  padding: var(--np-space-3) var(--np-space-5);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+}
+.np-detail-list__row:last-child {
+  border-bottom: 0;
+}
+.np-detail-list__icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: var(--np-size-avatar);
+  height: var(--np-size-avatar);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-round);
+  background: var(--np-tint);
+  color: var(--np-fg);
+}
+.np-detail-list__icon > svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-detail-list__row > dt {
+  grid-area: label;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-detail-list__row > dd {
+  grid-area: value;
+  margin: 0;
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+}
+
 /* plant-row.css */
 /* ---- Plant row: name, price and badge on the left, picture with the Add button on the right ---- */
 .np-plant-row {
