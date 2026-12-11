@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AddressCard, CartItem, CategoryCard, CategoryLinks, DetailList, HoursList, InfoList, RadioGroup, RadioTile, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
+import { AddressCard, CartItem, CategoryCard, CategoryLinks, DetailList, HoursList, OrderLines, InfoList, RadioGroup, RadioTile, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const sizes = [
@@ -460,6 +460,13 @@ describe("QA round 1 parts", () => {
     const { container } = render(<DetailList id="d" title="Collect from Green Corner" rows={[{ icon: <svg aria-hidden="true" />, label: "Address", value: "Gulberg, Lahore" }]} />);
     expect(screen.getByText("Address")).toBeInTheDocument();
     expect(screen.getByText("Gulberg, Lahore")).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("OrderLines shows photo, name, size, quantity and price", async () => {
+    const { container } = render(<OrderLines label="Items" lines={[{ id: "1", name: "Pothos", detail: "Medium pot", quantity: 2, image: "/p.jpg", price: "PKR 3,680" }]} />);
+    expect(screen.getByText("Pothos")).toBeInTheDocument();
+    expect(screen.getByText("Quantity 2")).toBeInTheDocument();
     expect(await a11yProblems(container)).toEqual([]);
   });
 

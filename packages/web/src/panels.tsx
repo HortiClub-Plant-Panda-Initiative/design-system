@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Leaf } from "lucide-react";
 import type { ReactNode } from "react";
 import { cx } from "./cx.js";
 
@@ -114,5 +114,42 @@ export function DetailList({ title, rows, headingLevel = 2, id, className }: Det
         ))}
       </dl>
     </section>
+  );
+}
+
+export interface OrderLine {
+  id: string;
+  name: string;
+  /** The size or pot, for example "Medium ceramic pot". */
+  detail?: string | undefined;
+  quantity: number;
+  image?: string | undefined;
+  /** The line price, for example a Price. */
+  price: ReactNode;
+}
+
+export interface OrderLinesProps {
+  /** Name of the list for screen readers, for example "Items in your order". */
+  label: string;
+  lines: OrderLine[];
+  className?: string | undefined;
+}
+
+/** What is in the order: a small photo, the name and size, how many, and the line price. */
+export function OrderLines({ label, lines, className }: OrderLinesProps) {
+  return (
+    <ul aria-label={label} className={cx("np-order-lines", className)}>
+      {lines.map((line) => (
+        <li key={line.id} className="np-order-lines__item">
+          <span className="np-order-lines__photo">{line.image ? <img src={line.image} alt="" loading="lazy" /> : <Leaf aria-hidden="true" />}</span>
+          <span className="np-order-lines__text">
+            <span className="np-order-lines__name">{line.name}</span>
+            {line.detail ? <span className="np-order-lines__detail">{line.detail}</span> : null}
+            <span className="np-order-lines__detail">Quantity {line.quantity}</span>
+          </span>
+          <span className="np-order-lines__price">{line.price}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
