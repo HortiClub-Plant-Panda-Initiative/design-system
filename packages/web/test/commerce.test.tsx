@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AddressCard, CartItem, CategoryCard, CategoryLinks, HoursList, InfoList, RadioGroup, RadioTile, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
+import { AddressCard, CartItem, CategoryCard, CategoryLinks, DetailList, HoursList, InfoList, RadioGroup, RadioTile, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const sizes = [
@@ -453,6 +453,13 @@ describe("QA round 1 parts", () => {
     );
     expect(screen.getByText("(today)")).toBeInTheDocument();
     expect(screen.getByText("Pay cash to the rider.")).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("DetailList shows each fact with its label", async () => {
+    const { container } = render(<DetailList id="d" title="Collect from Green Corner" rows={[{ icon: <svg aria-hidden="true" />, label: "Address", value: "Gulberg, Lahore" }]} />);
+    expect(screen.getByText("Address")).toBeInTheDocument();
+    expect(screen.getByText("Gulberg, Lahore")).toBeInTheDocument();
     expect(await a11yProblems(container)).toEqual([]);
   });
 

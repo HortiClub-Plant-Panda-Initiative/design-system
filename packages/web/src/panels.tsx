@@ -75,3 +75,44 @@ export function InfoList({ title, items, headingLevel = 2, id, className }: Info
     </section>
   );
 }
+
+export interface DetailRow {
+  /** An icon from the approved set. */
+  icon: ReactNode;
+  /** What the line is about, for example "Address". */
+  label: string;
+  value: ReactNode;
+}
+
+export interface DetailListProps {
+  title: string;
+  rows: DetailRow[];
+  headingLevel?: 2 | 3;
+  id?: string | undefined;
+  className?: string | undefined;
+}
+
+/** A bordered panel of facts, each with an icon, a small label and the value: where to collect an order, when it is ready. */
+export function DetailList({ title, rows, headingLevel = 2, id, className }: DetailListProps) {
+  const Heading = `h${headingLevel}` as "h2" | "h3";
+  return (
+    <section className={cx("np-panel", className)} aria-labelledby={id}>
+      <div className="np-panel__head">
+        <Heading className="np-panel__title" id={id}>
+          {title}
+        </Heading>
+      </div>
+      <dl className="np-detail-list">
+        {rows.map((row) => (
+          <div key={row.label} className="np-detail-list__row">
+            <span className="np-detail-list__icon" aria-hidden="true">
+              {row.icon}
+            </span>
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
