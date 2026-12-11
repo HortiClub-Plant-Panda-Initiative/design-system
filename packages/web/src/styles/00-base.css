@@ -17,3 +17,25 @@
   outline: var(--np-border-ring) solid var(--np-focus);
   outline-offset: var(--np-border-ring-offset);
 }
+
+/* Scrollbars: a slim bar in the site colours, in light and dark. Parts that hide their own (chip rows, tabs) still do. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--np-action) var(--np-surface-2);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--np-action) transparent;
+}
+html::-webkit-scrollbar {
+  width: var(--np-space-3);
+  height: var(--np-space-3);
+}
+html::-webkit-scrollbar-track {
+  background: var(--np-surface-2);
+}
+html::-webkit-scrollbar-thumb {
+  border: var(--np-border-divider) solid var(--np-surface-2);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-action);
+}

@@ -68,13 +68,17 @@ export interface PlantCardProps {
    */
   onAdd: (variant: string) => void | Promise<void>;
   labels?: { add?: string; adding?: string; added?: string; outOfStock?: string; size?: string; addedAnnouncement?: string };
+  /** Whether the plant is saved. Used with onSavedChange, which draws a heart on the photo. */
+  saved?: boolean | undefined;
+  onSavedChange?: ((saved: boolean) => void) | undefined;
+  saveLabels?: { save?: string; remove?: string } | undefined;
   className?: string | undefined;
 }
 
 const ADDED_MS = 2000;
 
 /** The plant card with the size picker built in (decision 30D): photo, discount, care tags, price, sizes, Add to cart. */
-export function PlantCard({ name, href, image, imageAlt, priority, nursery, tags, variants, defaultVariant, onVariantChange, onAdd, labels, className }: PlantCardProps) {
+export function PlantCard({ name, href, image, imageAlt, priority, nursery, tags, variants, defaultVariant, onVariantChange, onAdd, labels, saved = false, onSavedChange, saveLabels, className }: PlantCardProps) {
   const first = variants.find((v) => !v.outOfStock) ?? variants[0];
   const [chosen, setChosen] = useState(defaultVariant ?? first?.value ?? "");
   const [added, setAdded] = useState(false);
@@ -121,6 +125,16 @@ export function PlantCard({ name, href, image, imageAlt, priority, nursery, tags
     <article className={cx("np-card", "np-plant-card", href && "np-card--interactive", className)}>
       <Photo src={image} alt={imageAlt} fallback={<Leaf aria-hidden="true" />} ratio="square" priority={priority}>
         {off > 0 ? <span className="np-plant-card__off">{off}% off</span> : null}
+        {onSavedChange ? (
+          <IconButton
+            label={saved ? (saveLabels?.remove ?? `Remove ${name} from saved`) : (saveLabels?.save ?? `Save ${name}`)}
+            className="np-plant-card__save"
+            aria-pressed={saved}
+            onClick={() => onSavedChange(!saved)}
+          >
+            <Heart aria-hidden="true" />
+          </IconButton>
+        ) : null}
       </Photo>
       <div className="np-card__body">
         <h3 className="np-card__title">{title}</h3>
@@ -203,6 +217,8 @@ export interface NurseryCardProps {
   closedLabel?: string | undefined;
   /** Delivery fee to the chosen address. 0 shows "Free delivery". Leave out while no address is chosen. */
   deliveryFee?: number | undefined;
+  /** The fee is the lowest one, not the fee to this visitor. The card says "from". */
+  deliveryFrom?: boolean | undefined;
   /** Order total above which delivery is free. */
   freeDeliveryOver?: number | undefined;
   /** What the nursery sells, shown as one line. */
@@ -219,7 +235,7 @@ export interface NurseryCardProps {
 }
 
 /** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and item count are known. */
-export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", deliveryFee, freeDeliveryOver, categories, badges, saved = false, onSavedChange, saveLabels, className }: NurseryCardProps) {
+export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", deliveryFee, deliveryFrom, freeDeliveryOver, categories, badges, saved = false, onSavedChange, saveLabels, className }: NurseryCardProps) {
   const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || itemCount !== undefined;
   return (
     <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
@@ -282,7 +298,7 @@ export function NurseryCard({ name, href, image, imageAlt, priority, area, dista
         {deliveryFee !== undefined ? (
           <p className="np-nursery-card__delivery">
             <Bike aria-hidden="true" />
-            <span>{deliveryFee === 0 ? "Free delivery" : `${formatPrice(deliveryFee)} delivery`}</span>
+            <span>{deliveryFee === 0 ? "Free delivery" : deliveryFrom ? `Delivery from ${formatPrice(deliveryFee)}` : `${formatPrice(deliveryFee)} delivery`}</span>
             {freeDeliveryOver !== undefined && deliveryFee > 0 ? <span>Free over {formatPrice(freeDeliveryOver)}</span> : null}
           </p>
         ) : null}

@@ -74,3 +74,56 @@
   text-decoration: underline;
   text-underline-offset: var(--np-space-1);
 }
+
+/* ---- Category links: large pictures, each a link. They scroll sideways on a phone and sit in one row on a wide screen. ---- */
+.np-category-links {
+  overflow-x: auto;
+  padding: var(--np-border-ring-offset) var(--np-border-ring);
+  margin: calc(var(--np-border-ring-offset) * -1) calc(var(--np-border-ring) * -1);
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.np-category-links::-webkit-scrollbar {
+  display: none;
+}
+.np-category-links__list {
+  display: flex;
+  gap: var(--np-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-category-links__item {
+  display: grid;
+  justify-items: center;
+  gap: var(--np-space-3);
+  width: calc(var(--np-size-avatar-lg) * 2);
+  color: var(--np-fg);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.np-category-links__item .np-category-row__picture {
+  width: calc(var(--np-size-avatar-lg) * 2);
+  height: calc(var(--np-size-avatar-lg) * 2);
+}
+.np-category-links__item .np-category-row__picture > svg {
+  width: var(--np-size-icon-lg);
+  height: var(--np-size-icon-lg);
+}
+.np-category-links__item .np-category-row__label {
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+}
+@media (hover: hover) {
+  .np-category-links__item:hover .np-category-row__picture {
+    background: var(--np-tint);
+    border-color: var(--np-action);
+  }
+  .np-category-links__item:hover .np-category-row__label {
+    text-decoration: underline;
+    text-underline-offset: var(--np-space-1);
+  }
+}
