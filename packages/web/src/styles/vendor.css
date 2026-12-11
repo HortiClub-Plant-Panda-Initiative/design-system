@@ -157,17 +157,10 @@
 }
 .np-hours__times .np-input {
   flex: 1 1 0;
-  min-width: calc(var(--np-size-control) * 3);
+  min-width: 0;
 }
 .np-hours__closed {
   color: var(--np-fg-muted);
-}
-@media (min-width: 768px) {
-  .np-hours__row {
-    grid-template-columns: calc(var(--np-size-control) * 3) minmax(0, 1fr);
-    column-gap: var(--np-space-6);
-    align-items: center;
-  }
 }
 
 .np-upload {
