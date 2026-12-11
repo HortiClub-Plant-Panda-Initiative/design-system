@@ -54,29 +54,37 @@ export interface TopStripLink {
   href: string;
   /** The site the person is on now. Marked for screen readers and shown bolder. */
   current?: boolean | undefined;
+  /** A small icon before the words. */
+  icon?: ReactNode;
 }
 
 export interface TopStripProps {
   links: TopStripLink[];
+  /** A short line on the left, for example what the site is. Hidden on narrow screens. */
+  message?: string | undefined;
   /** Name of the navigation, read out by screen readers. */
   label?: string | undefined;
   className?: string | undefined;
 }
 
 /** A thin strip above the header with links to the other Nursery Panda sites, such as selling or riding with us. */
-export function TopStrip({ links, label = "Nursery Panda sites", className }: TopStripProps) {
+export function TopStrip({ links, message, label = "Nursery Panda sites", className }: TopStripProps) {
   if (links.length === 0) return null;
   return (
     <nav aria-label={label} className={cx("np-topstrip", className)}>
-      <ul className="np-topstrip__list">
-        {links.map((link) => (
-          <li key={link.href}>
-            <a className="np-topstrip__link" href={link.href} {...(link.current ? { "aria-current": "page" as const } : {})}>
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="np-topstrip__inner">
+        {message ? <p className="np-topstrip__message">{message}</p> : null}
+        <ul className="np-topstrip__list">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a className="np-topstrip__link np-ring" href={link.href} {...(link.current ? { "aria-current": "page" as const } : {})}>
+                {link.icon ? <span className="np-topstrip__icon" aria-hidden="true">{link.icon}</span> : null}
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }

@@ -86,17 +86,32 @@
 /* ---- Top strip: links to the other Nursery Panda sites ---- */
 .np-topstrip {
   border-bottom: var(--np-border-sticker) solid var(--np-border);
-  background: var(--np-surface-2);
-  color: var(--np-fg);
+  background: var(--np-forest-800);
+  color: var(--np-forest-50);
 }
-.np-topstrip__list {
+.np-topstrip__inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--np-space-4);
   box-sizing: border-box;
   max-width: var(--np-layout-page-max);
   margin: 0 auto;
   padding: var(--np-space-1) var(--np-space-4);
+}
+.np-topstrip__message {
+  display: none;
+  margin: 0;
+  font-family: var(--np-text-label-sm-family);
+  font-size: var(--np-text-label-sm-size);
+  color: var(--np-forest-200);
+}
+.np-topstrip__list {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-2);
+  margin: 0 0 0 auto;
+  padding: 0;
   list-style: none;
   overflow-x: auto;
   white-space: nowrap;
@@ -104,17 +119,38 @@
 .np-topstrip__link {
   display: inline-flex;
   align-items: center;
+  gap: var(--np-space-2);
+  box-sizing: border-box;
   min-height: var(--np-size-control-small);
+  padding: 0 var(--np-space-3);
+  border: var(--np-border-divider) solid var(--np-forest-400);
+  border-radius: var(--np-radius-chip);
   font-family: var(--np-text-label-sm-family);
   font-size: var(--np-text-label-sm-size);
+  font-weight: var(--np-text-label-sm-weight);
   color: inherit;
   text-decoration: none;
 }
+.np-topstrip__icon {
+  display: inline-flex;
+}
+.np-topstrip__icon > svg {
+  width: var(--np-size-icon-sm);
+  height: var(--np-size-icon-sm);
+}
 .np-topstrip__link:hover {
-  text-decoration: underline;
+  background: var(--np-forest-700);
 }
 .np-topstrip__link[aria-current="page"] {
   font-weight: var(--np-weight-bold);
+}
+.np-topstrip .np-ring:focus-visible {
+  outline-color: var(--np-forest-50);
+}
+@media (min-width: 768px) {
+  .np-topstrip__message {
+    display: block;
+  }
 }
 
 /* ---- Footer ---- */
