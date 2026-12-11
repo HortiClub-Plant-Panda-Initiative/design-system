@@ -26,12 +26,14 @@ export type HeadingProps = {
   level?: HeadingLevel | undefined;
   /** A different size from the level, for example a level 2 that looks like a level 1. */
   look?: HeadingLook | undefined;
+  /** Puts a short accent bar under the heading, for the title of a page or a home section. */
+  accent?: boolean | undefined;
 } & ComponentPropsWithoutRef<"h1">;
 
 const lookFor = (level: HeadingLevel): HeadingLook => (level === 1 ? "h1" : level === 2 ? "h2" : "h3");
 
 /** A heading in the display face. Level 1 is the page title: one per page. */
-export function Heading({ level = 2, look, className, ...rest }: HeadingProps) {
+export function Heading({ level = 2, look, accent = false, className, ...rest }: HeadingProps) {
   const Tag = `h${level}` as ElementType;
-  return <Tag {...rest} className={cx("np-heading", `np-heading--${look ?? lookFor(level)}`, className)} />;
+  return <Tag {...rest} className={cx("np-heading", `np-heading--${look ?? lookFor(level)}`, accent && "np-heading--accent", className)} />;
 }

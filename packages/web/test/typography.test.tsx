@@ -23,6 +23,17 @@ describe("Heading", () => {
     expect(h).toHaveClass("np-heading--display");
   });
 
+  it("adds the accent bar only when asked", () => {
+    render(
+      <>
+        <Heading accent>With bar</Heading>
+        <Heading>Plain</Heading>
+      </>,
+    );
+    expect(screen.getByRole("heading", { name: "With bar" })).toHaveClass("np-heading--accent");
+    expect(screen.getByRole("heading", { name: "Plain" })).not.toHaveClass("np-heading--accent");
+  });
+
   it("defaults to level 2", () => {
     render(<Heading>Section</Heading>);
     expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();

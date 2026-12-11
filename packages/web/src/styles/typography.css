@@ -27,6 +27,15 @@
   font-weight: var(--np-text-h3-weight);
   line-height: var(--np-text-h3-lh);
 }
+.np-heading--accent::after {
+  content: "";
+  display: block;
+  width: var(--np-size-control-large);
+  height: var(--np-space-1);
+  margin-top: var(--np-space-2);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-accent);
+}
 
 .np-text {
   margin: 0;

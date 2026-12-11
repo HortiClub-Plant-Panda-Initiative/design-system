@@ -819,18 +819,24 @@ html::-webkit-scrollbar-thumb {
   align-items: center;
   gap: var(--np-space-1) var(--np-space-2);
   margin: 0;
+  padding: var(--np-space-2) var(--np-space-3);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-success-tint);
   color: var(--np-fg);
+  font-weight: var(--np-weight-bold);
   font-family: var(--np-text-small-family);
   font-size: var(--np-text-small-size);
   line-height: var(--np-text-small-lh);
 }
 .np-nursery-card__delivery > svg {
   flex: none;
+  color: var(--np-success);
   width: var(--np-size-icon-sm);
   height: var(--np-size-icon-sm);
 }
 .np-nursery-card__delivery > span + span {
   color: var(--np-fg-muted);
+  font-weight: var(--np-weight-regular);
 }
 .np-nursery-card__categories {
   margin: 0;
@@ -5486,6 +5492,15 @@ html::-webkit-scrollbar-thumb {
   font-size: var(--np-text-h3-size);
   font-weight: var(--np-text-h3-weight);
   line-height: var(--np-text-h3-lh);
+}
+.np-heading--accent::after {
+  content: "";
+  display: block;
+  width: var(--np-size-control-large);
+  height: var(--np-space-1);
+  margin-top: var(--np-space-2);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-accent);
 }
 
 .np-text {
