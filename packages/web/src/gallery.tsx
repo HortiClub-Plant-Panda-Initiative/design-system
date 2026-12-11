@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
-import { useState, type TouchEvent } from "react";
+import { useState, type MouseEvent, type TouchEvent } from "react";
 import { cx } from "./cx.js";
 
 export interface GalleryItem {
@@ -28,10 +28,11 @@ export interface GalleryProps {
 
 const SWIPE = 40;
 
-/** A large photo with a row of small ones to choose from. Arrows and a swipe on the photo also move through them. The first photo loads at once; the rest wait until chosen. */
+/** A large photo with a row of small ones to choose from. On a wide screen with a mouse, hovering the photo shows a magnified view beside it. Arrows and a swipe on the photo also move through them. The first photo loads at once; the rest wait until chosen. */
 export function Gallery({ items, label, sizes, emptyLabel = "No photo yet", labels, className }: GalleryProps) {
   const [index, setIndex] = useState(0);
   const [touchX, setTouchX] = useState<number | null>(null);
+  const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const text = {
     previous: "Previous photo",
     next: "Next photo",
@@ -63,9 +64,21 @@ export function Gallery({ items, label, sizes, emptyLabel = "No photo yet", labe
     else if (start - end > SWIPE) go(at + 1);
   };
 
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (item.type === "video" || (e.target as HTMLElement).closest("button")) {
+      setZoom(null);
+      return;
+    }
+    const box = e.currentTarget.getBoundingClientRect();
+    setZoom({
+      x: Math.min(100, Math.max(0, ((e.clientX - box.left) / box.width) * 100)),
+      y: Math.min(100, Math.max(0, ((e.clientY - box.top) / box.height) * 100)),
+    });
+  };
+
   return (
     <section aria-roledescription="carousel" aria-label={label} className={cx("np-gallery", className)}>
-      <div className="np-gallery__stage" onTouchStart={(e) => setTouchX(e.touches[0]?.clientX ?? null)} onTouchEnd={onTouchEnd}>
+      <div className="np-gallery__stage" onMouseMove={onMove} onMouseLeave={() => setZoom(null)} onTouchStart={(e) => setTouchX(e.touches[0]?.clientX ?? null)} onTouchEnd={onTouchEnd}>
         {item.type === "video" ? (
           <video key={item.src} className="np-gallery__media" src={item.src} controls playsInline preload="metadata" aria-label={item.alt} />
         ) : (
@@ -97,6 +110,13 @@ export function Gallery({ items, label, sizes, emptyLabel = "No photo yet", labe
           {total > 1 ? `Photo ${at + 1} of ${total}` : ""}
         </span>
       </div>
+      {zoom && item.type !== "video" ? (
+        <div
+          className="np-gallery__zoom"
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${item.src}")`, backgroundPosition: `${zoom.x}% ${zoom.y}%` }}
+        />
+      ) : null}
       {total > 1 ? (
         <ul className="np-gallery__thumbs">
           {items.map((thumb, i) => (
