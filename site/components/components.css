@@ -2888,6 +2888,7 @@ html::-webkit-scrollbar-thumb {
 /* gallery.css */
 /* ---- Gallery: one large photo, small ones to choose from ---- */
 .np-gallery {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--np-space-3);
@@ -3014,6 +3015,31 @@ html::-webkit-scrollbar-thumb {
   }
   .np-gallery__thumbs {
     justify-content: center;
+  }
+}
+
+/* The magnified view beside the photo: only where there is room and a mouse to point with. */
+.np-gallery__zoom {
+  display: none;
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .np-gallery__stage {
+    cursor: zoom-in;
+  }
+  .np-gallery__zoom {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + var(--np-space-4));
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: var(--np-border-sticker) solid var(--np-border);
+    border-radius: var(--np-radius-card);
+    background-color: var(--np-surface);
+    background-repeat: no-repeat;
+    background-size: 220%;
+    pointer-events: none;
   }
 }
 

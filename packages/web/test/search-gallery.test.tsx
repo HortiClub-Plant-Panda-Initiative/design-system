@@ -87,6 +87,17 @@ describe("Gallery", () => {
     { src: "/c.mp4", alt: "Monstera in bloom", type: "video" as const },
   ];
 
+  it("shows a magnified view while the mouse is over the photo and hides it when it leaves", async () => {
+    const { container } = render(<Gallery items={items} label="Photos of Monstera" />);
+    const stage = container.querySelector(".np-gallery__stage") as HTMLElement;
+    expect(container.querySelector(".np-gallery__zoom")).toBeNull();
+    await userEvent.hover(stage);
+    await userEvent.pointer({ target: stage, coords: { clientX: 5, clientY: 5 } });
+    expect(container.querySelector(".np-gallery__zoom")).not.toBeNull();
+    await userEvent.unhover(stage);
+    expect(container.querySelector(".np-gallery__zoom")).toBeNull();
+  });
+
   it("shows the first photo first and moves with the arrows and the small photos", async () => {
     const { container } = render(<Gallery items={items} label="Photos of Monstera" />);
     expect(screen.getByRole("img", { name: "Monstera, whole plant" })).toHaveAttribute("fetchpriority", "high");
