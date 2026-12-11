@@ -1,7 +1,7 @@
 import { formatPrice } from "@nurserypanda/tokens/format";
-import { BellRing, ChevronRight, Image as ImageIcon, Store, Trash } from "lucide-react";
+import { BellRing, Check, ChevronRight, Image as ImageIcon, Plus, Store, Trash } from "lucide-react";
 import { Dialog as RadixDialog } from "radix-ui";
-import { useId, useRef, type ChangeEvent, type ElementType, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { useId, useRef, useState, type ChangeEvent, type DragEvent, type ElementType, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { Badge, StatusLabel, type StatusTone } from "./badge.js";
 import { Button, IconButton } from "./button.js";
 import { cx } from "./cx.js";
@@ -386,5 +386,89 @@ export function VendorPlantRow({ name, photoUrl, categoryName, price, salePrice,
         <Switch label="Available" checked={available} onCheckedChange={onAvailableChange} aria-label={`${name} available`} />
       </div>
     </article>
+  );
+}
+
+export interface FileDropProps {
+  label: string;
+  /** One line about what to add, for example "Clear photo or PDF of the front." */
+  help?: string | undefined;
+  /** The file that has been placed. */
+  file?: File | null | undefined;
+  /** What is wrong and how to fix it. Shown in red under the drop area. */
+  error?: string | undefined;
+  onSelect: (file: File) => void;
+  onRemove?: (() => void) | undefined;
+  accept?: string | undefined;
+  className?: string | undefined;
+}
+
+const fileSize = (bytes: number): string => (bytes >= 1_000_000 ? `${(bytes / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1000))} KB`);
+
+/** A drop area for one document. Drop a file or press to choose one; a green tick shows when it is in place. */
+export function FileDrop({ label, help, file, error, onSelect, onRemove, accept = "image/jpeg,image/png,image/webp,application/pdf", className }: FileDropProps) {
+  const input = useRef<HTMLInputElement>(null);
+  const id = useId();
+  const [over, setOver] = useState(false);
+  const placed = Boolean(file) && !error;
+  const pick = (e: ChangeEvent<HTMLInputElement>) => {
+    const chosen = e.target.files?.[0];
+    if (chosen) onSelect(chosen);
+    e.target.value = "";
+  };
+  const drop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setOver(false);
+    const dropped = e.dataTransfer.files[0];
+    if (dropped) onSelect(dropped);
+  };
+  return (
+    <div className={cx("np-drop", className)} data-state={error ? "error" : placed ? "placed" : "empty"}>
+      <p className="np-drop__label" id={`${id}-label`}>
+        {label}
+      </p>
+      <div
+        className="np-drop__area"
+        data-over={over || undefined}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setOver(true);
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={drop}
+      >
+        <input ref={input} type="file" accept={accept} className="np-sr-only" tabIndex={-1} aria-labelledby={`${id}-label`} onChange={pick} />
+        {file ? (
+          <div className="np-drop__file">
+            <span className="np-drop__tick" aria-hidden="true">
+              {placed ? <Check /> : <ImageIcon />}
+            </span>
+            <span className="np-drop__name">
+              <span className="np-drop__filename">{file.name}</span>
+              <span className="np-drop__meta">{placed ? `Added · ${fileSize(file.size)}` : fileSize(file.size)}</span>
+            </span>
+            <Button variant="secondary" onClick={() => input.current?.click()}>
+              Change
+            </Button>
+            {onRemove ? (
+              <IconButton label={`Remove ${label}`} onClick={onRemove}>
+                <Trash aria-hidden="true" />
+              </IconButton>
+            ) : null}
+          </div>
+        ) : (
+          <button type="button" className="np-drop__empty" onClick={() => input.current?.click()}>
+            <Plus aria-hidden="true" />
+            <span className="np-drop__prompt">Drop a file here or choose one</span>
+            {help ? <span className="np-drop__meta">{help}</span> : null}
+          </button>
+        )}
+      </div>
+      {error ? (
+        <p className="np-drop__error" role="alert">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
