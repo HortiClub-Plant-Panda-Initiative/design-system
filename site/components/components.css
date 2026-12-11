@@ -5672,8 +5672,8 @@ html::-webkit-scrollbar-thumb {
 }
 .np-hours__row {
   display: grid;
-  gap: var(--np-space-2);
-  padding-block: var(--np-space-2);
+  gap: var(--np-space-3);
+  padding-block: var(--np-space-3);
   border-bottom: var(--np-border-divider) solid var(--np-line);
 }
 .np-hours__times {
@@ -5683,14 +5683,15 @@ html::-webkit-scrollbar-thumb {
 }
 .np-hours__times .np-input {
   flex: 1 1 0;
-  min-width: 0;
+  min-width: calc(var(--np-size-control) * 3);
 }
 .np-hours__closed {
   color: var(--np-fg-muted);
 }
 @media (min-width: 768px) {
   .np-hours__row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: calc(var(--np-size-control) * 3) minmax(0, 1fr);
+    column-gap: var(--np-space-6);
     align-items: center;
   }
 }
@@ -5874,4 +5875,95 @@ html::-webkit-scrollbar-thumb {
   align-items: center;
   justify-content: space-between;
   gap: var(--np-space-3);
+}
+
+.np-drop {
+  display: grid;
+  gap: var(--np-space-2);
+  min-width: 0;
+}
+.np-drop__label {
+  margin: 0;
+  font-weight: 600;
+}
+.np-drop__area {
+  border: var(--np-border-sticker) dashed var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface-2);
+  color: var(--np-fg-muted);
+  padding: var(--np-space-4);
+}
+.np-drop__area[data-over] {
+  border-color: var(--np-success);
+  background: var(--np-success-tint);
+}
+.np-drop[data-state="placed"] .np-drop__area {
+  border-style: solid;
+  border-color: var(--np-success);
+  background: var(--np-success-tint);
+}
+.np-drop[data-state="error"] .np-drop__area {
+  border-color: var(--np-danger);
+}
+.np-drop__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--np-space-1);
+  width: 100%;
+  padding: var(--np-space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.np-drop__prompt {
+  color: var(--np-fg);
+  font-weight: 600;
+}
+.np-drop__meta {
+  font-size: var(--np-text-small-size);
+  color: var(--np-fg-muted);
+}
+.np-drop__file {
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-3);
+  flex-wrap: wrap;
+}
+.np-drop__tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--np-size-avatar);
+  height: var(--np-size-avatar);
+  border-radius: 50%;
+  background: var(--np-success);
+  color: var(--np-surface);
+}
+.np-drop[data-state="error"] .np-drop__tick {
+  background: var(--np-surface);
+  color: var(--np-fg-muted);
+}
+.np-drop__tick svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+}
+.np-drop__name {
+  display: grid;
+  flex: 1 1 calc(var(--np-size-control) * 3);
+  min-width: 0;
+  color: var(--np-fg);
+}
+.np-drop__filename {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.np-drop__error {
+  margin: 0;
+  color: var(--np-danger);
+  font-size: var(--np-text-small-size);
 }
