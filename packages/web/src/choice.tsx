@@ -54,12 +54,19 @@ export interface RadioTileProps extends Omit<ComponentPropsWithRef<typeof RadixR
   description?: ReactNode;
   /** Shown on the right, for example a price. */
   aside?: ReactNode;
+  /** A small photo on the left, for example the pot a plant comes in. */
+  image?: string | undefined;
 }
 
 /** A big tappable tile for one choice among a few, such as a delivery slot or a way to pay (decision 19C). */
-export function RadioTile({ title, description, aside, className, ...rest }: RadioTileProps) {
+export function RadioTile({ title, description, aside, image, className, ...rest }: RadioTileProps) {
   return (
-    <RadixRadioGroup.Item {...rest} className={cx("np-tile", className)}>
+    <RadixRadioGroup.Item {...rest} className={cx("np-tile", image && "np-tile--photo", className)}>
+      {image ? (
+        <span className="np-tile__photo">
+          <img src={image} alt="" loading="lazy" />
+        </span>
+      ) : null}
       <span className="np-tile__title">{title}</span>
       {description ? <span className="np-tile__description">{description}</span> : null}
       {aside ? <span className="np-tile__aside">{aside}</span> : null}

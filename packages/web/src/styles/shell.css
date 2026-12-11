@@ -122,6 +122,7 @@
   border-top: var(--np-border-sticker) solid var(--np-border);
   background: var(--np-surface-2);
   color: var(--np-fg);
+  box-shadow: inset 0 var(--np-space-2) 0 var(--np-action);
 }
 .np-footer__inner {
   display: grid;
@@ -130,7 +131,7 @@
   box-sizing: border-box;
   max-width: var(--np-layout-page-max);
   margin-inline: auto;
-  padding: var(--np-space-10) var(--np-space-4);
+  padding: var(--np-space-12, var(--np-space-10)) var(--np-space-4) var(--np-space-8);
 }
 .np-footer__brand {
   display: flex;
@@ -141,22 +142,25 @@
 }
 .np-footer__tagline {
   margin: 0;
-  max-width: 36ch;
-  color: var(--np-fg-muted);
+  max-width: 32ch;
+  color: var(--np-fg);
   font-family: var(--np-text-body-family);
-  font-size: var(--np-text-small-size);
-  line-height: var(--np-text-small-lh);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
 }
 .np-footer__social {
   display: flex;
   gap: var(--np-space-2);
 }
 .np-footer__title {
-  margin: 0 0 var(--np-space-2);
+  margin: 0 0 var(--np-space-3);
+  padding-bottom: var(--np-space-2);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
   font-family: var(--np-text-label-family);
-  font-size: var(--np-text-label-size);
+  font-size: var(--np-text-label-sm-size);
   font-weight: var(--np-weight-bold);
-  line-height: var(--np-text-label-lh);
+  line-height: var(--np-text-label-sm-lh);
+  text-transform: uppercase;
 }
 .np-footer__links {
   display: grid;
@@ -169,15 +173,15 @@
   align-items: center;
   min-height: var(--np-size-control);
   border-radius: var(--np-radius-chip);
-  color: var(--np-fg-muted);
+  color: var(--np-fg);
   font-family: var(--np-text-body-family);
-  font-size: var(--np-text-small-size);
+  font-size: var(--np-text-body-size);
   text-decoration: none;
   transition: color var(--np-duration-fast) var(--np-ease-standard);
 }
 @media (hover: hover) {
   .np-footer__link:hover {
-    color: var(--np-fg);
+    color: var(--np-action);
     text-decoration: underline;
     text-decoration-thickness: var(--np-border-divider);
     text-underline-offset: var(--np-space-0_5);
@@ -187,7 +191,7 @@
   box-sizing: border-box;
   max-width: var(--np-layout-page-max);
   margin-inline: auto;
-  padding: var(--np-space-4);
+  padding: var(--np-space-5) var(--np-space-4);
   border-top: var(--np-border-divider) solid var(--np-line);
   color: var(--np-fg-muted);
   font-family: var(--np-text-small-family);

@@ -238,3 +238,31 @@
     transition-duration: var(--np-duration-fast);
   }
 }
+
+/* A tile with a small photo on the left. */
+.np-tile--photo {
+  grid-template-columns: auto 1fr auto;
+}
+.np-tile__photo {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  overflow: hidden;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface-2);
+}
+.np-tile__photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-tile--photo .np-tile__title,
+.np-tile--photo .np-tile__description {
+  grid-column: 2;
+}
+.np-tile--photo .np-tile__aside {
+  grid-column: 3;
+}

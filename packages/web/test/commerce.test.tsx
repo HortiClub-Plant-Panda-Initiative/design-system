@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AddressCard, CartItem, CategoryCard, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
+import { AddressCard, CartItem, CategoryCard, CategoryLinks, HoursList, InfoList, RadioGroup, RadioTile, discountPercent, NurseryCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, type OrderStatus } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const sizes = [
@@ -418,5 +418,50 @@ describe("card photos and page speed", () => {
     expect(photo(plant.container)).toHaveAttribute("fetchpriority", "high");
     const category = render(<CategoryCard name="Indoor plants" image="/c.jpg" priority />);
     expect(photo(category.container)).toHaveAttribute("loading", "eager");
+  });
+});
+
+describe("QA round 1 parts", () => {
+  it("PlantCard shows a heart only when asked, and reports the tap", () => {
+    const onSavedChange = vi.fn();
+    const { rerender } = render(<PlantCard name="Pothos" variants={sizes} onAdd={() => undefined} />);
+    expect(screen.queryByRole("button", { name: /Save Pothos/ })).toBeNull();
+    rerender(<PlantCard name="Pothos" variants={sizes} onAdd={() => undefined} onSavedChange={onSavedChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Save Pothos" }));
+    expect(onSavedChange).toHaveBeenCalledWith(true);
+    rerender(<PlantCard name="Pothos" variants={sizes} onAdd={() => undefined} saved onSavedChange={onSavedChange} />);
+    expect(screen.getByRole("button", { name: "Remove Pothos from saved" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("NurseryCard words a lowest fee as Delivery from", () => {
+    render(<NurseryCard name="Green Corner" deliveryFee={150} deliveryFrom />);
+    expect(screen.getByText(/Delivery from PKR 150/)).toBeInTheDocument();
+  });
+
+  it("CategoryLinks are real links", async () => {
+    const { container } = render(<CategoryLinks label="Categories" items={[{ label: "Indoor plants", href: "/lahore/search?category=indoor-plants" }]} />);
+    expect(screen.getByRole("link", { name: "Indoor plants" })).toHaveAttribute("href", "/lahore/search?category=indoor-plants");
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("HoursList marks today and InfoList lists notes", async () => {
+    const { container } = render(
+      <>
+        <HoursList id="h" title="Opening hours" rows={[{ day: "Monday", hours: "9 am to 8 pm", today: true }, { day: "Sunday", hours: "Closed", closed: true }]} />
+        <InfoList id="i" title="Ordering" items={["Pay cash to the rider."]} />
+      </>,
+    );
+    expect(screen.getByText("(today)")).toBeInTheDocument();
+    expect(screen.getByText("Pay cash to the rider.")).toBeInTheDocument();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("RadioTile can show a photo", () => {
+    const { container } = render(
+      <RadioGroup value="a">
+        <RadioTile value="a" title="Nursery pot" image="/pot.jpg" />
+      </RadioGroup>,
+    );
+    expect(container.querySelector(".np-tile__photo img")).toHaveAttribute("src", "/pot.jpg");
   });
 });

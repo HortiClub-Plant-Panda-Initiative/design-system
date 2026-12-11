@@ -19,6 +19,28 @@
   outline-offset: var(--np-border-ring-offset);
 }
 
+/* Scrollbars: a slim bar in the site colours, in light and dark. Parts that hide their own (chip rows, tabs) still do. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--np-action) var(--np-surface-2);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--np-action) transparent;
+}
+html::-webkit-scrollbar {
+  width: var(--np-space-3);
+  height: var(--np-space-3);
+}
+html::-webkit-scrollbar-track {
+  background: var(--np-surface-2);
+}
+html::-webkit-scrollbar-thumb {
+  border: var(--np-border-divider) solid var(--np-surface-2);
+  border-radius: var(--np-radius-chip);
+  background: var(--np-action);
+}
+
 /* accordion.css */
 /* ---- Accordion: questions that open to show the answer ---- */
 .np-accordion {
@@ -1131,6 +1153,17 @@
   line-height: var(--np-text-small-lh);
 }
 
+/* ---- Plant card: the heart sits top right, the discount tag top left ---- */
+.np-plant-card__save {
+  position: absolute;
+  top: var(--np-space-3);
+  right: var(--np-space-3);
+  z-index: 2;
+}
+.np-plant-card__save[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
 /* cart-panel.css */
 /* ---- Cart panel: one nursery's basket with Delivery and Pick-up tabs ---- */
 .np-cart-panel {
@@ -1336,6 +1369,59 @@
   font-weight: var(--np-weight-bold);
   text-decoration: underline;
   text-underline-offset: var(--np-space-1);
+}
+
+/* ---- Category links: large pictures, each a link. They scroll sideways on a phone and sit in one row on a wide screen. ---- */
+.np-category-links {
+  overflow-x: auto;
+  padding: var(--np-border-ring-offset) var(--np-border-ring);
+  margin: calc(var(--np-border-ring-offset) * -1) calc(var(--np-border-ring) * -1);
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.np-category-links::-webkit-scrollbar {
+  display: none;
+}
+.np-category-links__list {
+  display: flex;
+  gap: var(--np-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-category-links__item {
+  display: grid;
+  justify-items: center;
+  gap: var(--np-space-3);
+  width: calc(var(--np-size-avatar-lg) * 2);
+  color: var(--np-fg);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.np-category-links__item .np-category-row__picture {
+  width: calc(var(--np-size-avatar-lg) * 2);
+  height: calc(var(--np-size-avatar-lg) * 2);
+}
+.np-category-links__item .np-category-row__picture > svg {
+  width: var(--np-size-icon-lg);
+  height: var(--np-size-icon-lg);
+}
+.np-category-links__item .np-category-row__label {
+  font-family: var(--np-text-label-family);
+  font-size: var(--np-text-label-size);
+  font-weight: var(--np-text-label-weight);
+  line-height: var(--np-text-label-lh);
+}
+@media (hover: hover) {
+  .np-category-links__item:hover .np-category-row__picture {
+    background: var(--np-tint);
+    border-color: var(--np-action);
+  }
+  .np-category-links__item:hover .np-category-row__label {
+    text-decoration: underline;
+    text-underline-offset: var(--np-space-1);
+  }
 }
 
 /* charts.css */
@@ -1890,6 +1976,34 @@
   .np-tile {
     transition-duration: var(--np-duration-fast);
   }
+}
+
+/* A tile with a small photo on the left. */
+.np-tile--photo {
+  grid-template-columns: auto 1fr auto;
+}
+.np-tile__photo {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  overflow: hidden;
+  width: var(--np-size-avatar-lg);
+  height: var(--np-size-avatar-lg);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-control);
+  background: var(--np-surface-2);
+}
+.np-tile__photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-tile--photo .np-tile__title,
+.np-tile--photo .np-tile__description {
+  grid-column: 2;
+}
+.np-tile--photo .np-tile__aside {
+  grid-column: 3;
 }
 
 /* data.css */
@@ -3912,6 +4026,85 @@
   }
 }
 
+/* panels.css */
+/* ---- Panel: a bordered box with a heading, used for opening hours and short notes ---- */
+.np-panel {
+  box-sizing: border-box;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  overflow: hidden;
+}
+.np-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--np-space-2);
+  padding: var(--np-space-4) var(--np-space-5);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+  background: var(--np-surface-2);
+}
+.np-panel__title {
+  margin: 0;
+  font-family: var(--np-text-h3-family);
+  font-size: var(--np-text-h3-size);
+  font-weight: var(--np-text-h3-weight);
+  line-height: var(--np-text-h3-lh);
+}
+.np-hours {
+  margin: 0;
+  padding: 0;
+}
+.np-hours__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--np-space-4);
+  padding: var(--np-space-3) var(--np-space-5);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+.np-hours__row:last-child {
+  border-bottom: 0;
+}
+.np-hours__row > dt,
+.np-hours__row > dd {
+  margin: 0;
+}
+.np-hours__row--closed > dd {
+  color: var(--np-fg-muted);
+}
+.np-hours__row--today {
+  background: var(--np-tint);
+  font-weight: var(--np-weight-bold);
+}
+.np-info-list {
+  display: grid;
+  gap: var(--np-space-3);
+  margin: 0;
+  padding: var(--np-space-4) var(--np-space-5);
+  list-style: none;
+}
+.np-info-list > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--np-space-3);
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+}
+.np-info-list > li > svg {
+  flex: none;
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
+  margin-top: var(--np-space-0_5);
+  color: var(--np-action);
+}
+
 /* plant-row.css */
 /* ---- Plant row: name, price and badge on the left, picture with the Add button on the right ---- */
 .np-plant-row {
@@ -4393,6 +4586,7 @@
   border-top: var(--np-border-sticker) solid var(--np-border);
   background: var(--np-surface-2);
   color: var(--np-fg);
+  box-shadow: inset 0 var(--np-space-2) 0 var(--np-action);
 }
 .np-footer__inner {
   display: grid;
@@ -4401,7 +4595,7 @@
   box-sizing: border-box;
   max-width: var(--np-layout-page-max);
   margin-inline: auto;
-  padding: var(--np-space-10) var(--np-space-4);
+  padding: var(--np-space-12, var(--np-space-10)) var(--np-space-4) var(--np-space-8);
 }
 .np-footer__brand {
   display: flex;
@@ -4412,22 +4606,25 @@
 }
 .np-footer__tagline {
   margin: 0;
-  max-width: 36ch;
-  color: var(--np-fg-muted);
+  max-width: 32ch;
+  color: var(--np-fg);
   font-family: var(--np-text-body-family);
-  font-size: var(--np-text-small-size);
-  line-height: var(--np-text-small-lh);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
 }
 .np-footer__social {
   display: flex;
   gap: var(--np-space-2);
 }
 .np-footer__title {
-  margin: 0 0 var(--np-space-2);
+  margin: 0 0 var(--np-space-3);
+  padding-bottom: var(--np-space-2);
+  border-bottom: var(--np-border-divider) solid var(--np-line);
   font-family: var(--np-text-label-family);
-  font-size: var(--np-text-label-size);
+  font-size: var(--np-text-label-sm-size);
   font-weight: var(--np-weight-bold);
-  line-height: var(--np-text-label-lh);
+  line-height: var(--np-text-label-sm-lh);
+  text-transform: uppercase;
 }
 .np-footer__links {
   display: grid;
@@ -4440,15 +4637,15 @@
   align-items: center;
   min-height: var(--np-size-control);
   border-radius: var(--np-radius-chip);
-  color: var(--np-fg-muted);
+  color: var(--np-fg);
   font-family: var(--np-text-body-family);
-  font-size: var(--np-text-small-size);
+  font-size: var(--np-text-body-size);
   text-decoration: none;
   transition: color var(--np-duration-fast) var(--np-ease-standard);
 }
 @media (hover: hover) {
   .np-footer__link:hover {
-    color: var(--np-fg);
+    color: var(--np-action);
     text-decoration: underline;
     text-decoration-thickness: var(--np-border-divider);
     text-underline-offset: var(--np-space-0_5);
@@ -4458,7 +4655,7 @@
   box-sizing: border-box;
   max-width: var(--np-layout-page-max);
   margin-inline: auto;
-  padding: var(--np-space-4);
+  padding: var(--np-space-5) var(--np-space-4);
   border-top: var(--np-border-divider) solid var(--np-line);
   color: var(--np-fg-muted);
   font-family: var(--np-text-small-family);

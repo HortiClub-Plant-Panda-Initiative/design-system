@@ -45,3 +45,34 @@ export function CategoryRow({ label, items, value, defaultValue = "", onValueCha
     </RadixToggleGroup.Root>
   );
 }
+
+export interface CategoryLinkItem {
+  label: string;
+  href: string;
+  image?: string | undefined;
+}
+
+export interface CategoryLinksProps {
+  /** Name of the list for screen readers, for example "Categories". */
+  label: string;
+  items: CategoryLinkItem[];
+  className?: string | undefined;
+}
+
+/** Categories as big round pictures over names. Each one is a link to its own page, so the list can wrap on a wide screen and scroll sideways on a phone. */
+export function CategoryLinks({ label, items, className }: CategoryLinksProps) {
+  return (
+    <nav aria-label={label} className={cx("np-category-links", className)}>
+      <ul className="np-category-links__list">
+        {items.map((item) => (
+          <li key={item.href}>
+            <a href={item.href} className="np-category-links__item np-ring">
+              <span className="np-category-row__picture">{item.image ? <img src={item.image} alt="" loading="lazy" /> : <Leaf aria-hidden="true" />}</span>
+              <span className="np-category-row__label">{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
