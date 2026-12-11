@@ -2999,6 +2999,18 @@ html::-webkit-scrollbar-thumb {
   font-weight: var(--np-text-label-sm-weight);
 }
 
+/* On a computer the whole photo shows in the first screen: the square never grows taller than about half the window. */
+@media (min-width: 1024px) {
+  .np-gallery__stage {
+    width: min(100%, 55svh);
+    max-height: 55svh;
+    margin-inline: auto;
+  }
+  .np-gallery__thumbs {
+    justify-content: center;
+  }
+}
+
 /* layout.css */
 /* ---- Layout: Stack, Grid, Container. The gaps come from the spacing scale through inline variables. ---- */
 .np-stack {
