@@ -9,6 +9,9 @@
 .np-band--sprout {
   --np-band-bg: var(--np-sprout-200);
 }
+.np-band--mist {
+  background: linear-gradient(120deg, var(--np-sprout-50), var(--np-forest-100));
+}
 .np-band--tint {
   --np-band-bg: var(--np-tint);
 }

@@ -21,14 +21,16 @@ describe("Band", () => {
       <>
         <Band tone="forest">Forest</Band>
         <Band tone="sprout">Sprout</Band>
+        <Band tone="mist">Mist</Band>
         <Band tone="tint">Tint</Band>
         <Band tone="cream">Cream</Band>
       </>,
     );
-    const [forest, sprout, tint, cream] = Array.from(container.querySelectorAll(".np-band"));
+    const [forest, sprout, mist, tint, cream] = Array.from(container.querySelectorAll(".np-band"));
     // A dark green band always uses the dark roles, a light lime band always the light roles.
     expect(forest).toHaveAttribute("data-theme", "dark");
     expect(sprout).toHaveAttribute("data-theme", "light");
+    expect(mist).toHaveAttribute("data-theme", "light");
     // The washes sit on the page, so they follow the page's theme.
     expect(tint).not.toHaveAttribute("data-theme");
     expect(cream).not.toHaveAttribute("data-theme");

@@ -4,10 +4,10 @@ import { Heading, Text, type HeadingLevel } from "./typography.js";
 
 /**
  * The background of a band across the page.
- * forest: deep green, always with the dark colour roles. sprout: bright lime, always with the light roles.
+ * forest: deep green, always with the dark colour roles. sprout: bright lime, always with the light roles. mist: a soft mint gradient, also with the light roles.
  * tint: a lime wash. cream: a slightly darker page colour. The last two follow the page's theme.
  */
-export type BandTone = "forest" | "sprout" | "tint" | "cream";
+export type BandTone = "forest" | "sprout" | "mist" | "tint" | "cream";
 
 export type BandProps<T extends ElementType = "section"> = {
   tone?: BandTone | undefined;
@@ -22,7 +22,7 @@ export type BandProps<T extends ElementType = "section"> = {
  */
 export function Band<T extends ElementType = "section">({ tone = "tint", as, className, ...rest }: BandProps<T>) {
   const Tag: ElementType = as ?? "section";
-  const scope = tone === "forest" ? "dark" : tone === "sprout" ? "light" : undefined;
+  const scope = tone === "forest" ? "dark" : tone === "sprout" || tone === "mist" ? "light" : undefined;
   return <Tag {...rest} data-theme={scope} className={cx("np-band", `np-band--${tone}`, className)} />;
 }
 
