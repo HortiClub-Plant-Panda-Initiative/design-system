@@ -144,20 +144,25 @@
   padding: 0;
   list-style: none;
 }
-.np-hours__row {
+.np-hours__list > .np-hours__row {
   display: grid;
+  align-items: stretch;
+  justify-content: stretch;
   gap: var(--np-space-3);
+  padding-inline: 0;
   padding-block: var(--np-space-3);
   border-bottom: var(--np-border-divider) solid var(--np-line);
 }
+/* The switch sits above its two times, so each time has the full width and AM or PM is never cut off. */
 .np-hours__times {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--np-space-2);
+  gap: var(--np-space-3);
 }
 .np-hours__times .np-input {
-  flex: 1 1 0;
   min-width: 0;
+  width: 100%;
 }
 .np-hours__closed {
   color: var(--np-fg-muted);
