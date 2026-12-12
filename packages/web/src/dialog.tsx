@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import { Dialog as RadixDialog } from "radix-ui";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { useEffect, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
 export const Dialog = RadixDialog.Root;
@@ -18,8 +18,34 @@ export interface DialogContentProps extends Omit<ComponentPropsWithoutRef<typeof
   closeLabel?: string | undefined;
 }
 
+/** While a dialog is open, tells the stylesheet how much of the bottom the phone keyboard covers, so the sheet sits above it. */
+function useKeyboardInset() {
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const root = document.documentElement;
+    const update = () => {
+      const values = {
+        "--np-keyboard-inset": `${Math.max(0, Math.round(window.innerHeight - viewport.height - viewport.offsetTop))}px`,
+        "--np-visual-height": `${Math.round(viewport.height * 0.95)}px`,
+      };
+      for (const [name, value] of Object.entries(values)) root.style.setProperty(name, value);
+    };
+    update();
+    viewport.addEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+      root.style.removeProperty("--np-keyboard-inset");
+      root.style.removeProperty("--np-visual-height");
+    };
+  }, []);
+}
+
 /** A modal box (decision 21B): centred on computers, a sheet at the bottom on phones. Focus stays inside and Escape closes it. */
 export function DialogContent({ title, description, footer, closeLabel = "Close", className, children, ...rest }: DialogContentProps) {
+  useKeyboardInset();
   return (
     <RadixDialog.Portal>
       <RadixDialog.Overlay className="np-overlay" />
