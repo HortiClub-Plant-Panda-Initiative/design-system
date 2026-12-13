@@ -20,7 +20,7 @@ export interface DataTableColumn<T> {
   sortValue?: ((row: T) => string | number) | undefined;
   /** Numbers and prices line up on the right. */
   align?: "start" | "end" | undefined;
-  /** Leave this column out on phones, where the table scrolls sideways. */
+  /** Leave this column out on phones. */
   hideOnPhone?: boolean | undefined;
 }
 
@@ -49,6 +49,8 @@ export interface DataTableProps<T> {
   /** What to show when there are no rows. */
   empty?: ReactNode;
   loading?: boolean | undefined;
+  /** What a table does on a phone: "scroll" keeps the table and scrolls it sideways (default), "cards" turns each row into a card with the column name beside each value. */
+  phoneLayout?: "scroll" | "cards" | undefined;
   /** How many placeholder rows to show while loading. */
   loadingRows?: number | undefined;
   labels?: {
@@ -82,6 +84,7 @@ export function DataTable<T>({
   bulkActions,
   empty,
   loading = false,
+  phoneLayout = "scroll",
   loadingRows = 5,
   labels,
   className,
@@ -128,7 +131,7 @@ export function DataTable<T>({
   const sortedColumn = sort ? columns.find((c) => c.id === sort.column) : undefined;
 
   return (
-    <div className={cx("np-table", className)}>
+    <div className={cx("np-table", phoneLayout === "cards" && "np-table--cards", className)}>
       {selectable && bulkActions && chosen.length > 0 ? (
         <div className="np-table__bulk">
           <span className="np-table__bulk-count">{text.selectedCount(chosen.length)}</span>
@@ -201,7 +204,7 @@ export function DataTable<T>({
                           </td>
                         ) : null}
                         {columns.map((c) => (
-                          <td key={c.id} className={cellClass(c)}>
+                          <td key={c.id} className={cellClass(c)} {...(phoneLayout === "cards" ? { "data-label": c.header } : {})}>
                             {c.cell(row)}
                           </td>
                         ))}

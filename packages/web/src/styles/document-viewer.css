@@ -1,0 +1,25 @@
+/* ---- Document viewer: an image with zoom buttons ---- */
+.np-viewer {
+  width: min(calc(100% - var(--np-space-8)), calc(var(--np-layout-dialog-max) * 1.5));
+}
+.np-viewer__tools {
+  display: flex;
+  gap: var(--np-space-2);
+}
+.np-viewer__stage {
+  max-height: 60vh;
+  overflow: auto;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+}
+.np-viewer__image {
+  display: block;
+  width: calc(100% * var(--np-viewer-zoom, 1));
+  max-width: none;
+  height: auto;
+}
+.np-viewer__failed {
+  margin: 0;
+  color: var(--np-fg);
+}

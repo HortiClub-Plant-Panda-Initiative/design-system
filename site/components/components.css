@@ -2276,6 +2276,62 @@ html::-webkit-scrollbar-thumb {
   margin-top: var(--np-space-1);
 }
 
+/* ---- Phone cards: each row becomes a card, the column name sits beside its value ---- */
+@media (max-width: 767.98px) {
+  .np-table--cards .np-table__frame {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .np-table--cards .np-table__scroll {
+    overflow: visible;
+  }
+  .np-table--cards .np-table__table,
+  .np-table--cards .np-table__table tbody,
+  .np-table--cards .np-table__row,
+  .np-table--cards .np-table__cell {
+    display: block;
+  }
+  .np-table--cards .np-table__table thead {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .np-table--cards .np-table__row {
+    margin-bottom: var(--np-space-3);
+    border: var(--np-border-sticker) solid var(--np-border);
+    border-radius: var(--np-radius-card);
+    background: var(--np-surface);
+    overflow: hidden;
+  }
+  .np-table--cards .np-table__row:not(:first-child) .np-table__cell {
+    border-top: 0;
+  }
+  .np-table--cards .np-table__cell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--np-space-3);
+    text-align: end;
+  }
+  .np-table--cards .np-table__cell[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--np-fg-muted);
+    font-weight: 600;
+    text-align: start;
+  }
+  .np-table--cards .np-table__cell--check {
+    justify-content: flex-start;
+  }
+  .np-table--cards .np-table__empty {
+    display: block;
+    text-align: center;
+  }
+}
+
 /* divider.css */
 /* ---- Divider ---- */
 .np-divider {
@@ -2308,6 +2364,33 @@ html::-webkit-scrollbar-thumb {
   flex: 1;
   height: var(--np-border-divider);
   background: var(--np-line);
+}
+
+/* document-viewer.css */
+/* ---- Document viewer: an image with zoom buttons ---- */
+.np-viewer {
+  width: min(calc(100% - var(--np-space-8)), calc(var(--np-layout-dialog-max) * 1.5));
+}
+.np-viewer__tools {
+  display: flex;
+  gap: var(--np-space-2);
+}
+.np-viewer__stage {
+  max-height: 60vh;
+  overflow: auto;
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+}
+.np-viewer__image {
+  display: block;
+  width: calc(100% * var(--np-viewer-zoom, 1));
+  max-width: none;
+  height: auto;
+}
+.np-viewer__failed {
+  margin: 0;
+  color: var(--np-fg);
 }
 
 /* feedback.css */
