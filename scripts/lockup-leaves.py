@@ -7,17 +7,10 @@ W = 84.0  # how much wider the name gets
 SPLIT_X = 360.0  # in the name's own coordinates, inside the gap between the two words
 GAP_MID = 358.35
 OAK = None
-VEINS = "M0 -4 V-86 M0 -26 L14 -38 M0 -26 L-14 -38 M0 -48 L16 -62 M0 -48 L-16 -62 M0 -68 L9 -78 M0 -68 L-9 -78"
+VEINS = "M0 -4 C8 -28 8 -58 0 -88"
 
 def oak():
-    inner = [(0, 0), (9, -26), (8, -50), (4, -74), (0, -96)]
-    bulge = [(34, -10), (38, -38), (30, -62), (16, -90)]
-    d = "M0 0"
-    for i in range(4):
-        d += f" Q{bulge[i][0]} {bulge[i][1]} {inner[i+1][0]} {inner[i+1][1]}"
-    for i in range(3, -1, -1):
-        d += f" Q{-bulge[i][0]} {bulge[i][1]} {-inner[i][0]} {inner[i][1]}"
-    return d + "Z"
+    return "M0 0 C-10 -4 -26 -2 -34 -14 C-40 -24 -28 -30 -26 -32 C-40 -34 -46 -50 -36 -60 C-30 -66 -20 -62 -16 -60 C-22 -72 -14 -90 0 -96 C14 -90 20 -74 14 -62 C24 -64 38 -62 42 -50 C46 -38 34 -32 30 -30 C42 -26 44 -10 32 -4 C24 2 10 -2 0 0Z"
 
 def split_path(d):
     subs = re.findall(r"M[^M]*", d)
@@ -33,14 +26,19 @@ def split_path(d):
 
 def pair(g1, g2, stem):
     leaf = lambda grad, x, a, s: (f'<g transform="translate({x} 0) rotate({a}) scale({s})"><path d="{oak()}" fill="url(#{grad})" stroke="#0F3D2E" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>'
-                                  f'<path d="{VEINS}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>')
+                                  f'<path d="{VEINS}" stroke="#fff" stroke-opacity=".95" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>')
     cx = 3.0 + (345.61 + 371.09 + W) / 2 + 2  # centre of the widened gap, in the name group's coordinates
     return (f'<g data-leaves="1" transform="translate({cx:.2f} -4)"><path d="M-6 8 C-3 0 3 -6 8 -10 M6 8 C3 0 -3 -6 -8 -10" stroke="{stem}" stroke-width="2.6" stroke-linecap="round" fill="none"/>'
-            + leaf(g1, -4, -34, 0.74) + leaf(g2, 4, 32, 0.7) + "</g>")
+            + leaf(g1, -19, -16, 0.64) + leaf(g2, 21, 14, 0.54) + "</g>")
 
 def run(path):
     s = open(path).read()
-    if 'data-leaves' in s: return
+    if 'data-leaves' in s:
+        # redo the mark in place: it sits between the two name paths
+        i = s.index('<g data-leaves'); j = s.index(f'<path transform="translate({3.0 + W} 0)"')
+        mark = pair(*re.findall(r'fill="url\(#(g\d+)\)"', s[s.index("rotate(-22)"):])[:2], "#8FD9A8" if "-dark" in path else "#0F3D2E")
+        open(path, "w").write(s[:i] + mark + s[j:])
+        return
     stacked = "stacked" in path
     dark = "-dark" in path
     # the grads the sprout tip already uses
