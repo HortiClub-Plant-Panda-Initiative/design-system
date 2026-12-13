@@ -28,7 +28,7 @@
   height: var(--np-size-icon-sm);
 }
 @media (hover: hover) {
-  .np-chip:hover:not(:disabled):not([data-state="on"]) {
+  .np-chip:hover:not(:disabled):not([data-state="on"]):not([aria-current="page"]) {
     background: var(--np-tint);
   }
 }
