@@ -3032,7 +3032,8 @@ html::-webkit-scrollbar-thumb {
     inset-block-start: 0;
     inset-inline-start: calc(100% + var(--np-space-4));
     display: block;
-    width: 100%;
+    /* The same size as the photo it magnifies. */
+    width: min(100%, 55svh);
     aspect-ratio: 1;
     border: var(--np-border-sticker) solid var(--np-border);
     border-radius: var(--np-radius-card);
