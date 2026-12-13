@@ -28,7 +28,9 @@
   height: var(--np-size-icon-sm);
 }
 @media (hover: hover) {
-  .np-chip:hover:not(:disabled):not([data-state="on"]) {
+  .np-chip:hover:not(:disabled):not([data-state="on"]):not(
+      [aria-current="page"]
+    ) {
     background: var(--np-tint);
   }
 }
@@ -59,7 +61,8 @@
   flex-wrap: nowrap;
   overflow-x: auto;
   padding: var(--np-border-ring-offset) var(--np-border-ring);
-  margin: calc(var(--np-border-ring-offset) * -1) calc(var(--np-border-ring) * -1);
+  margin: calc(var(--np-border-ring-offset) * -1)
+    calc(var(--np-border-ring) * -1);
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
