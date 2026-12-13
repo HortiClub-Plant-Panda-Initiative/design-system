@@ -13,15 +13,8 @@ const THEMES = {
 };
 
 /** An oak leaf drawn from its base (0,0) up to its tip (0,-96), with three rounded lobes each side. */
-const OAK = (() => {
-  const inner = [[0, 0], [9, -26], [8, -50], [4, -74], [0, -96]];
-  const bulge = [[34, -10], [38, -38], [30, -62], [16, -90]];
-  let d = "M0 0";
-  for (let i = 0; i < 4; i++) d += ` Q${bulge[i][0]} ${bulge[i][1]} ${inner[i + 1][0]} ${inner[i + 1][1]}`;
-  for (let i = 3; i >= 0; i--) d += ` Q${-bulge[i][0]} ${bulge[i][1]} ${-inner[i][0]} ${inner[i][1]}`;
-  return `${d}Z`;
-})();
-const VEINS = "M0 -4 V-86 M0 -26 L14 -38 M0 -26 L-14 -38 M0 -48 L16 -62 M0 -48 L-16 -62 M0 -68 L9 -78 M0 -68 L-9 -78";
+const OAK = "M0 0 C-10 -4 -26 -2 -34 -14 C-40 -24 -28 -30 -26 -32 C-40 -34 -46 -50 -36 -60 C-30 -66 -20 -62 -16 -60 C-22 -72 -14 -90 0 -96 C14 -90 20 -74 14 -62 C24 -64 38 -62 42 -50 C46 -38 34 -32 30 -30 C42 -26 44 -10 32 -4 C24 2 10 -2 0 0Z";
+const VEINS = "M0 -4 C8 -28 8 -58 0 -88";
 
 const defs = (t, id) => `<defs>
 <linearGradient id="pot${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE7B4E"/><stop offset="1" stop-color="#C4552B"/></linearGradient>
@@ -31,12 +24,12 @@ const defs = (t, id) => `<defs>
 </defs>`;
 
 const leaf = (id, kind, x, y, angle, scale = 1) =>
-  `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"><path d="${OAK}" fill="url(#${kind}${id})" stroke="#0F3D2E" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/><path d="${VEINS}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/></g>`;
+  `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"><path d="${OAK}" fill="url(#${kind}${id})" stroke="#0F3D2E" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/><path d="${VEINS}" stroke="#fff" stroke-opacity=".95" stroke-width="3" stroke-linecap="round" fill="none"/></g>`;
 
 /** The sprout: the dark leaf leans left, the light leaf leans right, as in the HortiClub mark. */
-const sprout = (id, a = -30, b = 26, scaleA = 1.08, scaleB = 1) =>
+const sprout = (id, a = -22, b = 18, scaleA = 1.05, scaleB = 0.95) =>
   `<path d="M130 154 C126 146 122 140 118 134" stroke="#0F3D2E" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M130 154 C134 146 138 140 142 134" stroke="#0F3D2E" stroke-width="5" stroke-linecap="round" fill="none"/>` +
-  leaf(id, "ld", 119, 138, a, scaleA) + leaf(id, "ll", 141, 138, b, scaleB);
+  leaf(id, "ld", 112, 138, a, scaleA) + leaf(id, "ll", 150, 138, b, scaleB);
 
 const pot = (id) =>
   `<path d="M66 170 H194 L180 250 Q178 262 166 262 H94 Q82 262 80 250Z" fill="url(#pot${id})"/>` +
