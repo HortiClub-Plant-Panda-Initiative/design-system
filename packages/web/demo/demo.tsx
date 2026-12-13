@@ -23,6 +23,8 @@ import {
   ChipLinkList,
   Container,
   DataTable,
+  DocumentViewer,
+  ReasonDialog,
   Dialog,
   DialogClose,
   DialogContent,
@@ -1551,6 +1553,49 @@ function DataTableDemo() {
   );
 }
 
+function AdminPartsDemo() {
+  const [reasonOpen, setReasonOpen] = useState(false);
+  const [docOpen, setDocOpen] = useState(false);
+  const [pdfOpen, setPdfOpen] = useState(false);
+  const { toast } = useToast();
+  return (
+    <>
+      <Row label="Reason dialog: asks for a note before an action someone else reads, such as reject, suspend or cancel. The confirm button stays off until a note is typed.">
+        <Button variant="secondary" onClick={() => setReasonOpen(true)}>
+          Reject this nursery
+        </Button>
+        <ReasonDialog
+          open={reasonOpen}
+          onOpenChange={setReasonOpen}
+          title="Reject this nursery"
+          description="The owner will read this note in their app."
+          label="Reason"
+          confirmLabel="Reject"
+          onConfirm={(reason) => {
+            setReasonOpen(false);
+            toast({ title: `Rejected: ${reason}` });
+          }}
+        />
+      </Row>
+      <Row label="Document viewer: an image opens in a dialog with zoom buttons, a PDF opens in a new tab.">
+        <Button variant="secondary" onClick={() => setDocOpen(true)}>
+          Open an image
+        </Button>
+        <Button variant="secondary" onClick={() => setPdfOpen(true)}>
+          Open a PDF
+        </Button>
+        <DocumentViewer open={docOpen} onOpenChange={setDocOpen} title="CNIC front" kind="image" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='380'%3E%3Crect width='600' height='380' fill='%23eee'/%3E%3Ctext x='40' y='200' font-size='40'%3ESample document%3C/text%3E%3C/svg%3E" alt="A sample document" />
+        <DocumentViewer open={pdfOpen} onOpenChange={setPdfOpen} title="Trade licence" kind="pdf" src="https://example.com/licence.pdf" />
+      </Row>
+      <Row label="Table as cards on a phone: the same table, each row a card with the column name beside its value. Make the window narrow to see it.">
+        <div className="demo-wide">
+          <DataTable caption="Orders as cards" columns={orderColumns} rows={demoOrders.slice(0, 3)} rowId={(o) => o.id} phoneLayout="cards" />
+        </div>
+      </Row>
+    </>
+  );
+}
+
 function StatsDemo() {
   return (
     <Row label="Stat cards: one number, how it moved in words and an arrow, and a small trend. Cancellations falling is good news, so that card has a green down arrow.">
@@ -1938,6 +1983,9 @@ function Demo() {
       </Block>
       <Block id="data-table" title="Data table" note="Decision 38A: 52 px rows, a header band and the sticker frame. Headings sort with the keyboard as well as the mouse and screen readers hear the direction. Selecting rows brings up a bar of actions and keeps the count in words.">
         <DataTableDemo />
+      </Block>
+      <Block id="admin-parts" title="Admin parts" note="Added for the admin portal: a dialog that asks for a note, a document viewer, and tables that become cards on a phone.">
+        <AdminPartsDemo />
       </Block>
       <Block id="stat-cards" title="Stat card" note="Decisions 39B and 41A: the number first, then how it moved, written out so colour never works alone.">
         <StatsDemo />

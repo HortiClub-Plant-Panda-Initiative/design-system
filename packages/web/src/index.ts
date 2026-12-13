@@ -71,6 +71,10 @@ export type { BreadcrumbProps, Crumb, PaginationProps } from "./navigation.js";
 export { Footer, Header, PageHeader, PortalLayout, Sidebar, TopStrip, revealHeader, useHideOnScroll } from "./shell.js";
 export type { FooterColumn, FooterLink, FooterProps, HeaderProps, NavItem, PageHeaderProps, PortalLayoutProps, SidebarProps, TopStripLink, TopStripProps } from "./shell.js";
 
+export { DocumentViewer } from "./document-viewer.js";
+export type { DocumentViewerProps } from "./document-viewer.js";
+export { ReasonDialog } from "./reason-dialog.js";
+export type { ReasonDialogProps } from "./reason-dialog.js";
 export { DataTable, StatCard, TableToolbar } from "./data.js";
 export type { DataTableColumn, DataTableProps, DeltaDirection, SortDirection, StatCardProps, TableSort, TableToolbarProps } from "./data.js";
 export { AddressPicker, MapFrame, MapMarker, MapPlot } from "./map.js";
