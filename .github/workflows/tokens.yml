@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tokens:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, panda-ci]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
