@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ContactRow, DocumentTile, OfferCard, OnlineToggle } from "../src/index.js";
+import { ContactRow, DocumentTile, MessageBubble, OfferCard, OnlineToggle } from "../src/index.js";
 
 const offer = { nurseryName: "Green Corner", dropArea: "DHA Phase 5", pickupDistance: "1.2 km", tripDistance: "4 km", itemsSummary: "3 plants", earning: 350 };
 
@@ -65,5 +65,15 @@ describe("ContactRow", () => {
     render(<ContactRow role="Customer" name="Sana" onCall={onCall} />);
     fireEvent.click(screen.getByText("Call"));
     expect(onCall).toHaveBeenCalledOnce();
+  });
+});
+
+describe("MessageBubble", () => {
+  it("says You for your own message and the sender for others", () => {
+    const { rerender } = render(<MessageBubble mine time="2:10 pm" text="On my way" />);
+    expect(screen.getByText("You")).toBeInTheDocument();
+    expect(screen.getByText("On my way")).toBeInTheDocument();
+    rerender(<MessageBubble mine={false} sender="Sana" time="2:11 pm" text="Thanks" />);
+    expect(screen.getByText("Sana")).toBeInTheDocument();
   });
 });
