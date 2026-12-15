@@ -32,3 +32,6 @@ export { AddressPanel, MapFrame, MapMarker } from "./map.js";
 export type { AddressPanelProps, MapFrameProps, MapMarkerProps, MarkerKind } from "./map.js";
 export { Sparkline } from "./spark.js";
 export type { SparklineProps } from "./spark.js";
+
+export { HoursEditor, ImageUpload, LedgerRow, NewOrderAlert, StickyActionBar, VendorOrderCard } from "./vendor.js";
+export type { DayHours, HoursEditorProps, ImageUploadProps, LedgerKind, LedgerRowProps, NewOrderAlertProps, StickyActionBarProps, VendorOrderCardProps, VendorOrderStage } from "./vendor.js";

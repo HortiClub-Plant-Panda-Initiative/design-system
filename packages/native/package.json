@@ -28,7 +28,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@nurserypanda/tokens": "^0.3.0",
+    "@nurserypanda/tokens": ">=0.13.0",
     "react": "^19.0.0",
     "react-native": ">=0.80.0",
     "lucide-react-native": ">=0.400.0",
