@@ -446,3 +446,105 @@ export function StatCard({ label, value, delta, icon, chart }: StatCardProps) {
     </View>
   );
 }
+
+/* ---------------------------------------------------------------- CartBar */
+
+export interface CartBarProps {
+  itemCount: number;
+  /** The cart total, in PKR. */
+  total: number;
+  /** The nursery the cart belongs to. */
+  nurseryName: string;
+  onPress: () => void;
+  style?: StyleProp<ViewStyle>;
+}
+
+/** The bar that sits above the tab bar on a nursery page once the cart has plants. One tap opens the cart. */
+export function CartBar({ itemCount, total, nurseryName, onPress, style }: CartBarProps) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  const items = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
+  return (
+    <PressableScale
+      role="button"
+      aria-label={`View cart, ${items}, ${formatPrice(total)}, from ${nurseryName}`}
+      onPress={onPress}
+      style={[{ flexDirection: "row", alignItems: "center", gap: space["3"], padding: space["3"], ...sticker(theme.name, { radius: "card", shadow: "md", fill: "action", borderColor: "border" }) }, style]}
+    >
+      <View aria-hidden style={{ width: size.badge, height: size.badge, alignItems: "center", justifyContent: "center", borderRadius: radius.control, backgroundColor: c.onAction }}>
+        <Text variant="labelSm" style={{ color: c.action }}>
+          {String(itemCount)}
+        </Text>
+      </View>
+      <View aria-hidden style={{ flex: 1 }}>
+        <Text variant="label" style={{ color: c.onAction }}>
+          View cart
+        </Text>
+        <Text variant="small" numberOfLines={1} style={{ color: c.onAction }}>
+          {nurseryName}
+        </Text>
+      </View>
+      <Text variant="label" aria-hidden style={{ color: c.onAction }}>
+        {formatPrice(total)}
+      </Text>
+    </PressableScale>
+  );
+}
+
+/* ---------------------------------------------------------------- VoucherCard */
+
+export interface VoucherCardProps {
+  /** What it gives, for example "PKR 200 off your first order". */
+  title: string;
+  /** The rule, for example "Orders from PKR 2,000. App orders only." */
+  condition: string;
+  /** The code the customer types, if there is one. Shown in plain text. */
+  code?: string | undefined;
+  /** When it ends, for example "Ends 31 Dec". */
+  expires?: string | undefined;
+  /** "Apply" at checkout, "Copy code" in the wallet. Leave out to show the card only. */
+  actionLabel?: string | undefined;
+  onAction?: (() => void) | undefined;
+  /** An applied voucher shows a check and its action is off. */
+  applied?: boolean | undefined;
+  style?: StyleProp<ViewStyle>;
+}
+
+/** One offer: what it gives, the rule, the code and the end date. The state is written, so colour never works alone. */
+export function VoucherCard({ title, condition, code, expires, actionLabel, onAction, applied, style }: VoucherCardProps) {
+  const theme = useNpTheme();
+  return (
+    <View style={[{ padding: space["4"], gap: space["2"], ...sticker(theme.name, { radius: "card", shadow: "md" }) }, style]}>
+      <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: space["2"] }}>
+        <Text variant="h3" role="heading" aria-level={3} style={{ flex: 1 }}>
+          {title}
+        </Text>
+        {applied ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: space["1"] }}>
+            <Icon icon={Check} size="sm" />
+            <Text variant="labelSm">Applied</Text>
+          </View>
+        ) : null}
+      </View>
+      <Text variant="small" tone="muted">
+        {condition}
+      </Text>
+      {code ? <Tag>{`Code ${code}`}</Tag> : null}
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["3"], flexWrap: "wrap", marginTop: space["1"] }}>
+        {expires ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: space["1"] }}>
+            <Icon icon={Clock} size="sm" />
+            <Text variant="small" tone="muted">
+              {expires}
+            </Text>
+          </View>
+        ) : null}
+        {actionLabel && onAction ? (
+          <Button variant="secondary" disabled={applied} onPress={onAction}>
+            {actionLabel}
+          </Button>
+        ) : null}
+      </View>
+    </View>
+  );
+}
