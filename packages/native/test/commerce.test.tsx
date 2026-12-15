@@ -6,6 +6,7 @@ import {
   Banner,
   BottomTabBar,
   Button,
+  CartBar,
   CartItem,
   EmptyState,
   ErrorState,
@@ -23,6 +24,7 @@ import {
   Sparkline,
   Stack,
   StatCard,
+  VoucherCard,
   discountPercent,
 } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
@@ -384,5 +386,40 @@ describe("Map pieces", () => {
     click(screen.getByRole("button", { name: "Confirm location" }));
     expect(onConfirm).toHaveBeenCalledOnce();
     expect(screen.getByRole("button", { name: "Use my location" })).toBeInTheDocument();
+  });
+});
+
+describe("CartBar", () => {
+  it("says the item count, total and nursery, and opens the cart", async () => {
+    const onPress = vi.fn();
+    const { container } = render(<CartBar itemCount={3} total={2700} nurseryName="Green Corner" onPress={onPress} />);
+    const bar = screen.getByRole("button", { name: "View cart, 3 items, PKR 2,700, from Green Corner" });
+    click(bar);
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("uses the singular for one item", () => {
+    render(<CartBar itemCount={1} total={900} nurseryName="Green Corner" onPress={() => {}} />);
+    expect(screen.getByRole("button", { name: /1 item, / })).toBeInTheDocument();
+  });
+});
+
+describe("VoucherCard", () => {
+  it("shows the offer, the rule, the code and the end date, and runs its action", () => {
+    const onAction = vi.fn();
+    render(<VoucherCard title="PKR 200 off your first order" condition="Orders from PKR 2,000. App orders only." code="WELCOME" expires="Ends 31 Dec" actionLabel="Apply" onAction={onAction} />);
+    expect(screen.getByText("Code WELCOME")).toBeInTheDocument();
+    expect(screen.getByText("Ends 31 Dec")).toBeInTheDocument();
+    click(screen.getByRole("button", { name: "Apply" }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("writes Applied and switches the action off once applied", () => {
+    const onAction = vi.fn();
+    render(<VoucherCard title="Free delivery" condition="Orders from PKR 3,000." actionLabel="Apply" onAction={onAction} applied />);
+    expect(screen.getByText("Applied")).toBeInTheDocument();
+    click(screen.getByRole("button", { name: "Apply" }));
+    expect(onAction).not.toHaveBeenCalled();
   });
 });
