@@ -35,6 +35,14 @@ describe("OfferCard", () => {
   });
 });
 
+describe("OfferCard without numbers", () => {
+  it("renders without distances or earning", () => {
+    render(<OfferCard nurseryName="Green Corner" dropArea="DHA" itemsSummary="2 plants" onAccept={() => {}} onDecline={() => {}} />);
+    expect(screen.getByText("Collect from Green Corner")).toBeInTheDocument();
+    expect(screen.queryByText("You earn")).not.toBeInTheDocument();
+  });
+});
+
 describe("DocumentTile", () => {
   it("offers Add photo when missing and hides the button once approved", () => {
     const onPick = vi.fn();

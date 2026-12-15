@@ -54,14 +54,14 @@ export interface OfferCardProps {
   nurseryName: string;
   /** Where the plants go, for example "DHA Phase 5". Never the full address. */
   dropArea: string;
-  /** Distance from the rider to the nursery, already formatted, for example "1.2 km". */
-  pickupDistance: string;
-  /** The ride from the nursery to the drop, already formatted. */
-  tripDistance: string;
+  /** Distance from the rider to the nursery, already formatted, for example "1.2 km". Leave out when not known. */
+  pickupDistance?: string | undefined;
+  /** The ride from the nursery to the drop, already formatted. Leave out when not known. */
+  tripDistance?: string | undefined;
   /** For example "3 plants and 1 pot". */
   itemsSummary: string;
-  /** What the rider earns for this delivery. */
-  earning: number;
+  /** What the rider earns for this delivery. Leave out when the server does not send it yet. */
+  earning?: number | undefined;
   /** Cash to collect from the customer. Leave out when the customer has paid. */
   cashToCollect?: number | undefined;
   /** Whole seconds left before the offer goes to another rider. */
@@ -93,17 +93,21 @@ export function OfferCard({ nurseryName, dropArea, pickupDistance, tripDistance,
         ) : null}
       </View>
       <View style={{ gap: space["1"] }}>
-        <Meta icon={Truck} text={`Collect from ${nurseryName}, ${pickupDistance} away`} />
-        <Meta icon={MapPin} text={`Deliver to ${dropArea}, ${tripDistance} trip`} />
+        <Meta icon={Truck} text={pickupDistance ? `Collect from ${nurseryName}, ${pickupDistance} away` : `Collect from ${nurseryName}`} />
+        <Meta icon={MapPin} text={tripDistance ? `Deliver to ${dropArea}, ${tripDistance} trip` : `Deliver to ${dropArea}`} />
         <Text>{itemsSummary}</Text>
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["2"] }}>
-        <View>
-          <Text variant="small" tone="muted">
-            You earn
-          </Text>
-          <Price amount={earning} />
-        </View>
+        {earning !== undefined ? (
+          <View>
+            <Text variant="small" tone="muted">
+              You earn
+            </Text>
+            <Price amount={earning} />
+          </View>
+        ) : (
+          <View />
+        )}
         {cashToCollect ? (
           <View style={{ alignItems: "flex-end" }}>
             <Text variant="small" tone="muted">
