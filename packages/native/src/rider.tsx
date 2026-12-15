@@ -226,3 +226,37 @@ export function ContactRow({ role, name, onCall, disabled }: ContactRowProps) {
     </View>
   );
 }
+
+/* ---------------------------------------------------------------- MessageBubble */
+
+export interface MessageBubbleProps {
+  /** True for the signed-in person's own messages. They sit on the end side with the lime tint. */
+  mine: boolean;
+  /** Who wrote it. Shown above messages from others. */
+  sender?: string | undefined;
+  /** Already formatted, for example "2:10 pm". */
+  time: string;
+  /** The words. */
+  text?: string | undefined;
+  /** Photos or files under the words. */
+  children?: ReactNode;
+}
+
+/** One message in a chat. Your own are on the right with the lime tint and the word You, so colour never works alone. */
+export function MessageBubble({ mine, sender, time, text, children }: MessageBubbleProps) {
+  const theme = useNpTheme();
+  return (
+    <View style={{ alignItems: mine ? "flex-end" : "flex-start" }}>
+      <View accessible aria-label={`${mine ? "You" : (sender ?? "Message")}, ${time}. ${text ?? ""}`} style={{ maxWidth: "85%", padding: space["3"], gap: space["1"], ...sticker(theme.name, { radius: "card", shadow: "none", fill: mine ? "tint" : "surface" }) }}>
+        <Text variant="small" tone="muted">
+          {mine ? "You" : (sender ?? "")}
+        </Text>
+        {text ? <Text>{text}</Text> : null}
+        {children}
+        <Text variant="small" tone="muted">
+          {time}
+        </Text>
+      </View>
+    </View>
+  );
+}
