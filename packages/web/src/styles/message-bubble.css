@@ -1,0 +1,41 @@
+/* ---- Chat message bubble ---- */
+.np-bubble-row {
+  display: flex;
+  justify-content: flex-start;
+}
+.np-bubble-row[data-mine] {
+  justify-content: flex-end;
+}
+.np-bubble {
+  display: grid;
+  gap: var(--np-space-1);
+  box-sizing: border-box;
+  max-inline-size: 85%;
+  padding: var(--np-space-3);
+  border: var(--np-border-sticker) solid var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  overflow-wrap: anywhere;
+}
+.np-bubble-row[data-mine] .np-bubble {
+  background: var(--np-tint);
+}
+.np-bubble__who,
+.np-bubble__time {
+  margin: 0;
+  color: var(--np-fg-muted);
+  font-family: var(--np-text-small-family);
+  font-size: var(--np-text-small-size);
+  line-height: var(--np-text-small-lh);
+}
+.np-bubble__who:empty {
+  display: none;
+}
+.np-bubble__text {
+  margin: 0;
+  font-family: var(--np-text-body-family);
+  font-size: var(--np-text-body-size);
+  line-height: var(--np-text-body-lh);
+  white-space: pre-wrap;
+}
