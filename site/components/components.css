@@ -5971,6 +5971,7 @@ html::-webkit-scrollbar-thumb {
 }
 
 .np-vplant {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--np-space-3);
@@ -6014,6 +6015,17 @@ html::-webkit-scrollbar-thumb {
 .np-vplant__link {
   color: inherit;
   text-decoration: none;
+}
+/* The whole card opens the plant: the name's link covers it, and the stock and switch sit above it. */
+.np-vplant__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--np-radius-card);
+}
+.np-vplant__controls {
+  position: relative;
+  z-index: 1;
 }
 .np-vplant__meta {
   margin: 0;
@@ -6123,4 +6135,100 @@ html::-webkit-scrollbar-thumb {
   margin: 0;
   color: var(--np-danger);
   font-size: var(--np-text-small-size);
+}
+
+/* ---- Photo grid: several photos that wrap, the first is the cover ---- */
+.np-photos {
+  display: grid;
+  gap: var(--np-space-2);
+}
+.np-photos__label {
+  margin: 0;
+  color: var(--np-fg);
+  font-weight: 600;
+}
+.np-photos__help,
+.np-photos__error {
+  margin: 0;
+  font-size: var(--np-text-small-size);
+}
+.np-photos__help {
+  color: var(--np-fg-muted);
+}
+.np-photos__error {
+  color: var(--np-danger);
+}
+.np-photos__area {
+  padding: var(--np-space-3);
+  border: var(--np-border-sticker) dashed var(--np-border);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+}
+.np-photos__area[data-over] {
+  border-color: var(--np-action);
+  background: var(--np-surface-2);
+}
+.np-photos[data-state="error"] .np-photos__area {
+  border-color: var(--np-danger);
+}
+.np-photos__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--np-size-avatar-lg) * 1.5), 1fr));
+  gap: var(--np-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.np-photos__item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface-2);
+}
+.np-photos__item[data-busy] .np-photos__img {
+  opacity: 0.5;
+}
+.np-photos__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.np-photos__cover {
+  position: absolute;
+  inset-block-end: var(--np-space-2);
+  inset-inline-start: var(--np-space-2);
+  padding: var(--np-space-1) var(--np-space-2);
+  border-radius: var(--np-radius-card);
+  background: var(--np-surface);
+  color: var(--np-fg);
+  font-size: var(--np-text-small-size);
+}
+.np-photos__remove {
+  position: absolute;
+  inset-block-start: var(--np-space-1);
+  inset-inline-end: var(--np-space-1);
+  background: var(--np-surface);
+}
+.np-photos__item--add {
+  border: var(--np-border-sticker) dashed var(--np-border);
+  background: transparent;
+}
+.np-photos__add {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--np-space-1);
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--np-fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.np-photos__add svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
 }

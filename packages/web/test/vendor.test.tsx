@@ -1,7 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Button, HoursEditor, ImageUpload, LedgerRow, NavRow, NewOrderAlert, StickyActionBar, VendorOrderCard, VendorPlantRow, type DayHours } from "../src/index.js";
+import { Button, HoursEditor, ImageUpload, LedgerRow, NavRow, NewOrderAlert, PhotoGrid, StickyActionBar, VendorOrderCard, VendorPlantRow, type DayHours } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const week = (): DayHours[] => Array.from({ length: 7 }, (_, i) => ({ open: i < 6, from: "09:00", to: i === 0 ? "17:00" : "18:00" }));
@@ -152,5 +152,28 @@ describe("VendorPlantRow", () => {
     rerender(<VendorPlantRow {...base} stock={3} onStockChange={() => {}} onAvailableChange={() => {}} />);
     expect(screen.getByText("Low stock")).toBeInTheDocument();
     expect(screen.queryByText("Sold out")).toBeNull();
+  });
+});
+
+describe("PhotoGrid", () => {
+  it("adds many photos at once and removes one", async () => {
+    const onAdd = vi.fn();
+    const onRemove = vi.fn();
+    const { container } = render(<PhotoGrid label="Photos" photos={[{ id: "a", url: "/a.jpg" }, { id: "b", url: "/b.jpg" }]} onAdd={onAdd} onRemove={onRemove} />);
+    expect(screen.getByText("Cover")).toBeInTheDocument();
+    const input = container.querySelector("input[type=file]") as HTMLInputElement;
+    expect(input.multiple).toBe(true);
+    const files = [new File(["x"], "1.jpg", { type: "image/jpeg" }), new File(["y"], "2.png", { type: "image/png" })];
+    fireEvent.change(input, { target: { files } });
+    expect(onAdd).toHaveBeenCalledWith(files);
+    await userEvent.click(screen.getByRole("button", { name: "Remove photo 2" }));
+    expect(onRemove).toHaveBeenCalledWith("b");
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+
+  it("hides the add button when full and shows an error", () => {
+    render(<PhotoGrid label="Photos" max={1} photos={[{ id: "a", url: "/a.jpg" }]} onAdd={() => {}} onRemove={() => {}} error="One photo is over 5 MB." />);
+    expect(screen.queryByRole("button", { name: /add/i })).toBeNull();
+    expect(screen.getByRole("alert")).toHaveTextContent("over 5 MB");
   });
 });
