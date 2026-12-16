@@ -389,6 +389,100 @@ export function VendorPlantRow({ name, photoUrl, categoryName, price, salePrice,
   );
 }
 
+export interface PhotoGridItem {
+  id: string;
+  url: string;
+  /** Shown over the photo while it is on its way up. */
+  uploading?: boolean | undefined;
+}
+
+export interface PhotoGridProps {
+  label: string;
+  /** One line under the label, for example "The first photo is the cover." */
+  help?: string | undefined;
+  photos: PhotoGridItem[];
+  /** Called once with every file chosen or dropped together. */
+  onAdd: (files: File[]) => void;
+  onRemove: (id: string) => void;
+  /** How many photos fit. Default 8. */
+  max?: number | undefined;
+  accept?: string | undefined;
+  error?: string | undefined;
+  className?: string | undefined;
+}
+
+/** Several photos in a row that wraps: choose or drop many at once, the first is the cover, each can be removed. */
+export function PhotoGrid({ label, help, photos, onAdd, onRemove, max = 8, accept = "image/jpeg,image/png,image/webp", error, className }: PhotoGridProps) {
+  const input = useRef<HTMLInputElement>(null);
+  const id = useId();
+  const [over, setOver] = useState(false);
+  const room = Math.max(0, max - photos.length);
+  const take = (list: FileList | null) => {
+    const files = Array.from(list ?? []).filter((f) => accept.split(",").includes(f.type)).slice(0, room);
+    if (files.length > 0) onAdd(files);
+  };
+  return (
+    <div className={cx("np-photos", className)} data-state={error ? "error" : "ok"}>
+      <p className="np-photos__label" id={`${id}-label`}>
+        {label}
+      </p>
+      {help ? <p className="np-photos__help">{help}</p> : null}
+      <div
+        className="np-photos__area"
+        data-over={over || undefined}
+        onDragOver={(e: DragEvent<HTMLDivElement>) => {
+          e.preventDefault();
+          setOver(true);
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e: DragEvent<HTMLDivElement>) => {
+          e.preventDefault();
+          setOver(false);
+          take(e.dataTransfer.files);
+        }}
+      >
+        <input
+          ref={input}
+          type="file"
+          multiple
+          accept={accept}
+          className="np-sr-only"
+          tabIndex={-1}
+          aria-labelledby={`${id}-label`}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => {
+            take(e.target.files);
+            e.target.value = "";
+          }}
+        />
+        <ul className="np-photos__list">
+          {photos.map((photo, index) => (
+            <li key={photo.id} className="np-photos__item" data-busy={photo.uploading || undefined}>
+              <img className="np-photos__img" src={photo.url} alt="" />
+              {index === 0 ? <span className="np-photos__cover">Cover</span> : null}
+              <IconButton className="np-photos__remove" label={`Remove photo ${index + 1}`} onClick={() => onRemove(photo.id)}>
+                <Trash aria-hidden="true" />
+              </IconButton>
+            </li>
+          ))}
+          {room > 0 ? (
+            <li className="np-photos__item np-photos__item--add">
+              <button type="button" className="np-photos__add np-ring" onClick={() => input.current?.click()}>
+                <Plus aria-hidden="true" />
+                <span>{photos.length === 0 ? "Add photos" : "Add more"}</span>
+              </button>
+            </li>
+          ) : null}
+        </ul>
+      </div>
+      {error ? (
+        <p className="np-photos__error" role="alert">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export interface FileDropProps {
   label: string;
   /** One line about what to add, for example "Clear photo or PDF of the front." */
