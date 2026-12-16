@@ -3211,6 +3211,9 @@ html::-webkit-scrollbar-thumb {
 .np-container--narrow {
   max-width: var(--np-layout-dialog-max);
 }
+.np-container--start {
+  margin-inline: 0 auto;
+}
 @media (min-width: 768px) {
   .np-container {
     padding-inline: var(--np-space-6);
@@ -6274,4 +6277,17 @@ html::-webkit-scrollbar-thumb {
 .np-photos__add svg {
   width: var(--np-size-icon);
   height: var(--np-size-icon);
+}
+
+.np-photos__item[draggable="true"] {
+  cursor: grab;
+}
+.np-photos__item[data-dragging] {
+  opacity: 0.4;
+}
+.np-photos__make-cover {
+  position: absolute;
+  inset-block-end: var(--np-space-2);
+  inset-inline-start: var(--np-space-2);
+  min-height: var(--np-size-control);
 }

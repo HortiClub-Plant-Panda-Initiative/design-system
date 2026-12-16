@@ -177,3 +177,32 @@ describe("PhotoGrid", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("over 5 MB");
   });
 });
+
+describe("PhotoGrid order", () => {
+  const photos = [
+    { id: "a", url: "/a.jpg" },
+    { id: "b", url: "/b.jpg" },
+    { id: "c", url: "/c.jpg" },
+  ];
+  it("makes a photo the cover with a button", async () => {
+    const onReorder = vi.fn();
+    render(<PhotoGrid label="Photos" photos={photos} onAdd={() => {}} onRemove={() => {}} onReorder={onReorder} />);
+    const covers = screen.getAllByRole("button", { name: "Make cover" });
+    expect(covers).toHaveLength(2);
+    await userEvent.click(covers[1]!);
+    expect(onReorder).toHaveBeenCalledWith(["c", "a", "b"]);
+  });
+  it("moves a photo when it is dragged onto another", () => {
+    const onReorder = vi.fn();
+    const { container } = render(<PhotoGrid label="Photos" photos={photos} onAdd={() => {}} onRemove={() => {}} onReorder={onReorder} />);
+    const items = container.querySelectorAll("li.np-photos__item[draggable='true']");
+    const data = { setData: () => {}, files: [] };
+    fireEvent.dragStart(items[2]!, { dataTransfer: data });
+    fireEvent.drop(items[0]!, { dataTransfer: data });
+    expect(onReorder).toHaveBeenCalledWith(["c", "a", "b"]);
+  });
+  it("has no Make cover without onReorder", () => {
+    render(<PhotoGrid label="Photos" photos={photos} onAdd={() => {}} onRemove={() => {}} />);
+    expect(screen.queryByRole("button", { name: "Make cover" })).toBeNull();
+  });
+});

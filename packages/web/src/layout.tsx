@@ -73,12 +73,14 @@ export function Grid({ as: Tag = "div", cols = 1, colsMd, colsLg, colsXl, gap = 
 export interface ContainerProps extends Base {
   /** "page" is the full page width, for browsing. "content" is a little narrower, for carts, checkout and account pages. "narrow" suits forms and text pages. */
   size?: "page" | "content" | "narrow";
+  /** "center" (default) centres the column. "start" keeps it against the start edge, as in portals next to a side menu. */
+  align?: "center" | "start";
 }
 
 /** Centres page content, caps its width and adds the side padding for the screen size. */
-export function Container({ as: Tag = "div", size = "page", className, children, ...rest }: ContainerProps) {
+export function Container({ as: Tag = "div", size = "page", align = "center", className, children, ...rest }: ContainerProps) {
   return (
-    <Tag {...rest} className={cx("np-container", size === "content" && "np-container--content", size === "narrow" && "np-container--narrow", className)}>
+    <Tag {...rest} className={cx("np-container", size === "content" && "np-container--content", size === "narrow" && "np-container--narrow", align === "start" && "np-container--start", className)}>
       {children}
     </Tag>
   );

@@ -75,6 +75,9 @@
 .np-container--narrow {
   max-width: var(--np-layout-dialog-max);
 }
+.np-container--start {
+  margin-inline: 0 auto;
+}
 @media (min-width: 768px) {
   .np-container {
     padding-inline: var(--np-space-6);

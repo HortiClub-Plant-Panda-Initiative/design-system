@@ -547,3 +547,16 @@
   width: var(--np-size-icon);
   height: var(--np-size-icon);
 }
+
+.np-photos__item[draggable="true"] {
+  cursor: grab;
+}
+.np-photos__item[data-dragging] {
+  opacity: 0.4;
+}
+.np-photos__make-cover {
+  position: absolute;
+  inset-block-end: var(--np-space-2);
+  inset-inline-start: var(--np-space-2);
+  min-height: var(--np-size-control);
+}
