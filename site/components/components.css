@@ -2396,6 +2396,18 @@ html::-webkit-scrollbar-thumb {
   color: var(--np-fg);
 }
 
+/* duration-field.css */
+/* ---- DurationField: two dropdowns side by side, one for whole days ---- */
+.np-duration {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--np-space-2);
+  align-items: start;
+}
+.np-duration--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* feedback.css */
 /* ---- Mascot: both drawings are in the page, the theme shows one ---- */
 .np-mascot {

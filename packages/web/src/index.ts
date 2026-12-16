@@ -105,3 +105,5 @@ export { FileDrop, HoursEditor, ImageUpload, LedgerRow, NavRow, NewOrderAlert, P
 export type { DayHours, FileDropProps, HoursEditorProps, ImageUploadProps, LedgerKind, LedgerRowProps, NavRowProps, NewOrderAlertProps, PhotoGridItem, PhotoGridProps, StickyActionBarProps, VendorOrderCardProps, VendorOrderStage, VendorPlantRowProps } from "./vendor.js";
 export { MessageBubble } from "./message-bubble.js";
 export type { MessageBubbleProps } from "./message-bubble.js";
+export { DurationField, durationWords } from "./duration-field.js";
+export type { DurationFieldProps, DurationParts } from "./duration-field.js";
