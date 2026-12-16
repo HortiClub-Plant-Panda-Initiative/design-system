@@ -2555,6 +2555,8 @@ html::-webkit-scrollbar-thumb {
 /* ---- Field: label above, control, help or error (decision 18A) ---- */
 .np-field {
   display: grid;
+  /* In a grid row taller than the field, the extra space goes below it, not into the control. */
+  align-content: start;
   gap: var(--np-space-2);
   min-width: 0;
 }
