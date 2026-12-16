@@ -9,6 +9,9 @@ name: publish
 # NPM_TOKEN secret. It is now only a fallback: each package is tried without a token first, and the log says
 # PUBLISHED ... without a token or TRUSTED PUBLISHING DID NOT WORK for each one.
 #
+# Runs on the self-hosted runner while GitHub-hosted minutes are used up. npm trusted publishing may not accept a
+# self-hosted runner, in which case the NPM_TOKEN fallback below is what publishes.
+#
 # Each package is packed with pnpm first (it rewrites workspace:* to real versions) and the tarball is published
 # with npm (the npm CLI is what speaks trusted publishing).
 on:
@@ -25,7 +28,7 @@ permissions:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, panda-ci]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
