@@ -11,3 +11,27 @@
 .np-link:hover {
   color: var(--np-action);
 }
+
+/* ---- Back link: the way out of a sub-page. At least 44 px tall. ---- */
+.np-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--np-space-2);
+  min-block-size: var(--np-size-control-large);
+  padding-inline-end: var(--np-space-3);
+  color: var(--np-fg-muted);
+  font-weight: var(--np-weight-semibold);
+  text-decoration: none;
+  border-radius: var(--np-radius-chip);
+  transition: color var(--np-duration-fast) var(--np-ease-standard);
+}
+.np-back-link:hover {
+  color: var(--np-fg);
+}
+.np-back-link svg {
+  inline-size: var(--np-size-icon);
+  block-size: var(--np-size-icon);
+}
+:dir(rtl) .np-back-link svg {
+  transform: scaleX(-1);
+}
