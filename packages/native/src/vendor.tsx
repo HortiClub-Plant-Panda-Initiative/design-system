@@ -177,22 +177,22 @@ export function VendorOrderCard({
           {`Order ${orderNumber}, ${pickup ? "pickup" : "delivery"}${waiting ? `, waiting ${minutesWaiting} min` : ""}`}
         </Text>
         <Text>{itemsSummary}</Text>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: space["2"],
+            flexWrap: "wrap",
+          }}
+        >
+          <Price amount={total} />
+          {paymentNote ? (
+            <Text variant="small" tone="muted">
+              {paymentNote}
+            </Text>
+          ) : null}
+        </View>
       </PressableScale>
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          gap: space["2"],
-          flexWrap: "wrap",
-        }}
-      >
-        <Price amount={total} />
-        {paymentNote ? (
-          <Text variant="small" tone="muted">
-            {paymentNote}
-          </Text>
-        ) : null}
-      </View>
       {actions ? (
         <View style={{ gap: space["2"], marginTop: space["1"] }}>
           {actions}
