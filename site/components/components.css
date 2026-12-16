@@ -1711,6 +1711,8 @@ html::-webkit-scrollbar-thumb {
 /* One swipeable row with the scrollbar hidden (decision 28C). The padding keeps focus rings from being clipped. */
 .np-chips--scroll {
   flex-wrap: nowrap;
+  /* Positioned so hidden text (sr-only) inside a chip stays inside the scroll box and does not widen the page. */
+  position: relative;
   overflow-x: auto;
   padding: var(--np-border-ring-offset) var(--np-border-ring);
   margin: calc(var(--np-border-ring-offset) * -1)
