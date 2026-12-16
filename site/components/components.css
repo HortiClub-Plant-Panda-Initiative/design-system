@@ -488,6 +488,8 @@ html::-webkit-scrollbar-thumb {
 .np-button--icon {
   width: var(--np-size-control);
   padding: 0;
+  /* In a tight row (a phone header with a long name) the name shrinks, never the touch target. */
+  flex: none;
 }
 .np-button--icon.np-button--large {
   width: var(--np-size-control-large);
