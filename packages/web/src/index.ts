@@ -1,7 +1,7 @@
 export { Button, IconButton, buttonClassName } from "./button.js";
 export type { ButtonProps, ButtonSize, ButtonStyleOptions, ButtonVariant, IconButtonProps } from "./button.js";
-export { Link, linkClassName } from "./link.js";
-export type { LinkProps } from "./link.js";
+export { BackLink, Link, linkClassName } from "./link.js";
+export type { BackLinkProps, LinkProps } from "./link.js";
 export { Field, useFieldControl } from "./field.js";
 export type { FieldProps } from "./field.js";
 export { PasswordInput } from "./password-input.js";

@@ -12,3 +12,14 @@ Source of the Nursery Panda look. Tokens in `packages/tokens/src/*.json` generat
 - Words follow voice C: calm and plain, facts first, then the next step. English only. Logical (start/end) spacing so right-to-left can be added later. No "seamless, effortless, curated, journey, unlock, elevate, discover, oops, sorry". No exclamation marks.
 - Never commit tokens or keys. npm publishing uses the workflow secret set by the owner.
 - Run `pnpm build` and `pnpm test` before a PR. A stale generated output fails CI.
+
+## Screen patterns every app follows (owner QA, 16 Dec 2026)
+
+- Every page opened from another page has a way back at the top (`BackLink` on the web, `onBack` on the native `ScreenHeader`). Nobody should have to go through the menu to return.
+- A whole card or row is the tap target, not only its name. Use `href` or `onRowClick`.
+- Forms and text use `Container size="narrow"`. Never full width on a laptop.
+- A city is a dropdown of the cities the backend allows, never a text box.
+- Times and durations use pickers, never a free number box.
+- After an action the screen updates by itself (refetch or update the cache). No refresh needed.
+- Vehicles are `MOTORCYCLE`, `LOADER`, `TRUCK`. Plant sizes read Large and Extra large, both go by loader rickshaw. The word "car" does not appear.
+- Text a person reads never shows a system word such as "is not a function"; it says what happened and the next step.
