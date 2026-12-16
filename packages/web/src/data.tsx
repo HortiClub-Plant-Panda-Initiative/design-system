@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp, X } from "lucide-react";
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { Button } from "./button.js";
 import { Checkbox } from "./choice.js";
 import { cx } from "./cx.js";
@@ -46,6 +46,8 @@ export interface DataTableProps<T> {
   rowLabel?: ((row: T) => string) | undefined;
   /** Buttons that act on the selected rows. They appear in the bar above the table. */
   bulkActions?: ReactNode | ((ids: string[]) => ReactNode);
+  /** Makes the whole row clickable, for example to open it. Keep a link in the row too, so the keyboard and screen readers can reach it. Clicks on links, buttons and fields inside the row do not count. */
+  onRowClick?: ((row: T) => void) | undefined;
   /** What to show when there are no rows. */
   empty?: ReactNode;
   loading?: boolean | undefined;
@@ -82,6 +84,7 @@ export function DataTable<T>({
   onSelectedChange,
   rowLabel,
   bulkActions,
+  onRowClick,
   empty,
   loading = false,
   phoneLayout = "scroll",
@@ -193,7 +196,20 @@ export function DataTable<T>({
                     const rid = rowId(row);
                     const isOn = selected.includes(rid);
                     return (
-                      <tr key={rid} className="np-table__row" {...(isOn ? { "data-selected": "" } : {})}>
+                      <tr
+                        key={rid}
+                        className="np-table__row"
+                        {...(isOn ? { "data-selected": "" } : {})}
+                        {...(onRowClick
+                          ? {
+                              "data-clickable": "",
+                              onClick: (event: MouseEvent<HTMLTableRowElement>) => {
+                                if ((event.target as HTMLElement).closest("a, button, input, select, textarea, label, [role='button'], [role='checkbox']")) return;
+                                onRowClick(row);
+                              },
+                            }
+                          : {})}
+                      >
                         {selectable ? (
                           <td className="np-table__cell np-table__cell--check">
                             <Checkbox

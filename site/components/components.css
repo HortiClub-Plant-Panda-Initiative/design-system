@@ -2087,6 +2087,9 @@ html::-webkit-scrollbar-thumb {
     background: var(--np-surface-2);
   }
 }
+.np-table__row[data-clickable] {
+  cursor: pointer;
+}
 .np-table__row[data-selected] {
   background: var(--np-tint);
 }

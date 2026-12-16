@@ -130,3 +130,33 @@ describe("DataTable phone cards", () => {
     expect(screen.getByRole("cell", { name: "Lahore" })).toHaveClass("np-table__cell--phone-hidden");
   });
 });
+
+describe("DataTable row click", () => {
+  interface Row { id: string; name: string }
+  const columns: DataTableColumn<Row>[] = [
+    { id: "name", header: "Name", cell: (r) => <a href={`#${r.id}`}>{r.name}</a> },
+    { id: "act", header: "Act", cell: () => <button type="button">Edit</button> },
+    { id: "city", header: "City", cell: () => "Lahore" },
+  ];
+  const rows = [{ id: "1", name: "Green Corner" }];
+
+  it("opens the row when any plain part of it is clicked", async () => {
+    const onRowClick = vi.fn();
+    render(<DataTable caption="Nurseries" columns={columns} rows={rows} rowId={(r) => r.id} onRowClick={onRowClick} />);
+    await userEvent.click(screen.getByRole("cell", { name: "Lahore" }));
+    expect(onRowClick).toHaveBeenCalledWith(rows[0]);
+  });
+
+  it("leaves links and buttons inside the row alone", async () => {
+    const onRowClick = vi.fn();
+    render(<DataTable caption="Nurseries" columns={columns} rows={rows} rowId={(r) => r.id} onRowClick={onRowClick} />);
+    await userEvent.click(screen.getByRole("button", { name: "Edit" }));
+    await userEvent.click(screen.getByRole("link", { name: "Green Corner" }));
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
+
+  it("is not clickable unless asked", () => {
+    render(<DataTable caption="Nurseries" columns={columns} rows={rows} rowId={(r) => r.id} />);
+    expect(screen.getAllByRole("row")[1]).not.toHaveAttribute("data-clickable");
+  });
+});
