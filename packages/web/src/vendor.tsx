@@ -404,6 +404,8 @@ export interface PhotoGridProps {
   /** Called once with every file chosen or dropped together. */
   onAdd: (files: File[]) => void;
   onRemove: (id: string) => void;
+  /** Gives the new order of ids after a photo is dragged, or Make cover is pressed. Leave out for a fixed order. */
+  onReorder?: ((ids: string[]) => void) | undefined;
   /** How many photos fit. Default 8. */
   max?: number | undefined;
   accept?: string | undefined;
@@ -412,11 +414,18 @@ export interface PhotoGridProps {
 }
 
 /** Several photos in a row that wraps: choose or drop many at once, the first is the cover, each can be removed. */
-export function PhotoGrid({ label, help, photos, onAdd, onRemove, max = 8, accept = "image/jpeg,image/png,image/webp", error, className }: PhotoGridProps) {
+export function PhotoGrid({ label, help, photos, onAdd, onRemove, onReorder, max = 8, accept = "image/jpeg,image/png,image/webp", error, className }: PhotoGridProps) {
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
   const [over, setOver] = useState(false);
+  const [dragging, setDragging] = useState<string | null>(null);
   const room = Math.max(0, max - photos.length);
+  const move = (from: string, to: string) => {
+    if (!onReorder || from === to) return;
+    const ids = photos.map((photo) => photo.id).filter((photoId) => photoId !== from);
+    ids.splice(ids.indexOf(to), 0, from);
+    onReorder(ids);
+  };
   const take = (list: FileList | null) => {
     const files = Array.from(list ?? []).filter((f) => accept.split(",").includes(f.type)).slice(0, room);
     if (files.length > 0) onAdd(files);
@@ -431,6 +440,7 @@ export function PhotoGrid({ label, help, photos, onAdd, onRemove, max = 8, accep
         className="np-photos__area"
         data-over={over || undefined}
         onDragOver={(e: DragEvent<HTMLDivElement>) => {
+          if (dragging) return;
           e.preventDefault();
           setOver(true);
         }}
@@ -456,9 +466,37 @@ export function PhotoGrid({ label, help, photos, onAdd, onRemove, max = 8, accep
         />
         <ul className="np-photos__list">
           {photos.map((photo, index) => (
-            <li key={photo.id} className="np-photos__item" data-busy={photo.uploading || undefined}>
-              <img className="np-photos__img" src={photo.url} alt="" />
-              {index === 0 ? <span className="np-photos__cover">Cover</span> : null}
+            <li
+              key={photo.id}
+              className="np-photos__item"
+              data-busy={photo.uploading || undefined}
+              data-dragging={dragging === photo.id || undefined}
+              draggable={onReorder ? true : undefined}
+              onDragStart={(e: DragEvent<HTMLLIElement>) => {
+                if (!onReorder) return;
+                e.dataTransfer.setData("text/plain", photo.id);
+                setDragging(photo.id);
+              }}
+              onDragEnd={() => setDragging(null)}
+              onDragOver={(e: DragEvent<HTMLLIElement>) => {
+                if (dragging) e.preventDefault();
+              }}
+              onDrop={(e: DragEvent<HTMLLIElement>) => {
+                if (!dragging) return;
+                e.preventDefault();
+                e.stopPropagation();
+                move(dragging, photo.id);
+                setDragging(null);
+              }}
+            >
+              <img className="np-photos__img" src={photo.url} alt="" draggable={false} />
+              {index === 0 ? (
+                <span className="np-photos__cover">Cover</span>
+              ) : onReorder ? (
+                <Button type="button" variant="secondary" className="np-photos__make-cover" onClick={() => move(photo.id, photos[0]!.id)}>
+                  Make cover
+                </Button>
+              ) : null}
               <IconButton className="np-photos__remove" label={`Remove photo ${index + 1}`} onClick={() => onRemove(photo.id)}>
                 <Trash aria-hidden="true" />
               </IconButton>

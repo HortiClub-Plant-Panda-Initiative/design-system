@@ -77,4 +77,9 @@ describe("Container", () => {
     expect(container.firstElementChild).toHaveClass("np-container", "np-container--content");
     expect(container.firstElementChild).not.toHaveClass("np-container--narrow");
   });
+
+  it("can stay against the start edge instead of being centred", () => {
+    const { container } = render(<Container align="start">Hello</Container>);
+    expect(container.firstElementChild).toHaveClass("np-container--start");
+  });
 });
