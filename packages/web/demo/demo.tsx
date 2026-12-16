@@ -54,6 +54,7 @@ import {
   MapPlot,
   MapMarker,
   CityPicker,
+  DurationField,
   Menu,
   MenuContent,
   MenuItem,
@@ -196,6 +197,7 @@ function Buttons() {
 
 function Fields() {
   const [q, setQ] = useState("");
+  const [duration, setDuration] = useState(5400);
   return (
     <>
       <Row label="Text field with help">
@@ -231,6 +233,21 @@ function Fields() {
           <Field label="City">
             <Select options={cities} placeholder="Choose a city" />
           </Field>
+        </div>
+      </Row>
+      <Row label="Duration (hours and minutes, minutes and seconds, whole days)">
+        <div className="demo-field">
+          <Stack gap="3">
+            <Field label="Ready time">
+              <DurationField aria-label="Ready time" value={duration} onValueChange={setDuration} />
+            </Field>
+            <Field label="Offer time">
+              <DurationField aria-label="Offer time" parts="minutes-seconds" value={120} onValueChange={() => {}} />
+            </Field>
+            <Field label="Cash hold">
+              <DurationField aria-label="Cash hold" parts="days" value={5 * 86400} onValueChange={() => {}} />
+            </Field>
+          </Stack>
         </div>
       </Row>
       <Row label="Search bar">
