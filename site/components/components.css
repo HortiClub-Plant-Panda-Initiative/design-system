@@ -5252,6 +5252,20 @@ html::-webkit-scrollbar-thumb {
   padding: var(--np-space-3) var(--np-space-4);
   border-bottom: var(--np-border-divider) solid var(--np-line);
 }
+/* The name or title on the left shrinks to an ellipsis so the buttons on the right stay on the screen at 360 px. */
+.np-portal__topbar > .np-stack--row > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.np-portal__topbar > .np-stack--row > :last-child {
+  flex: none;
+}
+.np-portal__topbar .np-heading {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .np-portal__content {
   box-sizing: border-box;
   padding: var(--np-space-5) var(--np-space-4);
