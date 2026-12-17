@@ -1,7 +1,7 @@
 import { tokens } from "@nurserypanda/tokens/native";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import { Toast as RadixToast } from "radix-ui";
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
 export interface ToastOptions {
@@ -46,10 +46,23 @@ export function ToastProvider({ children, label = "Notifications", closeLabel = 
   const next = useRef(1);
 
   const remove = useCallback((id: number) => setItems((all) => all.filter((i) => i.id !== id)), []);
+  // Timers that are still waiting are cleared when the provider goes away, so none fires after the page is gone.
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    const waiting = timers.current;
+    return () => {
+      waiting.forEach(clearTimeout);
+      waiting.clear();
+    };
+  }, []);
   const dismiss = useCallback(
     (id: number) => {
       setItems((all) => all.map((i) => (i.id === id ? { ...i, open: false } : i)));
-      setTimeout(() => remove(id), tokens.motion.duration.base);
+      const timer = setTimeout(() => {
+        timers.current.delete(timer);
+        remove(id);
+      }, tokens.motion.duration.base);
+      timers.current.add(timer);
     },
     [remove],
   );
