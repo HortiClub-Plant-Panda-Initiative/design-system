@@ -170,9 +170,12 @@ export function BottomTabBar({ items, current, onSelect, label }: BottomTabBarPr
             style={{ flex: 1, minHeight: size.row, alignItems: "center", justifyContent: "center", gap: space["0.5"], paddingVertical: space["2"], backgroundColor: selected ? c.tint : "transparent" }}
           >
             <View style={{ position: "absolute", top: 0, left: 0, right: 0, height: border.ring, backgroundColor: selected ? c.action : "transparent" }} />
-            <Badge count={item.count ?? 0} {...(item.countLabel ? { label: item.countLabel } : {})}>
-              <Icon icon={item.icon} tone={selected ? "default" : "muted"} />
-            </Badge>
+            {/* Badge pins its child to the start edge, so this wrapper keeps the icon centred above the label. */}
+            <View testID={`tab-icon-${item.id}`} style={{ alignItems: "center" }}>
+              <Badge count={item.count ?? 0} {...(item.countLabel ? { label: item.countLabel } : {})}>
+                <Icon icon={item.icon} tone={selected ? "default" : "muted"} />
+              </Badge>
+            </View>
             <Text variant="caption" tone={selected ? "default" : "muted"} aria-hidden>
               {item.label}
             </Text>
