@@ -402,15 +402,17 @@ export function RadioTile({ value, title, description, trailing, disabled }: Rad
 export interface SwitchProps {
   value: boolean;
   onValueChange: (value: boolean) => void;
-  /** Says what the switch controls, for example "Online". */
+  /** Says what the switch controls, for example "Online". Shown beside the switch. */
   label: string;
+  /** One line of help under the label. */
+  description?: string | undefined;
   disabled?: boolean | undefined;
 }
 
 const knob = size.switchHeight - border.sticker * 2 - space["1"];
 
 /** A 52 by 30 pt switch (decision 20B). The knob slides, or jumps when reduced motion is on. */
-export function Switch({ value, onValueChange, label, disabled }: SwitchProps) {
+export function Switch({ value, onValueChange, label, description, disabled }: SwitchProps) {
   const theme = useNpTheme();
   const haptics = useHaptics();
   const reduced = useReducedMotion();
@@ -420,7 +422,7 @@ export function Switch({ value, onValueChange, label, disabled }: SwitchProps) {
   }, [value, reduced, x]);
   const travel = size.switchWidth - border.sticker * 2 - knob - space["1"];
   const c = themes[theme.name].colors;
-  return (
+  const control = (
     <PressableScale
       scale="none"
       role="switch"
@@ -439,6 +441,21 @@ export function Switch({ value, onValueChange, label, disabled }: SwitchProps) {
         style={{ width: knob, height: knob, borderRadius: radius.round, borderWidth: border.sticker, borderColor: c.border, backgroundColor: value ? c.onAction : c.surface, transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [space["0.5"], travel] }) }] }}
       />
     </PressableScale>
+  );
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["3"] }}>
+      <View style={{ flex: 1, gap: space["0.5"] }}>
+        <Text variant="label" aria-hidden>
+          {label}
+        </Text>
+        {description ? (
+          <Text variant="small" tone="muted">
+            {description}
+          </Text>
+        ) : null}
+      </View>
+      {control}
+    </View>
   );
 }
 

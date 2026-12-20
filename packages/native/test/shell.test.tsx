@@ -70,6 +70,11 @@ describe("BottomTabBar", () => {
     expect(onSelect).toHaveBeenCalledWith("cart");
   });
 
+  it("centres each icon above its label", () => {
+    render(<BottomTabBar label="Main" items={items} current="home" onSelect={() => {}} />);
+    expect(screen.getByTestId("tab-icon-home")).toHaveStyle({ alignItems: "center" });
+  });
+
   it("has no accessibility problems", async () => {
     const { container } = render(<BottomTabBar label="Main" items={items} current="home" onSelect={() => {}} />);
     expect(await a11yProblems(container)).toEqual([]);

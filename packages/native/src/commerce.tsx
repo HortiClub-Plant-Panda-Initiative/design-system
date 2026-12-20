@@ -181,8 +181,10 @@ export interface NurseryCardProps {
   imageAlt?: string | undefined;
   /** Neighbourhood, never a full address. */
   area: string;
-  distanceKm: number;
-  etaMinutes: number;
+  /** Left out until the customer's location is known; the card then shows no distance. */
+  distanceKm?: number | undefined;
+  /** Left out when the delivery time is not known yet. */
+  etaMinutes?: number | undefined;
   rating?: number | undefined;
   reviewCount?: number | undefined;
   closed?: boolean | undefined;
@@ -193,9 +195,10 @@ export interface NurseryCardProps {
 /** Decision 29A: the photo leads. Rating, area, distance and delivery time are what customers use to choose a nursery. */
 export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", style }: NurseryCardProps) {
   const theme = useNpTheme();
-  const km = `${distanceKm.toFixed(1)} km`;
+  const km = distanceKm === undefined ? undefined : `${distanceKm.toFixed(1)} km`;
+  const spoken = [name, area, km, etaMinutes === undefined ? undefined : `${etaMinutes} minutes`, closed ? closedLabel : undefined].filter(Boolean).join(", ");
   return (
-    <PressableScale scale="default" role="link" aria-label={`${name}, ${area}, ${km}, ${etaMinutes} minutes${closed ? `, ${closedLabel}` : ""}`} disabled={!onPress} onPress={onPress} style={[cardStyle(theme.name), style]}>
+    <PressableScale scale="default" role="link" aria-label={spoken} disabled={!onPress} onPress={onPress} style={[cardStyle(theme.name), style]}>
       <Photo uri={image} label={imageAlt ?? name} ratio={WIDE_RATIO} />
       <View style={{ padding: space["4"], gap: space["2"] }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space["2"] }}>
@@ -206,8 +209,8 @@ export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, 
         </View>
         {rating !== undefined ? <Rating value={rating} size="sm" {...(reviewCount !== undefined ? { count: reviewCount } : {})} /> : null}
         <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: space["3"] }}>
-          <Meta icon={MapPin} text={`${area}, ${km}`} />
-          <Meta icon={Clock} text={`${etaMinutes} min`} />
+          <Meta icon={MapPin} text={km === undefined ? area : `${area}, ${km}`} />
+          {etaMinutes === undefined ? null : <Meta icon={Clock} text={`${etaMinutes} min`} />}
         </View>
       </View>
     </PressableScale>
