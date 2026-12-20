@@ -438,6 +438,12 @@ describe("QA round 1 parts", () => {
     expect(screen.getByText(/Delivery from PKR 150/)).toBeInTheDocument();
   });
 
+  it("NurseryCard says Too far for delivery instead of a fee", () => {
+    render(<NurseryCard name="Green Corner" deliveryFee={284} deliveryFrom tooFar />);
+    expect(screen.getByText("Too far for delivery")).toBeInTheDocument();
+    expect(screen.queryByText(/PKR 284/)).not.toBeInTheDocument();
+  });
+
   it("CategoryLinks are real links", async () => {
     const { container } = render(<CategoryLinks label="Categories" items={[{ label: "Indoor plants", href: "/lahore/search?category=indoor-plants" }]} />);
     expect(screen.getByRole("link", { name: "Indoor plants" })).toHaveAttribute("href", "/lahore/search?category=indoor-plants");

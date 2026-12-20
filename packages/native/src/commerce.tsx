@@ -189,14 +189,17 @@ export interface NurseryCardProps {
   reviewCount?: number | undefined;
   closed?: boolean | undefined;
   closedLabel?: string | undefined;
+  /** The nursery is past the longest trip we deliver. The card says so. */
+  tooFar?: boolean | undefined;
+  tooFarLabel?: string | undefined;
   style?: StyleProp<ViewStyle>;
 }
 
 /** Decision 29A: the photo leads. Rating, area, distance and delivery time are what customers use to choose a nursery. */
-export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", style }: NurseryCardProps) {
+export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", tooFar = false, tooFarLabel = "Too far for delivery", style }: NurseryCardProps) {
   const theme = useNpTheme();
   const km = distanceKm === undefined ? undefined : `${distanceKm.toFixed(1)} km`;
-  const spoken = [name, area, km, etaMinutes === undefined ? undefined : `${etaMinutes} minutes`, closed ? closedLabel : undefined].filter(Boolean).join(", ");
+  const spoken = [name, area, km, etaMinutes === undefined ? undefined : `${etaMinutes} minutes`, closed ? closedLabel : undefined, tooFar ? tooFarLabel : undefined].filter(Boolean).join(", ");
   return (
     <PressableScale scale="default" role="link" aria-label={spoken} disabled={!onPress} onPress={onPress} style={[cardStyle(theme.name), style]}>
       <Photo uri={image} label={imageAlt ?? name} ratio={WIDE_RATIO} />
@@ -210,7 +213,8 @@ export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, 
         {rating !== undefined ? <Rating value={rating} size="sm" {...(reviewCount !== undefined ? { count: reviewCount } : {})} /> : null}
         <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: space["3"] }}>
           <Meta icon={MapPin} text={km === undefined ? area : `${area}, ${km}`} />
-          {etaMinutes === undefined ? null : <Meta icon={Clock} text={`${etaMinutes} min`} />}
+          {etaMinutes === undefined || tooFar ? null : <Meta icon={Clock} text={`${etaMinutes} min`} />}
+          {tooFar ? <Meta icon={Truck} text={tooFarLabel} /> : null}
         </View>
       </View>
     </PressableScale>
