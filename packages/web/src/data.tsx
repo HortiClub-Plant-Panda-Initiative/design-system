@@ -22,6 +22,8 @@ export interface DataTableColumn<T> {
   align?: "start" | "end" | undefined;
   /** Leave this column out on phones. */
   hideOnPhone?: boolean | undefined;
+  /** Long text breaks onto more lines instead of running past the cell. */
+  wrap?: boolean | undefined;
 }
 
 export interface DataTableProps<T> {
@@ -130,7 +132,7 @@ export function DataTable<T>({
   const all = visibleIds.length > 0 && chosen.length === visibleIds.length;
   const toggleRow = (rid: string, on: boolean) => setSelected(on ? [...selected, rid] : selected.filter((s) => s !== rid));
   const columnCount = columns.length + (selectable ? 1 : 0);
-  const cellClass = (c: DataTableColumn<T>) => cx("np-table__cell", c.align === "end" && "np-table__cell--end", c.hideOnPhone && "np-table__cell--phone-hidden");
+  const cellClass = (c: DataTableColumn<T>) => cx("np-table__cell", c.align === "end" && "np-table__cell--end", c.hideOnPhone && "np-table__cell--phone-hidden", c.wrap && "np-table__cell--wrap");
   const sortedColumn = sort ? columns.find((c) => c.id === sort.column) : undefined;
 
   return (

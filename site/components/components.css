@@ -2065,6 +2065,12 @@ html::-webkit-scrollbar-thumb {
   vertical-align: middle;
   white-space: nowrap;
 }
+.np-table__cell--wrap {
+  min-width: var(--np-size-control);
+  padding-block: var(--np-space-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .np-table__cell--end {
   text-align: end;
   font-variant-numeric: tabular-nums;
@@ -2322,6 +2328,9 @@ html::-webkit-scrollbar-thumb {
     justify-content: space-between;
     gap: var(--np-space-3);
     text-align: end;
+  }
+  .np-table--cards .np-table__cell--wrap {
+    flex-wrap: wrap;
   }
   .np-table--cards .np-table__cell[data-label]::before {
     content: attr(data-label);

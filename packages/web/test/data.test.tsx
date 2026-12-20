@@ -27,6 +27,13 @@ const columns: DataTableColumn<Order>[] = [
 
 const firstColumn = () => within(screen.getAllByRole("rowgroup")[1]!).getAllByRole("row").map((r) => within(r).getAllByRole("cell")[0]!.textContent);
 
+describe("DataTable wrap", () => {
+  it("marks a wrapping column's cells so long text can break", () => {
+    render(<DataTable caption="Orders" columns={[{ id: "note", header: "Note", cell: () => "A long note", wrap: true }]} rows={[{ id: "1" }]} rowId={(r) => r.id} />);
+    expect(screen.getByRole("cell", { name: "A long note" }).className).toContain("np-table__cell--wrap");
+  });
+});
+
 describe("DataTable", () => {
   it("is a named table with column headers and one row per order", async () => {
     const { container } = render(<DataTable caption="Orders" columns={columns} rows={orders} rowId={(o) => o.id} />);
