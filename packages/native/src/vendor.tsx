@@ -477,7 +477,7 @@ export function ImageUpload({
             style={{ width: "100%", height: "100%" }}
           />
         ) : (
-          <Icon icon={Store} tone="muted" size="lg" />
+          <Icon icon={ImageIcon} tone="muted" size="lg" />
         )}
       </View>
       {uploading ? (
