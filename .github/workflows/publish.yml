@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: [self-hosted, panda-ci]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
