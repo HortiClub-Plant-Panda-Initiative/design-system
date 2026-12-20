@@ -120,6 +120,13 @@ describe("PlantCard", () => {
 });
 
 describe("NurseryCard", () => {
+  it("shows no distance or time until they are known", () => {
+    render(<NurseryCard name="Green Corner" area="Gulberg" />);
+    expect(screen.getByText("Gulberg")).toBeInTheDocument();
+    expect(screen.queryByText(/km/)).toBeNull();
+    expect(screen.queryByText(/min/)).toBeNull();
+  });
+
   it("says the facts people choose by in one name", () => {
     render(<NurseryCard name="Green Corner" area="Gulberg" distanceKm={2.34} etaMinutes={35} rating={4.6} reviewCount={120} onPress={() => {}} />);
     expect(screen.getByRole("link", { name: "Green Corner, Gulberg, 2.3 km, 35 minutes" })).toBeInTheDocument();
