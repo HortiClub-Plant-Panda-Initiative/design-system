@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { Plus } from "lucide-react-native";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Checkbox, Chip, ChipGroup, ChipGroupItem, Field, HapticsProvider, IconButton, Icon, Input, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea } from "../src/index.js";
+import { Checkbox, Chip, ChipGroup, ChipGroupItem, Field, HapticsProvider, IconButton, Icon, Input, Form, PasswordInput, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const press = (el: HTMLElement) => fireEvent.click(el);
@@ -298,5 +298,41 @@ describe("Chip and ChipGroup", () => {
       </>,
     );
     expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("PasswordInput", () => {
+  it("hides the password until the person asks to see it", () => {
+    render(
+      <Field label="Password">
+        <PasswordInput purpose="new" />
+      </Field>,
+    );
+    const box = screen.getByLabelText("Password") as HTMLInputElement;
+    expect(box.type).toBe("password");
+    press(screen.getByRole("button", { name: "Show password" }));
+    expect((screen.getByLabelText("Password") as HTMLInputElement).type).toBe("text");
+    expect(screen.getByRole("button", { name: "Hide password" })).toBeInTheDocument();
+  });
+});
+
+describe("Form", () => {
+  it("moves to the next field on Enter and submits from the last", () => {
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit}>
+        <Input accessibilityLabel="Email" />
+        <Input accessibilityLabel="Name" />
+      </Form>,
+    );
+    const email = screen.getByLabelText("Email");
+    const name = screen.getByLabelText("Name");
+    expect(email.getAttribute("enterkeyhint")).toBe("next");
+    expect(name.getAttribute("enterkeyhint")).toBe("done");
+    fireEvent.keyDown(email, { key: "Enter" });
+    expect(document.activeElement).toBe(name);
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.keyDown(name, { key: "Enter" });
+    expect(onSubmit).toHaveBeenCalledOnce();
   });
 });
