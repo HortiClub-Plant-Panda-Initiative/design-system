@@ -1,6 +1,6 @@
 import { ArrowLeft, type LucideIcon } from "lucide-react-native";
 import type { ReactNode } from "react";
-import { RefreshControl, ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
+import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Badge } from "./display.js";
 import { IconButton } from "./controls.js";
@@ -80,17 +80,29 @@ export function Screen({ children, header, footer, scroll = true, onRefresh, ref
   const refreshControl = usePullToRefresh({ refreshing, onRefresh: onRefresh ?? (() => {}) });
   const content = { paddingHorizontal: space[padding], paddingVertical: space["4"], gap: space[gap] };
   return (
-    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: header ? 0 : insets.top, paddingBottom: footer ? 0 : insets.bottom }}>
+    // The keyboard never covers a field: on Android the screen shrinks above the keyboard and the focused field scrolls into
+    // view; on iOS the scroll view adds the keyboard's height as inset and scrolls to the field.
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "android" ? "padding" : undefined}
+      style={{ flex: 1, backgroundColor: c.bg, paddingTop: header ? 0 : insets.top, paddingBottom: footer ? 0 : insets.bottom }}
+    >
       {header}
       {scroll ? (
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={content} keyboardShouldPersistTaps="handled" refreshControl={onRefresh ? refreshControl : undefined}>
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={content}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          automaticallyAdjustKeyboardInsets
+          refreshControl={onRefresh ? refreshControl : undefined}
+        >
           {children}
         </ScrollView>
       ) : (
         <View style={[{ flex: 1 }, content]}>{children}</View>
       )}
       {footer}
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

@@ -2825,22 +2825,25 @@ html::-webkit-scrollbar-thumb {
   display: flex;
 }
 .np-password__input {
-  padding-inline-end: var(--np-space-20);
+  padding-inline-end: var(--np-size-control);
 }
 .np-password__key {
   position: absolute;
   inset-block: 0;
   inset-inline-end: var(--np-space-1);
-  min-width: var(--np-size-control);
-  padding: 0 var(--np-space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--np-size-control);
   border: 0;
+  border-radius: var(--np-radius-chip);
   background: transparent;
   color: var(--np-fg);
-  font-family: var(--np-text-label-family);
-  font-size: var(--np-text-label-sm-size);
-  font-weight: var(--np-text-label-weight);
-  text-decoration: underline;
   cursor: pointer;
+}
+.np-password__key svg {
+  width: var(--np-size-icon);
+  height: var(--np-size-icon);
 }
 
 /* ---- Search suggestions: a panel under the field while the person types ---- */

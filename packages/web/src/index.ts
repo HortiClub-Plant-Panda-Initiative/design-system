@@ -4,6 +4,8 @@ export { BackLink, Link, linkClassName } from "./link.js";
 export type { BackLinkProps, LinkProps } from "./link.js";
 export { Field, useFieldControl } from "./field.js";
 export type { FieldProps } from "./field.js";
+export { Form } from "./form.js";
+export type { FormProps } from "./form.js";
 export { PasswordInput } from "./password-input.js";
 export type { PasswordInputProps } from "./password-input.js";
 export { ThemeToggle } from "./theme-toggle.js";

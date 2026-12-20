@@ -1,5 +1,5 @@
-import { Check, Minus, Plus, Search, X } from "lucide-react-native";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Check, Eye, EyeOff, Minus, Plus, Search, X } from "lucide-react-native";
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Animated, Easing, Platform, ScrollView, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
 import { border, boxShadow, hitSlopFor, motion, radius, size, space, sticker, textStyle, themes } from "./core.js";
 import { useHaptics } from "./haptics.js";
@@ -93,9 +93,20 @@ export interface InputProps extends Omit<TextInputProps, "style" | "placeholderT
 }
 
 /** The sticker text box. Focus gives it the hard focus shadow (decision 18A). Put it in a Field for the label and the error. */
-export function Input({ invalid, style, leading, trailing, multiline, onFocus, onBlur, accessibilityLabel, ...rest }: InputProps) {
+export function Input({ invalid, style, leading, trailing, multiline, onFocus, onBlur, onSubmitEditing, accessibilityLabel, ...rest }: InputProps) {
   const theme = useNpTheme();
   const field = useContext(FieldContext);
+  const form = useContext(FormContext);
+  const formId = useId();
+  const inputRef = useRef<TextInput>(null);
+  useEffect(() => {
+    if (!form || multiline) return;
+    return form.register(formId, () => inputRef.current?.focus());
+    // The form's register function never changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form?.register, formId, multiline]);
+  const inForm = Boolean(form) && !multiline;
+  const last = inForm ? form?.isLast(formId) ?? true : false;
   const c = themes[theme.name].colors;
   const [focused, setFocused] = useState(false);
   const bad = invalid ?? field?.invalid ?? false;
@@ -113,7 +124,18 @@ export function Input({ invalid, style, leading, trailing, multiline, onFocus, o
       {leading}
       <TextInput
         {...rest}
+        ref={inputRef}
         multiline={multiline}
+        {...(inForm
+          ? {
+              returnKeyType: rest.returnKeyType ?? (last ? "done" : "next"),
+              submitBehavior: last ? ("blurAndSubmit" as const) : ("submit" as const),
+              onSubmitEditing: (e: Parameters<NonNullable<TextInputProps["onSubmitEditing"]>>[0]) => {
+                if (onSubmitEditing) onSubmitEditing(e);
+                else form?.next(formId);
+              },
+            }
+          : { onSubmitEditing })}
         accessibilityLabel={accessibilityLabel ?? field?.label}
         aria-invalid={bad}
         aria-required={field?.required}
@@ -130,6 +152,90 @@ export function Input({ invalid, style, leading, trailing, multiline, onFocus, o
       />
       {trailing}
     </View>
+  );
+}
+
+/* ---------------------------------------------------------------- Form and PasswordInput */
+
+interface FormApi {
+  register: (id: string, focus: () => void) => () => void;
+  isLast: (id: string) => boolean;
+  next: (id: string) => void;
+}
+const FormContext = createContext<FormApi | null>(null);
+
+export interface FormProps {
+  children: ReactNode;
+  /** Called when the person presses the last field's key on the keyboard. The same as pressing the form's main button. */
+  onSubmit: () => void;
+}
+
+/**
+ * Wrap the inputs of a form in this. The keyboard's key then reads Next on every field but the last and moves the cursor to
+ * the next input; on the last field it reads Done and calls onSubmit. Order is the order the inputs appear on screen.
+ */
+export function Form({ children, onSubmit }: FormProps) {
+  const entries = useRef<{ id: string; focus: () => void }[]>([]);
+  const [version, setVersion] = useState(0);
+  const submitRef = useRef(onSubmit);
+  submitRef.current = onSubmit;
+  const register = useCallback((id: string, focus: () => void) => {
+    entries.current.push({ id, focus });
+    setVersion((v) => v + 1);
+    return () => {
+      entries.current = entries.current.filter((e) => e.id !== id);
+      setVersion((v) => v + 1);
+    };
+  }, []);
+  const api = useMemo<FormApi>(
+    () => ({
+      register,
+      isLast: (id) => entries.current[entries.current.length - 1]?.id === id,
+      next: (id) => {
+        const i = entries.current.findIndex((e) => e.id === id);
+        const target = entries.current[i + 1];
+        if (target) target.focus();
+        else submitRef.current();
+      },
+    }),
+    // version makes every input read its place again when a field comes or goes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [register, version],
+  );
+  return <FormContext.Provider value={api}>{children}</FormContext.Provider>;
+}
+
+export interface PasswordInputProps extends Omit<InputProps, "secureTextEntry" | "trailing" | "leading" | "multiline"> {
+  /** The words on the key while the password is hidden. */
+  showLabel?: string | undefined;
+  /** The words on the key while the password is shown. */
+  hideLabel?: string | undefined;
+  /** "new" for a sign-up or a change, so the phone offers to save a strong password. Default "current". */
+  purpose?: "current" | "new" | undefined;
+}
+
+/** A password field with an eye key at the end that shows or hides the password. Put it in a Field. */
+export function PasswordInput({ showLabel = "Show", hideLabel = "Hide", purpose = "current", ...rest }: PasswordInputProps) {
+  const [shown, setShown] = useState(false);
+  return (
+    <Input
+      autoCapitalize="none"
+      autoCorrect={false}
+      autoComplete={purpose === "new" ? "new-password" : "current-password"}
+      textContentType={purpose === "new" ? "newPassword" : "password"}
+      {...rest}
+      secureTextEntry={!shown}
+      trailing={
+        <IconButton
+          label={`${shown ? hideLabel : showLabel} password`}
+          variant="ghost"
+          onPress={() => setShown((v) => !v)}
+          style={{ width: size.controlSmall, height: size.controlSmall, marginRight: -space["3"] }}
+        >
+          <Icon icon={shown ? EyeOff : Eye} size="sm" />
+        </IconButton>
+      }
+    />
   );
 }
 
