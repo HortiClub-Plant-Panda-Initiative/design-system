@@ -2,8 +2,8 @@ export { Button } from "./button.js";
 export type { ButtonProps } from "./button.js";
 export { buttonStyles, pressMotion } from "./button-styles.js";
 export type { ButtonSize, ButtonStyleInput, ButtonStyles, ButtonVariant } from "./button-styles.js";
-export { NpThemeProvider, useNpTheme } from "./theme.js";
-export type { ThemeMode } from "./theme.js";
+export { NpThemeProvider, useNpTheme, useThemeMode } from "./theme.js";
+export type { NpThemeProviderProps, ThemeMode, ThemeStorage } from "./theme.js";
 export { useReducedMotion } from "./reduced-motion.js";
 
 export { HapticsProvider, expoHaptics, useHaptics } from "./haptics.js";
@@ -15,8 +15,8 @@ export type { HeadingProps, TextProps } from "./text.js";
 export { Icon } from "./icon.js";
 export type { IconProps, IconSize } from "./icon.js";
 
-export { Checkbox, Chip, ChipGroup, ChipGroupItem, Field, Form, IconButton, Input, PasswordInput, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea } from "./controls.js";
-export type { CheckboxProps, ChipGroupMultipleProps, ChipGroupProps, ChipGroupSingleProps, ChipGroupItemProps, ChipProps, FieldProps, FormProps, IconButtonProps, InputProps, PasswordInputProps, QuantityStepperProps, RadioGroupProps, RadioProps, RadioTileProps, SearchBarProps, SwitchProps } from "./controls.js";
+export { Checkbox, Chip, ChipGroup, ChipGroupItem, Field, Form, IconButton, Input, PasswordInput, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea, ThemeModePicker } from "./controls.js";
+export type { CheckboxProps, ChipGroupMultipleProps, ChipGroupProps, ChipGroupSingleProps, ChipGroupItemProps, ChipProps, FieldProps, FormProps, IconButtonProps, InputProps, PasswordInputProps, QuantityStepperProps, RadioGroupProps, RadioProps, RadioTileProps, SearchBarProps, SwitchProps, ThemeModePickerProps } from "./controls.js";
 export { Avatar, Badge, Divider, Progress, Rating, RatingInput, Skeleton, Spinner, StatusLabel, Tag, initialsOf } from "./display.js";
 export type { AvatarProps, BadgeProps, ProgressProps, RatingInputProps, RatingProps, SkeletonProps, SpinnerProps, StatusLabelProps, TagProps } from "./display.js";
 export { Accordion, ActionSheet, Dialog, Sheet, Tabs, ToastProvider, useToast } from "./overlay.js";
