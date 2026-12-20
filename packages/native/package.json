@@ -1,6 +1,6 @@
 {
   "name": "@nurserypanda/native",
-  "version": "0.30.1",
+  "version": "0.31.0",
   "description": "Nursery Panda React Native components. Values come only from the design tokens.",
   "type": "module",
   "license": "UNLICENSED",

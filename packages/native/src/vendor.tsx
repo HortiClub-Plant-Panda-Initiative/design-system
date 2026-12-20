@@ -724,3 +724,78 @@ export function VendorPlantRow({
     </View>
   );
 }
+
+/* ---------------------------------------------------------------- DurationField */
+
+export interface DurationFieldProps {
+  label: string;
+  /** Total minutes. */
+  value: number;
+  onChange: (minutes: number) => void;
+  /** Longest time that can be picked, in hours. Default 24. */
+  maxHours?: number | undefined;
+  /** Minutes step. Default 5. */
+  minuteStep?: number | undefined;
+  help?: string | undefined;
+  error?: string | undefined;
+}
+
+const durationWords = (total: number): string => {
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  const parts = [hours ? `${hours} ${hours === 1 ? "hour" : "hours"}` : "", minutes ? `${minutes} minutes` : ""].filter(Boolean);
+  return parts.length ? parts.join(" ") : "0 minutes";
+};
+
+/** A time length picked from hours and minutes lists in a sheet, never typed. Shows the choice in words, for example "1 hour 30 minutes". */
+export function DurationField({ label, value, onChange, maxHours = 24, minuteStep = 5, help, error }: DurationFieldProps) {
+  const [open, setOpen] = useState(false);
+  const hours = Math.floor(value / 60);
+  const minutes = value % 60;
+  const hourOptions = Array.from({ length: maxHours + 1 }, (_, i) => i);
+  const minuteOptions = Array.from({ length: Math.floor(60 / minuteStep) }, (_, i) => i * minuteStep);
+  if (!minuteOptions.includes(minutes)) minuteOptions.push(minutes);
+  minuteOptions.sort((a, b) => a - b);
+  const column = (title: string, options: number[], current: number, pick: (n: number) => void) => (
+    <View style={{ flex: 1, gap: space["2"] }}>
+      <Text variant="label">{title}</Text>
+      <ScrollView style={{ maxHeight: size.row * 5 }} contentContainerStyle={{ gap: space["2"] }}>
+        {options.map((n) => (
+          <Button key={n} variant={n === current ? "primary" : "secondary"} aria-label={`${n} ${title.toLowerCase()}`} onPress={() => pick(n)}>
+            {String(n)}
+          </Button>
+        ))}
+      </ScrollView>
+    </View>
+  );
+  return (
+    <View style={{ gap: space["2"] }}>
+      <Text variant="label">{label}</Text>
+      <Button variant="secondary" aria-label={`${label}: ${durationWords(value)}. Change`} onPress={() => setOpen(true)}>
+        {durationWords(value)}
+      </Button>
+      {help && !error ? (
+        <Text variant="small" tone="muted">
+          {help}
+        </Text>
+      ) : null}
+      {error ? (
+        <Text variant="small" tone="danger" role="alert">
+          {error}
+        </Text>
+      ) : null}
+      <Sheet open={open} onClose={() => setOpen(false)} title={label}>
+        <View style={{ gap: space["3"] }}>
+          <View style={{ flexDirection: "row", gap: space["3"] }}>
+            {column("Hours", hourOptions, hours, (h) => onChange(h * 60 + minutes))}
+            {column("Minutes", minuteOptions, minutes, (m) => onChange(hours * 60 + m))}
+          </View>
+          <Text tone="muted">{durationWords(value)}</Text>
+          <Button block onPress={() => setOpen(false)}>
+            Done
+          </Button>
+        </View>
+      </Sheet>
+    </View>
+  );
+}
