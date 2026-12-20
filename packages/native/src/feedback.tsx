@@ -5,6 +5,7 @@ import { SvgXml } from "react-native-svg";
 import { IconButton } from "./controls.js";
 import { size, space, statusColors, sticker, themes } from "./core.js";
 import { Icon } from "./icon.js";
+import { LOGO_DRAWINGS } from "./logo-data.js";
 import { MASCOT_DRAWINGS } from "./mascot-data.js";
 import { Text } from "./text.js";
 import { useNpTheme } from "./theme.js";
@@ -28,6 +29,29 @@ export function Mascot({ pose, height = size.avatarLg * 3, label }: MascotProps)
   return (
     <View {...(label ? { role: "img" as const, "aria-label": label } : { "aria-hidden": true, importantForAccessibility: "no-hide-descendants" as const })}>
       <SvgXml xml={drawing.xml} width={width} height={height} />
+    </View>
+  );
+}
+
+export interface LogoProps {
+  /** "lockup" is the seal, the name and "by HortiClub". "emblem" is the seal alone. Default lockup. */
+  variant?: "lockup" | "emblem" | undefined;
+  /** Height in points. Default is two avatar-large steps for the lockup, one for the seal. The width follows the drawing. */
+  height?: number | undefined;
+  /** What screen readers announce. */
+  label?: string | undefined;
+}
+
+/** The locked Nursery Panda logo (9 Dec 2026), the same drawing the websites show. Light or dark is chosen by the theme. */
+export function Logo({ variant = "lockup", height, label = "Nursery Panda" }: LogoProps) {
+  const theme = useNpTheme();
+  const drawing = LOGO_DRAWINGS[`${variant === "emblem" ? "emblem-small" : "lockup-heritage"}-${theme.name}`];
+  if (!drawing) return null;
+  const h = height ?? size.avatarLg * (variant === "emblem" ? 1 : 2);
+  const width = (drawing.width / drawing.height) * h;
+  return (
+    <View role="img" aria-label={label}>
+      <SvgXml xml={drawing.xml} width={width} height={h} />
     </View>
   );
 }

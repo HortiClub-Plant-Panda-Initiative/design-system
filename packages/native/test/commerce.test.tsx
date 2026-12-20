@@ -12,6 +12,7 @@ import {
   ErrorState,
   MapFrame,
   MapMarker,
+  Logo,
   Mascot,
   NurseryCard,
   OrderCard,
@@ -281,6 +282,15 @@ describe("EmptyState, ErrorState and Banner", () => {
   it("every pose has a light and a dark drawing", () => {
     for (const pose of ["happy", "empty-cart", "error", "loading", "order-done", "delivering"] as const) {
       const { container, unmount } = render(<Mascot pose={pose} label={pose} />);
+      expect(container.querySelector("[data-svgxml] svg")).not.toBeNull();
+      unmount();
+    }
+  });
+
+  it("draws the logo as a lockup and as the seal", () => {
+    for (const variant of ["lockup", "emblem"] as const) {
+      const { container, unmount } = render(<Logo variant={variant} />);
+      expect(screen.getByRole("img", { name: "Nursery Panda" })).toBeTruthy();
       expect(container.querySelector("[data-svgxml] svg")).not.toBeNull();
       unmount();
     }

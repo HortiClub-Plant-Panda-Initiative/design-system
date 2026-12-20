@@ -26,8 +26,8 @@ export type { BottomTabBarProps, PullToRefreshOptions, RowProps, ScreenHeaderPro
 
 export { CartBar, CartItem, NurseryCard, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, StatCard, VoucherCard, discountPercent } from "./commerce.js";
 export type { CartBarProps, CartItemProps, NurseryCardProps, OrderCardProps, OrderStatus, OrderTimelineProps, PlantCardProps, PlantVariant, PriceProps, StatCardProps, VoucherCardProps } from "./commerce.js";
-export { Banner, EmptyState, ErrorState, Mascot } from "./feedback.js";
-export type { BannerProps, BannerTone, EmptyStateProps, ErrorKind, ErrorStateProps, MascotPose, MascotProps } from "./feedback.js";
+export { Banner, EmptyState, ErrorState, Logo, Mascot } from "./feedback.js";
+export type { BannerProps, BannerTone, EmptyStateProps, ErrorKind, ErrorStateProps, LogoProps, MascotPose, MascotProps } from "./feedback.js";
 export { AddressPanel, MapFrame, MapMarker } from "./map.js";
 export type { AddressPanelProps, MapFrameProps, MapMarkerProps, MarkerKind } from "./map.js";
 export { Sparkline } from "./spark.js";
