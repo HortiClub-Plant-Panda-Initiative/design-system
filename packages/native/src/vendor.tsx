@@ -459,6 +459,8 @@ export function ImageUpload({
       <View
         style={{
           aspectRatio: shape === "banner" ? 3 : 1,
+          // A square preview stays a sensible size on a phone instead of filling the width.
+          ...(shape === "banner" ? null : { width: space["24"] * 2, maxWidth: "100%" }),
           alignItems: "center",
           justifyContent: "center",
           overflow: "hidden",
