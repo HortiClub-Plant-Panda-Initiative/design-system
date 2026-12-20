@@ -1,0 +1,32 @@
+# Checks on CircleCI (free plan), so they do not use GitHub Actions minutes or the production server.
+# Same steps as .github/workflows/tokens.yml: build, copies current, tests.
+version: 2.1
+
+jobs:
+  quality:
+    docker:
+      - image: cimg/node:22.14
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Install pnpm
+          command: sudo npm install -g pnpm@10.28.0
+      - restore_cache:
+          keys:
+            - pnpm-{{ checksum "pnpm-lock.yaml" }}
+      - run: pnpm install --frozen-lockfile
+      - save_cache:
+          key: pnpm-{{ checksum "pnpm-lock.yaml" }}
+          paths:
+            - ~/.local/share/pnpm/store
+      - run: pnpm build
+      - run:
+          name: The copies served by the style guide must be current
+          command: git diff --exit-code -- site/tokens site/components
+      - run: pnpm test
+
+workflows:
+  checks:
+    jobs:
+      - quality
