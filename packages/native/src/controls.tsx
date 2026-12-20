@@ -1,4 +1,4 @@
-import { Check, Minus, Plus, Search, X } from "lucide-react-native";
+import { Check, Eye, EyeOff, Minus, Plus, Search, X } from "lucide-react-native";
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Animated, Easing, Platform, ScrollView, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
 import { border, boxShadow, hitSlopFor, motion, radius, size, space, sticker, textStyle, themes } from "./core.js";
@@ -214,11 +214,9 @@ export interface PasswordInputProps extends Omit<InputProps, "secureTextEntry" |
   purpose?: "current" | "new" | undefined;
 }
 
-/** A password field with a Show / Hide key at the end, the same words as the websites. Put it in a Field. */
+/** A password field with an eye key at the end that shows or hides the password. Put it in a Field. */
 export function PasswordInput({ showLabel = "Show", hideLabel = "Hide", purpose = "current", ...rest }: PasswordInputProps) {
   const [shown, setShown] = useState(false);
-  const theme = useNpTheme();
-  const c = themes[theme.name].colors;
   return (
     <Input
       autoCapitalize="none"
@@ -228,17 +226,14 @@ export function PasswordInput({ showLabel = "Show", hideLabel = "Hide", purpose 
       {...rest}
       secureTextEntry={!shown}
       trailing={
-        <PressableScale
-          role="button"
-          aria-label={`${shown ? hideLabel : showLabel} password`}
+        <IconButton
+          label={`${shown ? hideLabel : showLabel} password`}
+          variant="ghost"
           onPress={() => setShown((v) => !v)}
-          hitSlop={hitSlopFor(size.controlSmall)}
-          style={{ minHeight: size.controlSmall, justifyContent: "center", paddingHorizontal: space["2"] }}
+          style={{ width: size.controlSmall, height: size.controlSmall, marginRight: -space["3"] }}
         >
-          <Text variant="label" style={{ color: c.fg, textDecorationLine: "underline" }}>
-            {shown ? hideLabel : showLabel}
-          </Text>
-        </PressableScale>
+          <Icon icon={shown ? EyeOff : Eye} size="sm" />
+        </IconButton>
       }
     />
   );
