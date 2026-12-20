@@ -221,6 +221,9 @@ export interface NurseryCardProps {
   deliveryFrom?: boolean | undefined;
   /** Order total above which delivery is free. */
   freeDeliveryOver?: number | undefined;
+  /** The nursery is past the longest trip we deliver. The card says so instead of a fee. */
+  tooFar?: boolean | undefined;
+  tooFarLabel?: string | undefined;
   /** What the nursery sells, shown as one line. */
   categories?: string[] | undefined;
   /** Small labels on the photo, for example "New" or "Top rated". */
@@ -235,7 +238,7 @@ export interface NurseryCardProps {
 }
 
 /** The nursery card customers browse first (decision 29A): wide photo, name and rating, then whichever of area, distance, time and item count are known. */
-export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", deliveryFee, deliveryFrom, freeDeliveryOver, categories, badges, saved = false, onSavedChange, saveLabels, className }: NurseryCardProps) {
+export function NurseryCard({ name, href, image, imageAlt, priority, area, distanceKm, etaMinutes, itemCount, rating, reviewCount, closed, closedLabel = "Closed now", deliveryFee, deliveryFrom, freeDeliveryOver, tooFar = false, tooFarLabel = "Too far for delivery", categories, badges, saved = false, onSavedChange, saveLabels, className }: NurseryCardProps) {
   const hasMeta = area !== undefined || distanceKm !== undefined || etaMinutes !== undefined || itemCount !== undefined;
   return (
     <article className={cx("np-card", "np-nursery-card", href && "np-card--interactive", closed && "np-nursery-card--closed", className)}>
@@ -295,7 +298,12 @@ export function NurseryCard({ name, href, image, imageAlt, priority, area, dista
             ) : null}
           </ul>
         ) : null}
-        {deliveryFee !== undefined ? (
+        {tooFar ? (
+          <p className="np-nursery-card__delivery">
+            <Bike aria-hidden="true" />
+            <span>{tooFarLabel}</span>
+          </p>
+        ) : deliveryFee !== undefined ? (
           <p className="np-nursery-card__delivery">
             <Bike aria-hidden="true" />
             <span>{deliveryFee === 0 ? "Free delivery" : deliveryFrom ? `Delivery from ${formatPrice(deliveryFee)}` : `${formatPrice(deliveryFee)} delivery`}</span>

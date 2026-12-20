@@ -138,6 +138,12 @@ describe("NurseryCard", () => {
     render(<NurseryCard name="Green Corner" area="Gulberg" distanceKm={2} etaMinutes={35} closed />);
     expect(screen.getByRole("link", { name: /Closed now/ })).toBeInTheDocument();
   });
+
+  it("says Too far for delivery instead of a delivery time", () => {
+    render(<NurseryCard name="Green Corner" area="Gulberg" distanceKm={26} etaMinutes={110} tooFar />);
+    expect(screen.getByText("Too far for delivery")).toBeInTheDocument();
+    expect(screen.queryByText(/110 min/)).toBeNull();
+  });
 });
 
 describe("CartItem", () => {
