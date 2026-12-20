@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch makes the older run pointless, so it is cancelled (the runner does one job at a time).
+concurrency:
+  group: tokens-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tokens:
     runs-on: [self-hosted, panda-ci]

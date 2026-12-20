@@ -26,6 +26,12 @@ permissions:
   contents: read
   id-token: write
 
+# One release at a time. A run that is waiting is replaced by the newest one, which publishes every version
+# not yet on npm. A run that is already publishing is never cancelled.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: [self-hosted, panda-ci]

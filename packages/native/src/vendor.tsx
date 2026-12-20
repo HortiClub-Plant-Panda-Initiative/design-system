@@ -2,7 +2,6 @@ import { formatPrice } from "@nurserypanda/tokens/format";
 import {
   BellRing,
   Image as ImageIcon,
-  Store,
   Trash,
 } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
@@ -477,7 +476,7 @@ export function ImageUpload({
             style={{ width: "100%", height: "100%" }}
           />
         ) : (
-          <Icon icon={Store} tone="muted" size="lg" />
+          <Icon icon={ImageIcon} tone="muted" size="lg" />
         )}
       </View>
       {uploading ? (
@@ -656,7 +655,7 @@ export function VendorPlantRow({
               style={{ width: "100%", height: "100%" }}
             />
           ) : (
-            <Icon icon={Store} tone="muted" />
+            <Icon icon={ImageIcon} tone="muted" />
           )}
         </View>
         <View style={{ flex: 1, gap: space["1"] }}>

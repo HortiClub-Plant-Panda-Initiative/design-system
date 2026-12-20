@@ -1,11 +1,11 @@
-"""Exports the icon and one-colour logo files (step 2.3) into site/icons/: SVG sources, PNGs at store sizes, favicon.ico.
+"""Exports the three app icon sets (iOS 1024, Google Play 512, Android adaptive layers) into site/icons/, drawn from the current
+two-leaf HortiClub seal in site/icons/favicon.svg (made by scripts/make-brand.mjs and scripts/make-icons.mjs, which also own the
+favicons, web icons and one-colour logos).
 Run: python3 export_icons.py   (needs node + playwright for the PNG step). The outputs are committed."""
 import json, os, subprocess, sys
 from PIL import Image
 import gen_marks2 as m2
-import lockups as lk
 import decisions as dc
-from mono import seal_mono
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site", "icons")
@@ -16,6 +16,21 @@ for d in (OUT, SVG, ONE):
 
 CREAM, FOREST, INK, SPROUT = m2.CREAM, m2.FOREST, m2.INK, m2.SPROUT
 APPS = {"customer": None, "vendor": "store", "rider": "truck"}
+
+SEAL = open(os.path.join(OUT, "favicon.svg"), encoding="utf8").read()
+OAK = "M0 0 C-10 -4 -26 -2 -34 -14 C-40 -24 -28 -30 -26 -32 C-40 -34 -46 -50 -36 -60 C-30 -66 -20 -62 -16 -60 C-22 -72 -14 -90 0 -96 C14 -90 20 -74 14 -62 C24 -64 38 -62 42 -50 C46 -38 34 -32 30 -30 C42 -26 44 -10 32 -4 C24 2 10 -2 0 0Z"
+VEIN = "M0 -4 C8 -28 8 -58 0 -88"
+LEAVES = ((108, 188, -24, 1.18), (134, 188, 20, 1.02))
+
+def seal_mono(color):
+    """The seal in one colour for the Android themed layer: ring, two leaves with the midribs cut out, and the stem."""
+    cut = "".join(f'<g transform="translate({x} {y}) rotate({a}) scale({k})"><path d="{VEIN}" stroke="#000" stroke-width="3.2" stroke-linecap="round" fill="none"/></g>' for x, y, a, k in LEAVES)
+    leaves = "".join(f'<g transform="translate({x} {y}) rotate({a}) scale({k})"><path d="{OAK}" fill="{color}"/></g>' for x, y, a, k in LEAVES)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Nursery Panda seal, one colour"><defs>'
+            f'<mask id="vm" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240"><rect width="240" height="240" fill="#fff"/>{cut}</mask></defs>'
+            f'<circle cx="120" cy="120" r="114" fill="none" stroke="{color}" stroke-width="7"/><circle cx="120" cy="120" r="102" fill="none" stroke="{color}" stroke-width="2.6"/>'
+            f'<path d="M108 200 C112 192 118 186 122 182 M132 200 C128 192 122 186 118 182" stroke="{color}" stroke-width="5" stroke-linecap="round" fill="none"/>'
+            f'<g mask="url(#vm)">{leaves}</g></svg>')
 
 def w(path, text):
     open(path, "w").write(text)
@@ -31,7 +46,7 @@ def square(seal_pct, badge, bg=CREAM, badge_at=(72, 72), badge_r=16, mono=False,
     fit=R re-centres the seal+badge pair so both touch the same radius, then scales it to radius R (Android safe zone)."""
     size = seal_pct
     off = (100 - size) / 2
-    seal = (seal_mono(FOREST) if mono else m2.seal(False, simple=True)).replace("<svg ", f'<svg x="{off}" y="{off}" width="{size}" height="{size}" ', 1)
+    seal = (seal_mono(FOREST) if mono else SEAL).replace("<svg ", f'<svg x="{off}" y="{off}" width="{size}" height="{size}" ', 1)
     body = "" if transparent else f'<rect width="100" height="100" fill="{bg}"/>'
     defs = ""
     if badge and mono:
@@ -62,21 +77,6 @@ jobs = []  # (svg path, png path, size, opaque)
 def png(svg_name, png_name, size, opaque=False, folder=OUT):
     jobs.append(dict(svg=os.path.join(SVG, svg_name), png=os.path.join(folder, png_name), size=size, opaque=opaque))
 
-# favicon: the seal alone on a transparent ground (the cream tile wastes tab pixels), as SVG and PNG
-fav = m2.seal(False, simple=True)
-w(os.path.join(SVG, "favicon.svg"), fav)
-w(os.path.join(OUT, "favicon.svg"), fav)
-for sz in (16, 32, 48):
-    png("favicon.svg", f"favicon-{sz}.png", sz)
-
-# website and PWA icons
-w(os.path.join(SVG, "square-seal.svg"), square(82, None))
-png("square-seal.svg", "apple-touch-icon-180.png", 180, opaque=True)
-png("square-seal.svg", "icon-192.png", 192, opaque=True)
-png("square-seal.svg", "icon-512.png", 512, opaque=True)
-w(os.path.join(SVG, "square-seal-maskable.svg"), square(66, None))
-png("square-seal-maskable.svg", "icon-512-maskable.png", 512, opaque=True)
-
 # the three apps: iOS 1024, Google Play 512, Android adaptive layers
 w(os.path.join(SVG, "adaptive-background.svg"), f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="{CREAM}"/></svg>')
 png("adaptive-background.svg", "android-adaptive-background-432.png", 432, opaque=True)
@@ -89,13 +89,6 @@ for app, badge in APPS.items():
     png(f"adaptive-fg-{app}.svg", f"android-{app}-foreground-432.png", 432)
     w(os.path.join(SVG, f"adaptive-mono-{app}.svg"), square(58, badge, badge_at=(66.5, 66.5), badge_r=12.5, mono=True, transparent=True, fit=30.5 if badge else None))
     png(f"adaptive-mono-{app}.svg", f"android-{app}-monochrome-432.png", 432)
-
-# one-colour logos: forest, ink (black-ish for print) and reversed (cream, for dark or forest backgrounds)
-cols = {"forest": FOREST, "ink": INK, "cream": CREAM}
-for n, c in cols.items():
-    w(os.path.join(ONE, f"seal-{n}.svg"), seal_mono(c))
-    w(os.path.join(ONE, f"lockup-heritage-{n}.svg"), lk.lockup_h("heritage", False, mono=c))
-    w(os.path.join(ONE, f"lockup-stacked-heritage-{n}.svg"), lk.lockup_v("heritage", False, mono=c))
 
 # rasterise
 spec = os.path.join("/tmp", "icon_jobs.json")
@@ -124,6 +117,4 @@ for j in jobs:
         bg = Image.new("RGB", im.size, (255, 248, 236))
         bg.paste(im, mask=im.split()[3])
         bg.save(j["png"], optimize=True)
-ims = [Image.open(os.path.join(OUT, f"favicon-{s}.png")).convert("RGBA") for s in (16, 32, 48)]
-ims[2].save(os.path.join(OUT, "favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ims[:2])
 print("exported", len(jobs), "png files")
