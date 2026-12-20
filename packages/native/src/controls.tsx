@@ -7,7 +7,7 @@ import { Icon } from "./icon.js";
 import { PressableScale, type PressableScaleProps } from "./press.js";
 import { useReducedMotion } from "./reduced-motion.js";
 import { Text } from "./text.js";
-import { useNpTheme } from "./theme.js";
+import { useNpTheme, useThemeMode, type ThemeMode } from "./theme.js";
 
 /* ---------------------------------------------------------------- IconButton */
 
@@ -601,3 +601,24 @@ export function ChipGroupItem({ value, ...rest }: ChipGroupItemProps) {
   return <Chip {...rest} kind={group.type === "multiple" ? "checkbox" : "radio"} selected={group.isSelected(value)} onPress={() => group.toggle(value)} />;
 }
 
+
+/* ---------------------------------------------------------------- ThemeModePicker */
+
+export interface ThemeModePickerProps {
+  /** Heading read by screen readers. Default "Appearance". */
+  label?: string | undefined;
+  labels?: { light?: string; dark?: string; system?: string } | undefined;
+}
+
+/** Light, Dark or Match phone. Put it in the account or settings screen. The choice is kept by the NpThemeProvider storage. */
+export function ThemeModePicker({ label = "Appearance", labels }: ThemeModePickerProps) {
+  const { mode, setMode } = useThemeMode();
+  const text = { light: "Light", dark: "Dark", system: "Match phone", ...labels };
+  return (
+    <ChipGroup type="single" label={label} value={mode} onValueChange={(next) => next && setMode(next as ThemeMode)}>
+      <ChipGroupItem value="light">{text.light}</ChipGroupItem>
+      <ChipGroupItem value="dark">{text.dark}</ChipGroupItem>
+      <ChipGroupItem value="system">{text.system}</ChipGroupItem>
+    </ChipGroup>
+  );
+}
