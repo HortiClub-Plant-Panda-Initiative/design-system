@@ -5,7 +5,7 @@ import { useId, useRef, useState, type ChangeEvent, type DragEvent, type Element
 import { Badge, StatusLabel, type StatusTone } from "./badge.js";
 import { Button, IconButton } from "./button.js";
 import { cx } from "./cx.js";
-import { Input } from "./input.js";
+import { Select } from "./select.js";
 import { Switch } from "./choice.js";
 import { QuantityStepper } from "./stepper.js";
 import { Progress } from "./loading.js";
@@ -173,6 +173,16 @@ export interface HoursEditorProps {
 
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
+/** "19:00" as "7:00 PM". Values stay 24-hour "HH:MM"; only what a person reads is 12-hour. */
+export function twelveHour(time: string): string {
+  const [h = "0", m = "00"] = time.split(":");
+  const hour = Number(h);
+  return `${hour % 12 === 0 ? 12 : hour % 12}:${m} ${hour >= 12 ? "PM" : "AM"}`;
+}
+
+const TIMES = Array.from({ length: 48 }, (_, i) => `${String(Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);
+const timeOptions = (current: string) => (TIMES.includes(current) || !current ? TIMES : [...TIMES, current].sort()).map((t) => ({ value: t, label: twelveHour(t) }));
+
 /** Opening hours for the week: a switch and two times for each day, and one key to copy Monday to every day. */
 export function HoursEditor({ value, onChange, className }: HoursEditorProps) {
   const id = useId();
@@ -186,9 +196,9 @@ export function HoursEditor({ value, onChange, className }: HoursEditorProps) {
             <Switch label={DAY_NAMES[i]} checked={day.open} onCheckedChange={(open) => set(i, { open })} />
             {day.open ? (
               <span className="np-hours__times">
-                <Input type="time" aria-label={`${DAY_NAMES[i]} opens`} id={`${id}-${i}-from`} value={day.from} onChange={(e) => set(i, { from: e.target.value })} />
+                <Select aria-label={`${DAY_NAMES[i]} opens`} id={`${id}-${i}-from`} options={timeOptions(day.from)} value={day.from} onValueChange={(from) => set(i, { from })} />
                 <span aria-hidden="true">to</span>
-                <Input type="time" aria-label={`${DAY_NAMES[i]} closes`} id={`${id}-${i}-to`} value={day.to} onChange={(e) => set(i, { to: e.target.value })} />
+                <Select aria-label={`${DAY_NAMES[i]} closes`} id={`${id}-${i}-to`} options={timeOptions(day.to)} value={day.to} onValueChange={(to) => set(i, { to })} />
               </span>
             ) : (
               <span className="np-hours__closed">Closed</span>
