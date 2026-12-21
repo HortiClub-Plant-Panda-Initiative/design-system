@@ -38,3 +38,6 @@ export type { DayHours, DurationFieldProps, HoursEditorProps, ImageUploadProps, 
 
 export { ContactRow, DocumentTile, MessageBubble, OfferCard, OnlineToggle } from "./rider.js";
 export type { ContactRowProps, DocumentState, DocumentTileProps, MessageBubbleProps, OfferCardProps, OnlineToggleProps } from "./rider.js";
+
+export { ActionTile, CategoryTile, CheckoutBar, HorizontalList, InfoPanel, ListRow, NurseryHero, OfferTile, OptionGroup, OptionRow, PlantTile, PromoCard, SegmentedControl, ShopHeader, SummaryRow } from "./shop.js";
+export type { ActionTileProps, CategoryTileProps, CheckoutBarProps, HorizontalListProps, InfoPanelProps, ListRowProps, NurseryHeroProps, OfferTileProps, OptionGroupProps, OptionRowProps, PlantTileProps, PromoCardProps, SegmentedControlProps, SegmentedOption, ShopHeaderProps, SummaryRowProps } from "./shop.js";
