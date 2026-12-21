@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
   HoursEditor,
+  twelveHour,
   ImageUpload,
   LedgerRow,
   NewOrderAlert,
@@ -115,6 +116,15 @@ describe("HoursEditor", () => {
     expect(next.every((d) => d.from === "08:00" && d.to === "20:00")).toBe(
       true,
     );
+  });
+  it("reads times on a 12-hour clock", () => {
+    const value = week();
+    value[0] = { open: true, from: "09:00", to: "19:30" };
+    render(<HoursEditor value={value} onChange={() => {}} />);
+    expect(screen.getAllByText("9:00 AM").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("7:30 PM").length).toBe(1);
+    expect(twelveHour("00:00")).toBe("12:00 AM");
+    expect(twelveHour("12:00")).toBe("12:00 PM");
   });
   it("shows Closed for a closed day", () => {
     const value = week();

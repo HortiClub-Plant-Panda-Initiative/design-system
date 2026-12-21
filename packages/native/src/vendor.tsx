@@ -329,7 +329,15 @@ const TIMES = Array.from(
     `${String(Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`,
 );
 
-/** Opening hours for the week: a switch and two times for each day, and one key to copy Monday to every day. Times are picked in 30 minute steps. */
+/** "19:00" as "7:00 PM". Values stay 24-hour "HH:MM"; only what a person reads is 12-hour. */
+export function twelveHour(time: string): string {
+  const [h = "0", m = "00"] = time.split(":");
+  const hour = Number(h);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  return `${hour % 12 === 0 ? 12 : hour % 12}:${m} ${suffix}`;
+}
+
+/** Opening hours for the week: a switch and two times for each day, and one key to copy Monday to every day. Times are picked in 30 minute steps and read on a 12-hour clock. */
 export function HoursEditor({ value, onChange }: HoursEditorProps) {
   const [picking, setPicking] = useState<{
     day: number;
@@ -358,18 +366,18 @@ export function HoursEditor({ value, onChange }: HoursEditorProps) {
             >
               <Button
                 variant="secondary"
-                aria-label={`${DAY_NAMES[i]} opens at ${d.from}`}
+                aria-label={`${DAY_NAMES[i]} opens at ${twelveHour(d.from)}`}
                 onPress={() => setPicking({ day: i, field: "from" })}
               >
-                {d.from}
+                {twelveHour(d.from)}
               </Button>
               <Text aria-hidden>to</Text>
               <Button
                 variant="secondary"
-                aria-label={`${DAY_NAMES[i]} closes at ${d.to}`}
+                aria-label={`${DAY_NAMES[i]} closes at ${twelveHour(d.to)}`}
                 onPress={() => setPicking({ day: i, field: "to" })}
               >
-                {d.to}
+                {twelveHour(d.to)}
               </Button>
             </View>
           ) : (
@@ -411,7 +419,7 @@ export function HoursEditor({ value, onChange }: HoursEditorProps) {
                 setPicking(null);
               }}
             >
-              {time}
+              {twelveHour(time)}
             </Button>
           ))}
         </ScrollView>
