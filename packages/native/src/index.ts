@@ -33,7 +33,7 @@ export type { AddressPanelProps, MapFrameProps, MapMarkerProps, MarkerKind } fro
 export { Sparkline } from "./spark.js";
 export type { SparklineProps } from "./spark.js";
 
-export { DurationField, HoursEditor, ImageUpload, LedgerRow, NewOrderAlert, StickyActionBar, VendorOrderCard, VendorPlantRow } from "./vendor.js";
+export { DurationField, HoursEditor, twelveHour, ImageUpload, LedgerRow, NewOrderAlert, StickyActionBar, VendorOrderCard, VendorPlantRow } from "./vendor.js";
 export type { DayHours, DurationFieldProps, HoursEditorProps, ImageUploadProps, LedgerKind, LedgerRowProps, NewOrderAlertProps, StickyActionBarProps, VendorOrderCardProps, VendorOrderStage, VendorPlantRowProps } from "./vendor.js";
 
 export { ContactRow, DocumentTile, MessageBubble, OfferCard, OnlineToggle } from "./rider.js";
