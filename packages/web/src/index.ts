@@ -103,7 +103,7 @@ export { CartsDrawer } from "./carts-drawer.js";
 export type { CartsDrawerProps, NurseryCartItem, NurseryCartSummary } from "./carts-drawer.js";
 export { ReviewCard, StarSpread, starSpreadTotal } from "./reviews.js";
 export type { ReviewCardProps, StarCounts, StarSpreadProps } from "./reviews.js";
-export { FileDrop, HoursEditor, ImageUpload, LedgerRow, NavRow, NewOrderAlert, PhotoGrid, StickyActionBar, VendorOrderCard, VendorPlantRow } from "./vendor.js";
+export { FileDrop, HoursEditor, twelveHour, ImageUpload, LedgerRow, NavRow, NewOrderAlert, PhotoGrid, StickyActionBar, VendorOrderCard, VendorPlantRow } from "./vendor.js";
 export type { DayHours, FileDropProps, HoursEditorProps, ImageUploadProps, LedgerKind, LedgerRowProps, NavRowProps, NewOrderAlertProps, PhotoGridItem, PhotoGridProps, StickyActionBarProps, VendorOrderCardProps, VendorOrderStage, VendorPlantRowProps } from "./vendor.js";
 export { MessageBubble } from "./message-bubble.js";
 export type { MessageBubbleProps } from "./message-bubble.js";

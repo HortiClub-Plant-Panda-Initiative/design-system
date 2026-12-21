@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Button, HoursEditor, ImageUpload, LedgerRow, NavRow, NewOrderAlert, PhotoGrid, StickyActionBar, VendorOrderCard, VendorPlantRow, type DayHours } from "../src/index.js";
+import { Button, HoursEditor, twelveHour, ImageUpload, LedgerRow, NavRow, NewOrderAlert, PhotoGrid, StickyActionBar, VendorOrderCard, VendorPlantRow, type DayHours } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const week = (): DayHours[] => Array.from({ length: 7 }, (_, i) => ({ open: i < 6, from: "09:00", to: i === 0 ? "17:00" : "18:00" }));
@@ -63,7 +63,9 @@ describe("NewOrderAlert", () => {
 describe("HoursEditor", () => {
   it("shows times for open days and Closed for a closed day", () => {
     render(<HoursEditor value={week()} onChange={() => {}} />);
-    expect(screen.getByLabelText("Monday opens")).toHaveValue("09:00");
+    expect(screen.getByLabelText("Monday opens")).toHaveTextContent("9:00 AM");
+    expect(twelveHour("19:30")).toBe("7:30 PM");
+    expect(twelveHour("00:00")).toBe("12:00 AM");
     expect(screen.queryByLabelText("Sunday opens")).toBeNull();
     expect(screen.getByText("Closed")).toBeInTheDocument();
   });
