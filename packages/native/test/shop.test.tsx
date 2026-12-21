@@ -69,7 +69,7 @@ describe("InfoPanel and OfferTile", () => {
   it("calls the link", () => {
     const onAction = vi.fn();
     render(<InfoPanel title="Delivery 40 to 60 min" detail="PKR 99 delivery" actionLabel="Change" onAction={onAction} />);
-    fireEvent.click(screen.getByRole("button", { name: "Change" }));
+    fireEvent.click(screen.getByRole("button", { name: /Change/ }));
     expect(onAction).toHaveBeenCalled();
     render(<OfferTile title="PKR 200 off" condition="Orders from PKR 2,000" />);
     expect(screen.getByText("Orders from PKR 2,000")).toBeInTheDocument();

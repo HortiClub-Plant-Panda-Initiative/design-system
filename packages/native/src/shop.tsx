@@ -233,24 +233,33 @@ export interface InfoPanelProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** A rounded panel with a line and a smaller line, and an optional link on the right, for example "Delivery 40 to 60 min" and Change. */
+/** A panel with a line and a smaller line. With an action the whole panel is one tap target and looks like a card. Without one it is flat, so nobody taps it expecting something to happen. */
 export function InfoPanel({ title, detail, icon, actionLabel, onAction, style }: InfoPanelProps) {
   const theme = useNpTheme();
-  return (
-    <View style={[{ flexDirection: "row", alignItems: "center", gap: space["3"], padding: space["4"], ...sticker(theme.name, { radius: "card", shadow: "sm" }) }, style]}>
+  const c = themes[theme.name].colors;
+  const tappable = Boolean(actionLabel && onAction);
+  const body = (
+    <>
       {icon ? <Icon icon={icon} /> : null}
       <View style={{ flex: 1, gap: space["1"] }}>
         <Text variant="label">{title}</Text>
         {detail ? <Text variant="small" tone="muted">{detail}</Text> : null}
       </View>
-      {actionLabel && onAction ? (
-        <PressableScale scale="small" role="button" onPress={onAction} hitSlop={space["2"]}>
-          <Text variant="label" style={{ textDecorationLine: "underline" }}>
-            {actionLabel}
-          </Text>
-        </PressableScale>
+      {tappable ? (
+        <Text variant="label" style={{ textDecorationLine: "underline" }}>
+          {actionLabel}
+        </Text>
       ) : null}
-    </View>
+    </>
+  );
+  const layout = { flexDirection: "row", alignItems: "center", gap: space["3"], padding: space["4"] } as const;
+  if (!tappable) {
+    return <View style={[{ ...layout, backgroundColor: c.surface2, borderRadius: radius.card }, style]}>{body}</View>;
+  }
+  return (
+    <PressableScale scale="small" role="button" aria-label={`${title}. ${actionLabel}`} onPress={onAction} style={[{ ...layout, ...sticker(theme.name, { radius: "card", shadow: "sm" }) }, style]}>
+      {body}
+    </PressableScale>
   );
 }
 
