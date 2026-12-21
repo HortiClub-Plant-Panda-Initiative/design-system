@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { Plus } from "lucide-react-native";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Checkbox, Chip, ChipGroup, ChipGroupItem, Field, HapticsProvider, IconButton, Icon, Input, Form, NpThemeProvider, PasswordInput, ThemeModePicker, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea } from "../src/index.js";
+import { Button, Checkbox, Chip, ChipGroup, ChipGroupItem, Field, HapticsProvider, IconButton, Icon, Input, Form, NpThemeProvider, PasswordInput, ThemeModePicker, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const press = (el: HTMLElement) => fireEvent.click(el);
@@ -350,5 +350,16 @@ describe("ThemeModePicker", () => {
     press(screen.getByRole("radio", { name: "Dark" }));
     expect(saved).toEqual(["dark"]);
     expect(screen.getByRole("radio", { name: "Dark" })).toHaveAttribute("aria-checked", "true");
+  });
+});
+
+describe("Button loading", () => {
+  it("shows a spinner, reports busy and ignores presses", () => {
+    const onPress = vi.fn();
+    render(<Button loading onPress={onPress}>Saving</Button>);
+    const button = screen.getByRole("button", { name: /Saving/ });
+    fireEvent.click(button);
+    expect(onPress).not.toHaveBeenCalled();
+    expect(button).toHaveAttribute("aria-busy", "true");
   });
 });

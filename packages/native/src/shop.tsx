@@ -1,15 +1,16 @@
 import { formatPrice } from "@nurserypanda/tokens/format";
-import { ArrowLeft, Check, ChevronRight, MapPin, Percent, Plus, Search, type LucideIcon } from "lucide-react-native";
-import type { ReactNode } from "react";
+import { ArrowLeft, Check, ChevronDown, ChevronRight, MapPin, Percent, Plus, Search, type LucideIcon } from "lucide-react-native";
+import { useState, type ReactNode } from "react";
 import { Image, ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "./button.js";
-import { IconButton, QuantityStepper } from "./controls.js";
+import { IconButton, QuantityStepper, SearchBar } from "./controls.js";
 import { border, radius, size, space, sticker, themes } from "./core.js";
 import { discountPercent } from "@nurserypanda/tokens/commerce";
 import { Rating, Tag } from "./display.js";
 import { useHaptics } from "./haptics.js";
 import { Icon } from "./icon.js";
+import { Sheet } from "./overlay.js";
 import { PressableScale } from "./press.js";
 import { Text } from "./text.js";
 import { useNpTheme } from "./theme.js";
@@ -22,31 +23,35 @@ export interface ShopHeaderProps {
   /** The line under it, for example "Lahore". */
   locationSubtitle?: string | undefined;
   onLocationPress?: (() => void) | undefined;
-  /** Opens the search screen. The field only looks like an input, so the keyboard does not jump up on the home screen. */
   searchPlaceholder: string;
-  onSearchPress: () => void;
+  /** Without the three props below the field is a key that opens the search screen. */
+  onSearchPress?: (() => void) | undefined;
+  /** With these the field is a real input: typing happens on the same screen. */
+  searchValue?: string | undefined;
+  onSearchChange?: ((value: string) => void) | undefined;
+  onSearchFocus?: (() => void) | undefined;
   /** Icon keys on the right of the address, for example Favourites. */
   actions?: ReactNode;
   /** Shown under the search field inside the band, for example filter chips. */
   children?: ReactNode;
 }
 
-/** The brand band at the top of the home screen: where we deliver, a search field, a curved edge into the page. */
-export function ShopHeader({ locationTitle, locationSubtitle, onLocationPress, searchPlaceholder, onSearchPress, actions, children }: ShopHeaderProps) {
+/** The top of the home screen: where we deliver, a search field and any filters. It sits on the page surface so it reads the same in light and dark. */
+export function ShopHeader({ locationTitle, locationSubtitle, onLocationPress, searchPlaceholder, onSearchPress, searchValue, onSearchChange, onSearchFocus, actions, children }: ShopHeaderProps) {
   const theme = useNpTheme();
   const c = themes[theme.name].colors;
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ backgroundColor: c.action, paddingTop: insets.top + space["2"], paddingHorizontal: space["4"], gap: space["3"] }}>
+    <View style={{ backgroundColor: c.surface, paddingTop: insets.top + space["2"], paddingHorizontal: space["4"], paddingBottom: space["3"], gap: space["3"], borderBottomWidth: border.hairline, borderBottomColor: c.line }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: space["3"] }}>
         <PressableScale scale="none" role="button" aria-label={`Delivering to ${locationTitle}${locationSubtitle ? `, ${locationSubtitle}` : ""}. Change`} disabled={!onLocationPress} onPress={onLocationPress} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: space["2"], minHeight: size.control }}>
-          <MapPin size={size.iconLg} color={c.sweep} strokeWidth={border.sticker} aria-hidden />
+          <MapPin size={size.iconLg} color={c.action} strokeWidth={border.sticker} aria-hidden />
           <View style={{ flex: 1 }}>
-            <Text variant="label" numberOfLines={1} style={{ color: c.onAction }}>
+            <Text variant="label" numberOfLines={1}>
               {locationTitle}
             </Text>
             {locationSubtitle ? (
-              <Text variant="small" numberOfLines={1} style={{ color: c.onAction }}>
+              <Text variant="small" tone="muted" numberOfLines={1}>
                 {locationSubtitle}
               </Text>
             ) : null}
@@ -54,15 +59,17 @@ export function ShopHeader({ locationTitle, locationSubtitle, onLocationPress, s
         </PressableScale>
         {actions}
       </View>
-      <PressableScale scale="none" role="button" aria-label={searchPlaceholder} onPress={onSearchPress} style={{ flexDirection: "row", alignItems: "center", gap: space["3"], minHeight: size.controlLarge, paddingHorizontal: space["4"], backgroundColor: c.surface, borderRadius: radius.control, borderWidth: border.sticker, borderColor: c.border }}>
-        <Search size={size.icon} color={c.fgMuted} strokeWidth={border.sticker} aria-hidden />
-        <Text tone="muted" numberOfLines={1} style={{ flex: 1 }}>
-          {searchPlaceholder}
-        </Text>
-      </PressableScale>
+      {onSearchChange ? (
+        <SearchBar value={searchValue ?? ""} onValueChange={onSearchChange} placeholder={searchPlaceholder} accessibilityLabel={searchPlaceholder} {...(onSearchFocus ? { onFocus: onSearchFocus } : {})} />
+      ) : (
+        <PressableScale scale="none" role="button" aria-label={searchPlaceholder} onPress={onSearchPress} style={{ flexDirection: "row", alignItems: "center", gap: space["3"], minHeight: size.controlLarge, paddingHorizontal: space["4"], backgroundColor: c.surface2, borderRadius: radius.control, borderWidth: border.sticker, borderColor: c.border }}>
+          <Search size={size.icon} color={c.fgMuted} strokeWidth={border.sticker} aria-hidden />
+          <Text tone="muted" numberOfLines={1} style={{ flex: 1 }}>
+            {searchPlaceholder}
+          </Text>
+        </PressableScale>
+      )}
       {children}
-      {/* The page colour rises into the band with a curved top edge. */}
-      <View style={{ height: space["4"], marginHorizontal: -space["4"], marginTop: space["1"], backgroundColor: c.bg, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet }} />
     </View>
   );
 }
@@ -559,5 +566,53 @@ export function HorizontalList({ children, label, gap = "3", inset = "4" }: Hori
     <ScrollView horizontal showsHorizontalScrollIndicator={false} role="list" aria-label={label} style={{ marginHorizontal: -space[inset] }} contentContainerStyle={{ gap: space[gap], paddingHorizontal: space[inset] }}>
       {children}
     </ScrollView>
+  );
+}
+
+/* ---------------------------------------------------------------- SelectField */
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+export interface SelectFieldProps {
+  /** Names the field and the sheet that opens. */
+  label: string;
+  value: string;
+  options: SelectOption[];
+  onValueChange: (value: string) => void;
+  placeholder?: string | undefined;
+  closeLabel?: string | undefined;
+  disabled?: boolean | undefined;
+}
+
+/** A dropdown: a box that shows the choice, and a sheet with the list. Use it for a city or an area, never a free text box. */
+export function SelectField({ label, value, options, onValueChange, placeholder = "Choose", closeLabel, disabled }: SelectFieldProps) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  const [open, setOpen] = useState(false);
+  const chosen = options.find((o) => o.value === value);
+  return (
+    <>
+      <PressableScale scale="none" role="button" aria-label={`${label}, ${chosen ? chosen.label : placeholder}`} aria-haspopup="listbox" aria-expanded={open} disabled={disabled} onPress={() => setOpen(true)} style={{ flexDirection: "row", alignItems: "center", gap: space["2"], minHeight: size.control, paddingHorizontal: space["4"], ...sticker(theme.name, { radius: "control", shadow: "none" }), opacity: disabled ? 0.5 : 1 }}>
+        <Text tone={chosen ? "default" : "muted"} numberOfLines={1} style={{ flex: 1 }}>
+          {chosen ? chosen.label : placeholder}
+        </Text>
+        <ChevronDown size={size.icon} color={c.fgMuted} strokeWidth={border.sticker} aria-hidden />
+      </PressableScale>
+      <Sheet open={open} onClose={() => setOpen(false)} title={label} closeLabel={closeLabel}>
+        <ScrollView style={{ maxHeight: size.avatarLg * 6 }}>
+          {options.map((o) => (
+            <PressableScale key={o.value} scale="none" role="radio" aria-checked={o.value === value} aria-label={o.label} onPress={() => { onValueChange(o.value); setOpen(false); }} style={{ flexDirection: "row", alignItems: "center", gap: space["3"], minHeight: size.row + space["2"], borderBottomWidth: border.hairline, borderBottomColor: c.line }}>
+              <Text style={{ flex: 1 }} variant={o.value === value ? "label" : "body"}>
+                {o.label}
+              </Text>
+              {o.value === value ? <Check size={size.icon} color={c.action} strokeWidth={border.sticker} aria-hidden /> : null}
+            </PressableScale>
+          ))}
+        </ScrollView>
+      </Sheet>
+    </>
   );
 }

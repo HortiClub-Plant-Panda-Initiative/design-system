@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
-import { Animated, Easing, Pressable, Text, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
+import { ActivityIndicator, Animated, Easing, Pressable, Text, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
 import { buttonStyles, pressMotion, type ButtonSize, type ButtonVariant } from "./button-styles.js";
 import { useReducedMotion } from "./reduced-motion.js";
 import { useNpTheme } from "./theme.js";
@@ -11,6 +11,8 @@ export interface ButtonProps extends Omit<PressableProps, "style" | "children"> 
   size?: ButtonSize | undefined;
   /** Fill the width of the parent. */
   block?: boolean | undefined;
+  /** Shows a spinner before the label and ignores presses. Use it while a save or a request runs. */
+  loading?: boolean | undefined;
   style?: StyleProp<ViewStyle>;
   /** Text, or your own nodes such as an icon beside a Text. */
   children: ReactNode;
@@ -23,6 +25,7 @@ export function Button({
   variant = "primary",
   size = "default",
   block = false,
+  loading = false,
   disabled,
   style,
   children,
@@ -38,12 +41,14 @@ export function Button({
   const scale = useRef(new Animated.Value(1)).current;
   const m = pressMotion(reduced);
   const s = buttonStyles({ variant, size, block, theme: theme.name, disabled: !!disabled, focused });
+  const inert = !!disabled || loading;
 
   return (
     <AnimatedPressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
+      accessibilityState={{ disabled: !!disabled, busy: loading }}
+      disabled={inert}
+      aria-busy={loading || undefined}
       {...rest}
       onPressIn={(e) => {
         Animated.timing(scale, { toValue: m.scale, duration: m.pressMs, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
@@ -63,6 +68,7 @@ export function Button({
       }}
       style={[s.container, { transform: [...(s.container.transform as object[] | undefined ?? []), { scale }] } as ViewStyle, style]}
     >
+      {loading ? <ActivityIndicator size="small" color={(s.label as { color?: string }).color} accessibilityElementsHidden importantForAccessibility="no" /> : null}
       {typeof children === "string" || typeof children === "number" ? <Text style={s.label}>{children}</Text> : children}
     </AnimatedPressable>
   );
