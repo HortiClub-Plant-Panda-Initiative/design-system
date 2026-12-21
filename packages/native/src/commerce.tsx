@@ -192,14 +192,18 @@ export interface NurseryCardProps {
   /** The nursery is past the longest trip we deliver. The card says so. */
   tooFar?: boolean | undefined;
   tooFarLabel?: string | undefined;
+  /** What delivery costs, already formatted, for example "PKR 99 delivery". Shown with the other facts. */
+  feeLabel?: string | undefined;
+  /** Short offers or facts, for example "PKR 200 off first order". Shown as tags under the facts. */
+  tags?: string[] | undefined;
   style?: StyleProp<ViewStyle>;
 }
 
 /** Decision 29A: the photo leads. Rating, area, distance and delivery time are what customers use to choose a nursery. */
-export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", tooFar = false, tooFarLabel = "Too far for delivery", style }: NurseryCardProps) {
+export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, etaMinutes, rating, reviewCount, closed, closedLabel = "Closed now", tooFar = false, tooFarLabel = "Too far for delivery", feeLabel, tags, style }: NurseryCardProps) {
   const theme = useNpTheme();
   const km = distanceKm === undefined ? undefined : `${distanceKm.toFixed(1)} km`;
-  const spoken = [name, area, km, etaMinutes === undefined ? undefined : `${etaMinutes} minutes`, closed ? closedLabel : undefined, tooFar ? tooFarLabel : undefined].filter(Boolean).join(", ");
+  const spoken = [name, area, km, etaMinutes === undefined ? undefined : `${etaMinutes} minutes`, feeLabel, ...(tags ?? []), closed ? closedLabel : undefined, tooFar ? tooFarLabel : undefined].filter(Boolean).join(", ");
   return (
     <PressableScale scale="default" role="link" aria-label={spoken} disabled={!onPress} onPress={onPress} style={[cardStyle(theme.name), style]}>
       <Photo uri={image} label={imageAlt ?? name} ratio={WIDE_RATIO} />
@@ -215,7 +219,17 @@ export function NurseryCard({ name, onPress, image, imageAlt, area, distanceKm, 
           <Meta icon={MapPin} text={km === undefined ? area : `${area}, ${km}`} />
           {etaMinutes === undefined || tooFar ? null : <Meta icon={Clock} text={`${etaMinutes} min`} />}
           {tooFar ? <Meta icon={Truck} text={tooFarLabel} /> : null}
+          {feeLabel && !tooFar ? <Meta icon={Truck} text={feeLabel} /> : null}
         </View>
+        {tags?.length ? (
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space["2"] }}>
+            {tags.map((t) => (
+              <Tag key={t} tone="warm">
+                {t}
+              </Tag>
+            ))}
+          </View>
+        ) : null}
       </View>
     </PressableScale>
   );
