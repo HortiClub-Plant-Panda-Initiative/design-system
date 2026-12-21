@@ -16,6 +16,7 @@ import {
   PlantTile,
   PromoCard,
   SegmentedControl,
+  SelectField,
   ShopHeader,
   SummaryRow,
 } from "../src/index.js";
@@ -182,5 +183,24 @@ describe("shop parts accessibility", () => {
       </div>,
     );
     expect(await a11yProblems(container)).toEqual([]);
+  });
+});
+
+describe("ShopHeader search input", () => {
+  it("types on the same screen when given a change handler", () => {
+    const onChange = vi.fn();
+    render(<ShopHeader locationTitle="Gulberg III" searchPlaceholder="Search plants" searchValue="" onSearchChange={onChange} />);
+    fireEvent.change(screen.getByLabelText("Search plants"), { target: { value: "rose" } });
+    expect(onChange).toHaveBeenCalledWith("rose");
+  });
+});
+
+describe("SelectField", () => {
+  it("opens a list and reports the choice", () => {
+    const onChange = vi.fn();
+    render(<SelectField label="Area" value="" placeholder="Choose your area" options={[{ value: "a", label: "Paradise Valley" }, { value: "b", label: "Millat Road" }]} onValueChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Area, Choose your area" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Millat Road" }));
+    expect(onChange).toHaveBeenCalledWith("b");
   });
 });
