@@ -17,6 +17,8 @@ export const ORDER_STATUS_META = {
   "on-the-way": { label: "On the way", tone: "info" },
   delivered: { label: "Delivered", tone: "success" },
   cancelled: { label: "Cancelled", tone: "danger" },
+  returning: { label: "Coming back", tone: "info" },
+  returned: { label: "Returned", tone: "neutral" },
 };
 
 /** What each step of the timeline is called (decision 33A). */
@@ -29,13 +31,19 @@ export const ORDER_STEP_LABEL = {
 
 /**
  * Which steps to draw and how far the order has got. A cancelled order shows only the steps it got through
- * (placed, plus any step that has a time), then Cancelled.
+ * (placed, plus any step that has a time), then Cancelled. An order whose plants are coming back to the nursery
+ * shows the steps up to On the way, then Coming back, and finally Returned. `tail` names that last row.
  */
 export function timelineSteps(status, times) {
   const cancelled = status === "cancelled";
-  const steps = cancelled ? ORDER_FLOW.filter((step) => step === "placed" || (times && times[step])) : ORDER_FLOW;
-  const reached = cancelled ? steps.length : ORDER_FLOW.indexOf(status);
-  return { steps, reached, cancelled };
+  const coming = status === "returning" || status === "returned";
+  const steps = cancelled
+    ? ORDER_FLOW.filter((step) => step === "placed" || (times && times[step]))
+    : coming
+      ? ORDER_FLOW.slice(0, 3)
+      : ORDER_FLOW;
+  const reached = cancelled || coming ? steps.length : ORDER_FLOW.indexOf(status);
+  return { steps, reached, cancelled, tail: cancelled || coming ? status : null };
 }
 
 /** done, now or next for the step at an index. A delivered order has no step that is still now. */

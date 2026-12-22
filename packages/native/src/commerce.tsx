@@ -1,6 +1,6 @@
 import { discountPercent, ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@nurserypanda/tokens/commerce";
 import { formatPrice } from "@nurserypanda/tokens/format";
-import { Check, ChevronDown, ChevronUp, CircleCheck, Clock, House, MapPin, Minus, Package, ShoppingBag, Sprout, Trash, Truck, X, type LucideIcon } from "lucide-react-native";
+import { Check, ChevronDown, ChevronUp, CircleCheck, Clock, House, MapPin, Minus, Package, RotateCcw, ShoppingBag, Sprout, Trash, Truck, X, type LucideIcon } from "lucide-react-native";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Image, View, type StyleProp, type ViewStyle } from "react-native";
 import { Button } from "./button.js";
@@ -301,9 +301,44 @@ export function CartItem({ name, variant, image, unitPrice, quantity, onQuantity
   );
 }
 
+/* ---------------------------------------------------------------- LineItem */
+
+export interface LineItemProps {
+  name: string;
+  /** For example "Large". */
+  variant?: string | undefined;
+  quantity: number;
+  /** A photo of the plant. Without one the box stays empty. */
+  image?: string | undefined;
+  /** What the line costs, shown on the right. */
+  total?: number | undefined;
+}
+
+/** One line of an order that is only read: photo, name and size, how many, and the price. No stepper, no bin. */
+export function LineItem({ name, variant, quantity, image, total }: LineItemProps) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  return (
+    <View accessible accessibilityLabel={`${quantity} ${name}${variant ? `, ${variant}` : ""}`} style={{ flexDirection: "row", alignItems: "center", gap: space["3"] }}>
+      <View style={{ width: size.avatarLg, height: size.avatarLg, overflow: "hidden", borderRadius: radius.control, borderWidth: border.sticker, borderColor: c.border, backgroundColor: c.surface2, alignItems: "center", justifyContent: "center" }}>
+        {image ? <Image source={{ uri: image }} accessibilityLabel="" resizeMode="cover" style={{ width: "100%", height: "100%" }} /> : <Icon icon={Sprout} />}
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text variant="label" numberOfLines={2}>{`${quantity} × ${name}`}</Text>
+        {variant ? (
+          <Text variant="small" tone="muted">
+            {variant}
+          </Text>
+        ) : null}
+      </View>
+      {total !== undefined ? <Price amount={total} /> : null}
+    </View>
+  );
+}
+
 /* ---------------------------------------------------------------- Orders */
 
-const STATUS_ICON: Record<OrderStatus, LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: CircleCheck, cancelled: X };
+const STATUS_ICON: Record<OrderStatus, LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: CircleCheck, cancelled: X, returning: RotateCcw, returned: Package };
 
 /** The sticker label for an order state (decision 32B). The words and tones come from the shared rules. */
 export function OrderStatusLabel({ status }: { status: OrderStatus }) {
@@ -371,10 +406,11 @@ export interface OrderTimelineProps {
 export function OrderTimeline({ status, times, details, layout = "vertical", label = "Order progress" }: OrderTimelineProps) {
   const theme = useNpTheme();
   const c = themes[theme.name].colors;
-  const { steps, reached, cancelled } = timelineSteps(status, times);
+  const { steps, reached, tail } = timelineSteps(status, times);
   const dot = layout === "bar" ? size.badge : size.avatar - space["2"];
   const rows = steps.map((step, i) => ({ key: step, label: ORDER_STEP_LABEL[step], state: stepState(i, reached, status), icon: STEP_ICON[step], time: times?.[step], detail: details?.[step] }));
-  const items = cancelled ? [...rows, { key: "cancelled", label: ORDER_STATUS_META.cancelled.label, state: "cancelled" as const, icon: X, time: times?.cancelled, detail: details?.cancelled }] : rows;
+  const tailState = tail === "cancelled" ? ("cancelled" as const) : tail === "returning" ? ("now" as const) : ("done" as const);
+  const items = tail ? [...rows, { key: tail, label: ORDER_STATUS_META[tail].label, state: tailState, icon: STATUS_ICON[tail], time: times?.[tail], detail: details?.[tail] }] : rows;
   const bar = layout === "bar";
   return (
     <View role="list" aria-label={label} style={{ flexDirection: bar ? "row" : "column", gap: bar ? space["1"] : 0 }}>

@@ -24,8 +24,8 @@ export type { AccordionItem, AccordionProps, ActionSheetAction, ActionSheetProps
 export { BottomTabBar, Row, Screen, ScreenHeader, Stack, usePullToRefresh } from "./shell.js";
 export type { BottomTabBarProps, PullToRefreshOptions, RowProps, ScreenHeaderProps, ScreenProps, StackProps, TabBarItem } from "./shell.js";
 
-export { CartBar, CartItem, NurseryCard, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, StatCard, VoucherCard, discountPercent } from "./commerce.js";
-export type { CartBarProps, CartItemProps, NurseryCardProps, OrderCardProps, OrderStatus, OrderTimelineProps, PlantCardProps, PlantVariant, PriceProps, StatCardProps, VoucherCardProps } from "./commerce.js";
+export { CartBar, CartItem, LineItem, NurseryCard, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, StatCard, VoucherCard, discountPercent } from "./commerce.js";
+export type { CartBarProps, CartItemProps, LineItemProps, NurseryCardProps, OrderCardProps, OrderStatus, OrderTimelineProps, PlantCardProps, PlantVariant, PriceProps, StatCardProps, VoucherCardProps } from "./commerce.js";
 export { Banner, EmptyState, ErrorState, Logo, Mascot } from "./feedback.js";
 export type { BannerProps, BannerTone, EmptyStateProps, ErrorKind, ErrorStateProps, LogoProps, MascotPose, MascotProps } from "./feedback.js";
 export { AddressPanel, MapFrame, MapMarker } from "./map.js";
@@ -41,3 +41,5 @@ export type { ContactRowProps, DocumentState, DocumentTileProps, MessageBubblePr
 
 export { ActionTile, CategoryTile, CheckoutBar, HorizontalList, InfoPanel, ListRow, NurseryHero, OfferTile, OptionGroup, OptionRow, PlantTile, PromoCard, SegmentedControl, SelectField, ShopHeader, SummaryRow } from "./shop.js";
 export type { ActionTileProps, CategoryTileProps, CheckoutBarProps, HorizontalListProps, InfoPanelProps, ListRowProps, NurseryHeroProps, OfferTileProps, OptionGroupProps, OptionRowProps, PlantTileProps, PromoCardProps, SegmentedControlProps, SegmentedOption, SelectFieldProps, SelectOption, ShopHeaderProps, SummaryRowProps } from "./shop.js";
+export { GoogleMapsMark } from "./brand.js";
+export type { GoogleMapsMarkProps } from "./brand.js";
