@@ -1,5 +1,5 @@
 import { ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@nurserypanda/tokens/commerce";
-import { Check, CircleCheck, House, Package, ShoppingBag, Store, Truck, X, type LucideIcon } from "lucide-react";
+import { Check, CircleCheck, House, Package, RotateCcw, ShoppingBag, Store, Truck, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { StatusLabel, Tag, type StatusTone } from "./badge.js";
 import { cx } from "./cx.js";
@@ -14,7 +14,7 @@ export interface OrderStatusInfo {
 }
 
 /** The words, colour and icon of each order state. Every app reads them from here so they never drift apart. */
-const STATUS_ICON: Record<OrderStatus, LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: CircleCheck, cancelled: X };
+const STATUS_ICON: Record<OrderStatus, LucideIcon> = { placed: ShoppingBag, packing: Package, "on-the-way": Truck, delivered: CircleCheck, cancelled: X, returning: RotateCcw, returned: Package };
 
 export const ORDER_STATUS = Object.fromEntries(
   (Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((k) => [k, { ...ORDER_STATUS_META[k], icon: STATUS_ICON[k] }]),
@@ -139,7 +139,9 @@ export interface OrderTimelineProps {
 
 /** How far an order has got (decision 33). The state is written in words as well as shown, so colour never works alone. */
 export function OrderTimeline({ status, times, details, layout = "vertical", pickup = false, label = "Order progress", className }: OrderTimelineProps) {
-  const { steps, reached, cancelled } = timelineSteps(status, times);
+  const { steps, reached, tail } = timelineSteps(status, times);
+  const TailIcon = tail ? STATUS_ICON[tail] : X;
+  const tailState = tail === "cancelled" ? "cancelled" : tail === "returning" ? "now" : "done";
   return (
     <ol aria-label={label} className={cx("np-timeline", layout === "bar" && "np-timeline--bar", className)}>
       {steps.map((step, i) => {
@@ -160,15 +162,15 @@ export function OrderTimeline({ status, times, details, layout = "vertical", pic
           </li>
         );
       })}
-      {cancelled ? (
-        <li className="np-timeline__step" data-state="cancelled" aria-current="step">
+      {tail ? (
+        <li className="np-timeline__step" data-state={tailState} {...(tail !== "returned" ? { "aria-current": "step" as const } : {})}>
           <span className="np-timeline__dot">
-            <X aria-hidden="true" />
+            <TailIcon aria-hidden="true" />
           </span>
           <span className="np-timeline__text">
-            <span className="np-timeline__label">Cancelled</span>
-            {times?.cancelled ? <span className="np-timeline__time">{times.cancelled}</span> : null}
-            {details?.cancelled ? <span className="np-timeline__time">{details.cancelled}</span> : null}
+            <span className="np-timeline__label">{ORDER_STATUS_META[tail].label}</span>
+            {times?.[tail] ? <span className="np-timeline__time">{times[tail]}</span> : null}
+            {details?.[tail] ? <span className="np-timeline__time">{details[tail]}</span> : null}
           </span>
         </li>
       ) : null}

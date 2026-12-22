@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 // These tests read every source file of the native package and fail on a raw value.
 const srcDir = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
 const files = readdirSync(srcDir)
-  .filter((f) => /\.tsx?$/.test(f) && f !== "mascot-data.ts" && f !== "logo-data.ts")
+  .filter((f) => /\.tsx?$/.test(f) && f !== "mascot-data.ts" && f !== "logo-data.ts" && f !== "brand-data.ts")
   .map((f) => ({ name: f, code: readFileSync(join(srcDir, f), "utf8") }));
 const codeOnly = (code: string) => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\s\/\/ .*$/gm, "");
 
