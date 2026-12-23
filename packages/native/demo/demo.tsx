@@ -22,7 +22,11 @@ import {
   Dialog,
   Divider,
   EmptyState,
+  ChatComposer,
   ErrorState,
+  MessageBubble,
+  VoiceBubble,
+  waveformFor,
   Field,
   Heading,
   Icon,
@@ -419,6 +423,23 @@ function MapSection() {
   );
 }
 
+function ChatDemo() {
+  const [text, setText] = useState("");
+  const [speed, setSpeed] = useState<1 | 1.5 | 2>(1);
+  const [progress, setProgress] = useState(0.35);
+  const bars = waveformFor("demo-note");
+  return (
+    <Section id="chat" title="Chat" note="Message bar with hold-to-record (needs a touch screen), a voice note you can drag, and ticks on your own messages.">
+      <MessageBubble mine={false} sender="Ayesha" time="2:10 pm" text="I am at the gate."><VoiceBubble mine={false} playing={false} progress={progress} positionSeconds={progress * 12} durationSeconds={12} speed={speed} bars={bars} onToggle={noop} onSeek={setProgress} onSpeed={() => setSpeed(speed === 1 ? 1.5 : speed === 1.5 ? 2 : 1)} /></MessageBubble>
+      <MessageBubble mine time="2:11 pm" text="On my way." status="read" />
+      <MessageBubble mine time="2:12 pm" text="Here now." status="sent" />
+      <MessageBubble mine time="2:12 pm" text="Sending" status="sending" />
+      <MessageBubble mine time="2:13 pm" text="Did not go" status="failed" onRetry={noop} />
+      <ChatComposer value={text} onChangeText={setText} onSend={() => setText("")} onAttach={noop} recordingSeconds={0} onRecordStart={noop} onRecordSend={noop} onRecordCancel={noop} />
+    </Section>
+  );
+}
+
 function Demo({ mode }: { mode: Mode }) {
   return (
     <NpThemeProvider mode={mode}>
@@ -439,6 +460,7 @@ function Demo({ mode }: { mode: Mode }) {
             <Stats />
             <Feedback />
             <MapSection />
+            <ChatDemo />
           </View>
         </ToastProvider>
       </HapticsProvider>
