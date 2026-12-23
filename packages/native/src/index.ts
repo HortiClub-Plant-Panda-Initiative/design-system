@@ -37,6 +37,8 @@ export { DurationField, HoursEditor, twelveHour, ImageUpload, LedgerRow, NewOrde
 export type { DayHours, DurationFieldProps, HoursEditorProps, ImageUploadProps, LedgerKind, LedgerRowProps, NewOrderAlertProps, StickyActionBarProps, VendorOrderCardProps, VendorOrderStage, VendorPlantRowProps } from "./vendor.js";
 
 export { ContactRow, DocumentTile, MessageBubble, OfferCard, OnlineToggle } from "./rider.js";
+export { ChatComposer, MessageTicks, VoiceBubble, voiceClock, waveformFor } from "./chat.js";
+export type { ChatComposerProps, MessageStatus, MessageTicksProps, VoiceBubbleProps, VoiceSpeed } from "./chat.js";
 export type { ContactRowProps, DocumentState, DocumentTileProps, MessageBubbleProps, OfferCardProps, OnlineToggleProps } from "./rider.js";
 
 export { ActionTile, CategoryTile, CheckoutBar, HorizontalList, InfoPanel, ListRow, NurseryHero, OfferTile, OptionGroup, OptionRow, PlantTile, PromoCard, SegmentedControl, SelectField, ShopHeader, SummaryRow } from "./shop.js";

@@ -307,7 +307,14 @@
     "sun",
     "moon",
     "droplets",
-    "shovel"
+    "shovel",
+    "mic",
+    "send",
+    "play",
+    "pause",
+    "lock",
+    "paperclip",
+    "check-check"
   ],
   "drawnIcons": [
     "pot",
