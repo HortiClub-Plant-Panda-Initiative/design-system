@@ -107,10 +107,12 @@ export interface NewOrderAlertProps {
   onReject: () => void;
   /** Opens the order without answering it. */
   onOpen: () => void;
+  /** True while the answer is being sent: Accept shows it is working and the other buttons stop. */
+  busy?: boolean | undefined;
 }
 
 /** The full-screen new order alert. It cannot be dismissed by Escape or by a tap outside: the nursery has to accept, reject or open the order. The sound lives in the app, not here. */
-export function NewOrderAlert({ open, orderNumber, customerName, itemsSummary, total, pickup = false, waitingSeconds = 0, onAccept, onReject, onOpen }: NewOrderAlertProps) {
+export function NewOrderAlert({ open, orderNumber, customerName, itemsSummary, total, pickup = false, waitingSeconds = 0, onAccept, onReject, onOpen, busy = false }: NewOrderAlertProps) {
   const late = waitingSeconds >= 180;
   return (
     <RadixDialog.Root open={open}>
@@ -140,13 +142,13 @@ export function NewOrderAlert({ open, orderNumber, customerName, itemsSummary, t
             </p>
           ) : null}
           <div className="np-new-order__actions">
-            <Button block onClick={onAccept}>
+            <Button block loading={busy} onClick={onAccept}>
               Accept
             </Button>
-            <Button block variant="secondary" onClick={onReject}>
+            <Button block variant="secondary" disabled={busy} onClick={onReject}>
               Reject
             </Button>
-            <Button block variant="secondary" onClick={onOpen}>
+            <Button block variant="secondary" disabled={busy} onClick={onOpen}>
               Open order
             </Button>
           </div>
