@@ -8,8 +8,30 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..", "..", "site", "logos", "round2");
 const names = ["lockup-heritage-light", "lockup-heritage-dark", "emblem-small-light", "emblem-small-dark"];
+// react-native-svg draws a nested <svg> as a separate native view, which ignores x, y and the outer viewBox,
+// so the seal in the lockup came out blank. Turn each nested <svg> into a <g> with the same placement.
+function flattenNested(xml) {
+  const first = xml.indexOf("<svg");
+  let out = xml;
+  for (;;) {
+    const open = out.indexOf("<svg", first + 4);
+    if (open === -1) return out;
+    const end = out.indexOf(">", open);
+    const tag = out.slice(open, end + 1);
+    const num = (name) => Number((tag.match(new RegExp(`\\s${name}="([-\\d.]+)"`)) ?? [, "0"])[1]);
+    const vb = tag.match(/viewBox="([-\d.\s]+)"/);
+    if (!vb) throw new Error("nested svg without viewBox");
+    const [vx, vy, vw, vh] = vb[1].trim().split(/\s+/).map(Number);
+    const sx = num("width") / vw;
+    const sy = num("height") / vh;
+    const g = `<g transform="translate(${num("x") - vx * sx} ${num("y") - vy * sy}) scale(${sx} ${sy})">`;
+    const close = out.indexOf("</svg>", end);
+    out = out.slice(0, open) + g + out.slice(end + 1, close) + "</g>" + out.slice(close + 6);
+  }
+}
+
 const entries = names.map((n) => {
-  const xml = readFileSync(join(root, `${n}.svg`), "utf8").replace(/<\?xml[^>]*\?>\s*/g, "").replace(/\s+/g, " ").trim();
+  const xml = flattenNested(readFileSync(join(root, `${n}.svg`), "utf8").replace(/<\?xml[^>]*\?>\s*/g, "").replace(/\s+/g, " ").trim());
   const vb = xml.match(/viewBox="([\d.\s-]+)"/);
   if (!vb) throw new Error(`${n} has no viewBox`);
   const [, , w, h] = vb[1].trim().split(/\s+/).map(Number);
