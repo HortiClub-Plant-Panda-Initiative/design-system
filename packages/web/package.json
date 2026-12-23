@@ -1,6 +1,6 @@
 {
   "name": "@nurserypanda/web",
-  "version": "0.40.0",
+  "version": "0.40.1",
   "description": "Nursery Panda React components for the web. Styles come only from the design tokens.",
   "type": "module",
   "license": "UNLICENSED",
