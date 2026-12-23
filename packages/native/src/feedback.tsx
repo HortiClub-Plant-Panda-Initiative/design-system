@@ -146,6 +146,10 @@ export interface BannerProps {
 }
 
 /** A message that sits in the screen. Icon and words always carry the meaning. Danger interrupts screen readers; the rest wait their turn. */
+/** Text split over several JSX pieces reaches Banner as an array of strings; it still needs one Text, or a phone shows it unstyled. */
+const isPlainText = (children: ReactNode): boolean =>
+  typeof children === "string" || (Array.isArray(children) && children.length > 0 && children.every((part) => typeof part === "string" || typeof part === "number"));
+
 export function Banner({ tone = "info", title, children, action, onDismiss, dismissLabel = "Dismiss" }: BannerProps) {
   const theme = useNpTheme();
   const { tint } = statusColors(theme.name, tone);
@@ -158,7 +162,7 @@ export function Banner({ tone = "info", title, children, action, onDismiss, dism
       <Icon icon={BANNER_ICON[tone]} />
       <View style={{ flex: 1, gap: space["1"] }}>
         {title ? <Text variant="label">{title}</Text> : null}
-        {typeof children === "string" ? <Text variant="small">{children}</Text> : children}
+        {isPlainText(children) ? <Text variant="small">{Array.isArray(children) ? children.join("") : children}</Text> : children}
         {action ? <View style={{ marginTop: space["2"] }}>{action}</View> : null}
       </View>
       {onDismiss ? (
