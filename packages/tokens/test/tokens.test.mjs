@@ -157,9 +157,9 @@ test("allowed.json lists the vocabulary the design-system check needs", () => {
   assert.deepEqual(a.radiiPx, [6, 8, 12, 20, 9999]);
 });
 
-test("allowed.json carries the approved icon set: 72 Lucide icons and 4 drawn ones (decision A1)", () => {
+test("allowed.json carries the approved icon set: 79 Lucide icons and 4 drawn ones (decision A1)", () => {
   const a = JSON.parse(buildToTemp().files["allowed.json"]);
-  assert.equal(a.lucideIcons.length, 72);
+  assert.equal(a.lucideIcons.length, 79);
   assert.deepEqual(a.drawnIcons, ["pot", "watering-can", "soil-bag", "greenhouse"]);
   assert.equal(new Set(a.lucideIcons).size, a.lucideIcons.length, "an icon is listed twice");
   for (const name of [...a.lucideIcons, ...a.drawnIcons]) assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/, name);

@@ -7,6 +7,7 @@ import { size, space, sticker, themes, type StatusTone } from "./core.js";
 import { StatusLabel } from "./display.js";
 import { Icon } from "./icon.js";
 import { PressableScale } from "./press.js";
+import { MessageTicks, type MessageStatus } from "./chat.js";
 import { Text } from "./text.js";
 import { useNpTheme } from "./theme.js";
 
@@ -240,10 +241,14 @@ export interface MessageBubbleProps {
   text?: string | undefined;
   /** Photos or files under the words. */
   children?: ReactNode;
+  /** Your own message only: a clock while it sends, one tick sent, two ticks read, an alert when it failed. */
+  status?: MessageStatus | undefined;
+  /** Shown with a failed message: tapping it sends the message again. */
+  onRetry?: (() => void) | undefined;
 }
 
 /** One message in a chat. Your own are on the right with the lime tint and the word You, so colour never works alone. */
-export function MessageBubble({ mine, sender, time, text, children }: MessageBubbleProps) {
+export function MessageBubble({ mine, sender, time, text, children, status, onRetry }: MessageBubbleProps) {
   const theme = useNpTheme();
   return (
     <View style={{ alignItems: mine ? "flex-end" : "flex-start" }}>
@@ -253,9 +258,17 @@ export function MessageBubble({ mine, sender, time, text, children }: MessageBub
         </Text>
         {text ? <Text>{text}</Text> : null}
         {children}
-        <Text variant="small" tone="muted">
-          {time}
-        </Text>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: space["1"], alignSelf: "flex-end" }}>
+          <Text variant="small" tone="muted">
+            {time}
+          </Text>
+          {mine && status ? <MessageTicks status={status} /> : null}
+        </View>
+        {mine && status === "failed" && onRetry ? (
+          <PressableScale onPress={onRetry} accessibilityRole="button" accessibilityLabel="Not sent. Tap to try again." hitSlop={space["2"]}>
+            <Text variant="small" tone="danger">Not sent. Tap to try again.</Text>
+          </PressableScale>
+        ) : null}
       </View>
     </View>
   );
