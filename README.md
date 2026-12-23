@@ -1,85 +1,161 @@
-# Nursery Panda design system
+# Nursery Panda Design System
 
-Living style guide for Nursery Panda. Served at design.nurserypanda.com and not indexed by search engines.
+The shared look of every Nursery Panda website and app: design tokens, React components for the web, React Native components for the phone apps, and the living style guide at [design.nurserypanda.com](https://design.nurserypanda.com).
 
-## What is here
-- `packages/web/` React components for the web (Button so far) and `packages/native/` the same for React Native; both read only the tokens (step 2.9)
-- `packages/tokens/` the design tokens: JSON in `src/` is the one source of truth, `pnpm build` generates CSS variables, a Tailwind v4 theme, a React Native theme, `formatPrice` and `allowed.json` (see below)
-- `site/` the static pages (overview, logo options), fonts and logo SVGs
-- `gen_marks.py` round 1 logo marks, `gen_marks2.py` round 2 emblem and mascot, `gen_wordmark.py` turns the script fonts in `fonts-src/` (SIL OFL, licences included) into SVG outlines, `lockups.py` composes emblem + wordmark + by-line
-- `decisions.py` builds the decisions page (shape, depth, motion, icons, favicon, no-photo tiles)
-- `build.py` writes `site/index.html`, `site/logos.html` (round 2), `site/logos-round-1.html` and regenerates every SVG under `site/logos/`
-- `Dockerfile` and `nginx.conf` serve `site/` with nginx and send `X-Robots-Tag: noindex, nofollow`
+## Part of Nursery Panda
 
-Icons on the decisions page are from Lucide (ISC licence), geometry kept in `icons_data.json`.
+Nursery Panda ([nurserypanda.com](https://nurserypanda.com)) is a hyperlocal plant marketplace in Pakistan that connects plant buyers, nurseries and delivery riders, run by Horti Club. The platform is made of nine repositories that share one backend and one design system:
 
-## Change and preview
+| Repository                                                                                   | What it is                                                                               |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [plantpanda-backend](https://github.com/HortiClub-Plant-Panda-Initiative/plantpanda-backend) | Backend API and realtime server shared by every app                                      |
+| [customer-frontend](https://github.com/HortiClub-Plant-Panda-Initiative/customer-frontend)   | Customer website where people browse nurseries and order plants                          |
+| [vendor-frontend](https://github.com/HortiClub-Plant-Panda-Initiative/vendor-frontend)       | Nursery web portal for orders, plants, money and team                                    |
+| [admin-frontend](https://github.com/HortiClub-Plant-Panda-Initiative/admin-frontend)         | Admin portal the Nursery Panda team uses to run the marketplace                          |
+| [rider-frontend](https://github.com/HortiClub-Plant-Panda-Initiative/rider-frontend)         | Rider self-service web portal for profile and verification                               |
+| [customer-mobile](https://github.com/HortiClub-Plant-Panda-Initiative/customer-mobile)       | Customer app for Android and iOS                                                         |
+| [vendor-mobile](https://github.com/HortiClub-Plant-Panda-Initiative/vendor-mobile)           | Nursery Panda Partner app that nurseries keep at the counter                             |
+| [rider-mobile](https://github.com/HortiClub-Plant-Panda-Initiative/rider-mobile)             | Rider app for taking and completing deliveries                                           |
+| **[design-system](https://github.com/HortiClub-Plant-Panda-Initiative/design-system)**       | Design tokens, web and native component libraries, and the style guide (this repository) |
+
+## Features
+
+**Design tokens** (`@nurserypanda/tokens`)
+
+- Every colour, font, size, space, radius, shadow and motion value lives in `packages/tokens/src/*.json`, in the W3C design-token format, as the one source of truth
+- Each token records the decision it came from (`$extensions.np.decision`)
+- Light and dark values designed together for every colour role, built on the five Fresh Grove brand colours
+- One build turns the JSON into CSS variables, a Tailwind CSS 4 theme, a typed React Native theme, a PKR price formatter and an allowed-vocabulary file the apps' design checks read
+- Shared order states, their words and step rules (`tokens/commerce`), so web and phone timelines always agree
+
+**Web components** (`@nurserypanda/web`)
+
+- Layout and type: `Container`, `Grid`, `Stack`, `Heading`, `Text`, `Band`, `Feature`, `Fact`
+- Controls and forms: `Button`, `IconButton`, `Link`, `BackLink`, `Field`, `Form`, `Input`, `SearchBar`, `Textarea`, `PasswordInput`, `Select`, `CityPicker`, `Checkbox`, `Radio`, `RadioTile`, `Switch`, `QuantityStepper`, `Chip`, `DurationField`, `ThemeToggle`
+- Overlays and feedback: `Dialog`, `Drawer`, `Popover`, `Menu`, `Tooltip`, `ToastProvider`, `Banner`, `EmptyState`, `ErrorState`, `Skeleton`, `Spinner`, `Progress`
+- Shell and navigation: `Header`, `Footer`, `TopStrip`, `PortalLayout`, `Sidebar`, `PageHeader`, `Breadcrumb`, `Pagination`, `Tabs`, `Accordion`, `NavRow`
+- Marketplace: `PlantCard`, `NurseryCard`, `CategoryCard`, `CategoryRow`, `PlantRow`, `OptionGroup`, `AddOnRow`, `CartItem`, `CartPanel`, `CartsDrawer`, `FilterSidebar`, `LocationSearch`, `Gallery`, `Price`, `Rating`, `ReviewCard`, `StarSpread`, `OrderCard`, `OrderTimeline`, `OrderSummary`, `AddressCard`
+- Portals and data: `DataTable`, `TableToolbar`, `StatCard`, `BarChart`, `LineChart`, `Sparkline`, `MapFrame`, `MapMarker`, `MapPlot`, `AddressPicker`, `DocumentViewer`, `ReasonDialog`, `FileDrop`, `ImageUpload`, `PhotoGrid`, `HoursEditor`, `LedgerRow`, `NewOrderAlert`, `VendorOrderCard`, `VendorPlantRow`, `MessageBubble`, `StickyActionBar`
+- Brand: `Logo` (seal, name in the heritage swash and "by HortiClub", light and dark, seal only below 1024 px), `Mascot`, `SkipLink`, `themeInitScript`
+
+**Native components** (`@nurserypanda/native`)
+
+- The same names, props and behaviour as the web parts where the platform allows: `Screen`, `ScreenHeader`, `Stack`, `Row`, `Heading`, `Text`, `Button`, `Input`, `SearchBar`, `Switch`, `Sheet`, `Dialog`, `ActionSheet`, `Tabs`, `BottomTabBar`, `Banner`, and more
+- Phone-specific parts for the three apps: `NurseryHero`, `ShopHeader`, `PlantTile`, `CategoryTile`, `OfferCard`, `PromoCard`, `VoucherCard`, `CartBar`, `CheckoutBar`, `AddressPanel`, `OrderTimeline`, `VendorOrderCard`, `NewOrderAlert`, `HoursEditor`, `ImageUpload`, `OnlineToggle`, `ActionTile`, `ContactRow`, `DocumentTile`, `MessageBubble`, `SegmentedControl`, `ThemeModePicker`
+- `NpThemeProvider` (light by default, or follow the phone), `HapticsProvider` and `ToastProvider`
+- Ships ES modules and CommonJS, so Metro and Jest need no extra setup
+
+**Style guide site** (`site/`)
+
+- Overview, decisions (shape, depth, motion, icons, favicon, no-photo tiles), logos, mascot, icons, web component demo and a phone preview of the native parts
+- Served with `X-Robots-Tag: noindex, nofollow`, so search engines skip it
+
+**Rules every part follows**
+
+- Tokens are the only source of colour, type, spacing, radius, shadow and motion; no raw hex, pixel sizes or inline styles in a component
+- AA contrast in light and dark, visible focus, full keyboard use, touch targets of at least 44 px and respect for reduced motion
+- Logical (start and end) spacing, so right-to-left text can be added
+- Icons come from the approved Lucide list plus four drawn icons
+- Words follow voice C: calm and plain, facts first, then the next step
+
+## Tech stack
+
+- pnpm workspaces with three packages: `packages/tokens`, `packages/web`, `packages/native`
+- React 19 for web, React Native for the phone apps, TypeScript
+- Tailwind CSS 4 theme output; Tailwind's own scales are cleared, so off-system classes such as `bg-red-500` do not exist
+- Vitest and Node's test runner
+- Python scripts with fontTools for the logo, wordmark and style guide pages
+- Fonts: Bricolage Grotesque and Inter (SIL OFL)
+- Docker and Nginx for the style guide
+
+## Architecture
+
+```text
+packages/
+  tokens/        # src/*.json tokens, build script, tests (contrast, Tailwind, types, PKR format)
+  web/           # React components for the web, demo page build, tests
+  native/        # React Native components, phone preview build, tests
+site/            # the static style guide: pages, fonts, logos, icons, mascot, served copies of tokens
+fonts-src/       # script fonts (SIL OFL, licences included) used for the wordmark
+scripts/         # brand, icon and mascot generators
+build.py         # writes the style guide pages and regenerates the logo SVGs
+gen_marks*.py, gen_wordmark.py, lockups.py, decisions.py   # logo, wordmark and decisions page builders
+Dockerfile, nginx.conf   # serves site/ with Nginx
 ```
-pip install fonttools brotli uharfbuzz
-python3 build.py
-python3 -m http.server -d site 8080
-```
-Open http://localhost:8080.
 
-## Deploy
-Coolify app `design-system` (production environment) builds the Dockerfile from `main`. Auto-deploy is off: after pushing, deploy with the Coolify API (`POST /deploy?uuid=dwlddz0cqyrjhuo5rbl6l4q4`). Fonts: Bricolage Grotesque and Inter (SIL OFL), from the `@fontsource-variable` packages.
+### Token outputs
 
-## Status
-Phase 2 working draft. Locked: voice C, the five Fresh Grove colours, fonts, light and dark designed together, the logo (9 Dec 2026).
+| Output                        | For                                                                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `tokens.css`                  | CSS variables prefixed `--np-`. Colour roles flip with `data-theme="dark"` on the page or on any panel. Light is the default |
+| `tailwind.css`                | Tailwind v4 `@theme`. Colours are roles only, never a raw scale step                                                         |
+| `native.js`, `native.d.ts`    | Typed React Native theme: colours per mode, text styles with Expo font face names, spacing, radius, shadows, motion          |
+| `format.js`                   | `formatPrice(1200)` gives `PKR 1,200`                                                                                        |
+| `tokens.json`, `allowed.json` | Every token with its provenance, and the allowed vocabulary for the apps' design checks                                      |
 
-## Tokens (step 2.8)
-Every colour, font, size, space, radius, shadow and motion value lives in `packages/tokens/src/*.json`, in the W3C design-token format. Each token carries the decision it came from (`$extensions.np.decision`); a value nobody has signed off is marked `proposed`.
+## Getting started
 
-```
-pnpm install
-pnpm build   # regenerates packages/tokens/dist and the served copy in site/tokens
-pnpm test    # contrast in light and dark, Tailwind refuses off-system classes, type check, PKR format
+### Use it in a web app (Next.js or Vite)
+
+```bash
+pnpm add @nurserypanda/tokens @nurserypanda/web lucide-react
 ```
 
-| Output | For |
-|---|---|
-| `tokens.css` | CSS variables, prefixed `--np-`. Colour roles flip with `data-theme="dark"` on the page or on any panel. Light is the default (decision 44B). |
-| `tailwind.css` | Tailwind v4 `@theme`. It clears Tailwind's own scales first, so `bg-red-500`, `p-7`, `rounded-lg` and `text-lg` do not exist. Colours are the roles only, never a raw scale step. |
-| `native.js`, `native.d.ts` | Typed theme object for React Native: colours per mode, text styles with Expo font face names, spacing, radius, hard-shadow style objects, motion. |
-| `format.js` | `formatPrice(1200)` gives `PKR 1,200`. |
-| `tokens.json`, `allowed.json` | Every token with its provenance, and the allowed vocabulary the automatic check in step 2.15 reads. |
-
-Web use: `@import "tailwindcss"; @import "<package>/tokens.css"; @import "<package>/tailwind.css";`
-
-Not yet in the tokens: the Urdu font for the rider app (decision 14B, needed in Phase 6).
-
-CI (`.github/workflows/tokens.yml`) runs the build, fails if `site/tokens` is stale, then runs the tests.
-
-## Packages and how apps use them (step 2.9)
-Three packages are published to the public npm registry under the organisation scope `@nurserypanda`: `tokens`, `web` and `native`. A release is a version bump: change `version` in all three `package.json` files and merge to `main`. `.github/workflows/publish.yml` then builds, tests, packs each package with pnpm (which turns `workspace:*` into real versions) and publishes the tarballs with npm. Versions already on npm are skipped. (Tags cannot be pushed from Claude's cloud environment, so the workflow does not wait for one.)
-
-Publishing uses npm trusted publishing: GitHub proves to npm which repository and workflow is publishing, so no token is needed. Each package's trusted publisher is set on npmjs.com (package, Settings, Trusted Publisher): organisation `HortiClub-Plant-Panda-Initiative`, repository `design-system`, workflow `publish.yml`. The very first release of each package (0.3.0) used a one-off `NPM_TOKEN` repository secret, because npm only lets a package use trusted publishing once it exists. The workflow still reads that secret as a fallback, and its log says for every package whether it published without a token or fell back. Release 0.3.2 published all three packages without a token, so the `NPM_TOKEN` secret can be deleted (it expires on 16 Dec 2026 anyway).
-
-Web app (Next or Vite):
-```
+```css
+@import "tailwindcss";
 @import "@nurserypanda/tokens/tokens.css";
+@import "@nurserypanda/tokens/tailwind.css";
 @import "@nurserypanda/web/styles.css";
 ```
+
 ```tsx
 import { Button } from "@nurserypanda/web";
-<Button variant="secondary">Details</Button>
+
+<Button variant="secondary">Details</Button>;
 ```
-The logo: `<Logo as={Link} href="/" />` draws the locked logo (seal, the name in the heritage swash, "by HortiClub"; light and dark; the seal alone below 1024 px). The drawings ship in the package, so copy `node_modules/@nurserypanda/web/dist/logo/*` into your `public/logo/` (or pass `base` to serve them from elsewhere). The page opens in light unless a choice is saved (`themeInitScript`, decision 44B). `revealHeader()` slides a hidden header back into view, for example when a plant is added to the cart.
 
-New in 0.10.0 (customer site, step 3.12d): `Skeleton` takes `shape="card"` and `shape="row"`. New parts: `TopStrip` (partner links above the header), `LocationSearch` (address search with suggestions), `CategoryRow` (round category pictures that scroll sideways), `FilterSidebar` (sort, lowest rating, open now), `PlantRow`, `AddOnRow`, `OptionGroup` with `missingRequiredOptions` (required choices with the price each adds), `CartPanel` (one nursery's basket with Delivery and Pick-up tabs), `CartsDrawer` (one block and one checkout per nursery), `ReviewCard` and `StarSpread`. `NurseryCard` gains `deliveryFee`, `freeDeliveryOver`, `categories` and `badges`. Nothing from 0.9.0 was removed or renamed.
+- Copy `node_modules/@nurserypanda/web/dist/logo/*` into `public/logo/` for `<Logo as={Link} href="/" />`, or pass `base` to serve the drawings from elsewhere.
+- In a Next.js layout, put the theme script in the head so the page has its theme before it paints: `<head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>`. `themeInitScript` lives in a file with no hooks on purpose, so a Server Component receives the string itself.
+- Use `<Container>` for browsing pages, `size="content"` for carts, checkout and account pages, and `size="narrow"` for forms and text. Use `<Band tone="forest|sprout|tint|cream">` for coloured page sections instead of setting backgrounds by hand.
 
-Page width (0.9.0): `<Container>` is 1600 px wide at most (the header and the footer follow it) with 40 px side space from 1280 px wide, for browsing pages. `<Container size="content">` is 1280 px, for carts, checkout and account pages, and `size="narrow"` is 480 px for forms and text. `Grid` takes `colsXl` for 1280 px and up. `SearchBar` takes `size="large"` for a hero.
+### Use it in an Expo app
 
-Colour on a page: `<Band tone="forest|sprout|tint|cream">` is a full-width stripe (put a `Container` inside). Forest always uses the dark colour roles and sprout the light roles, so text, cards and buttons inside stay readable in both themes. Never set a page section's background yourself. `Feature` (icon, title, sentence) and `Fact` (number and label) are the parts that fill a band.
+```bash
+npm install @nurserypanda/tokens @nurserypanda/native lucide-react-native react-native-svg react-native-safe-area-context
+```
 
-In a Next layout (a Server Component), put the theme script in the head so the page has its theme before it paints: `import { SkipLink, themeInitScript } from "@nurserypanda/web"` and `<head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>`. `themeInitScript` and `THEME_STORAGE_KEY` live in a file with no hooks (`theme-script.ts`) on purpose. Next hands a Server Component a reference, not the value, for anything exported from a `"use client"` file, and a string passed that way inside the head made the page fail to hydrate for visitors who already had the shared scripts cached (found in step 3.4, release 0.3.6). The web build now fails if a `"use client"` file exports anything but components and functions.
+- Wrap the app once in `SafeAreaProvider`, `NpThemeProvider` and `ToastProvider`. For vibration, add `HapticsProvider adapter={expoHaptics(Haptics)}` with `expo-haptics`.
+- Load `Inter_600SemiBold` and the other Expo font faces named in `@nurserypanda/tokens/native`.
+- `import { Button } from "@nurserypanda/native"`.
 
-Expo app: wrap the app once in `NpThemeProvider` (light by default, `mode="system"` follows the phone), load `Inter_600SemiBold` and the other Expo font faces named in `tokens/native`, then `import { Button } from "@nurserypanda/native"`. The native package ships ES modules and CommonJS, so Metro and Jest need no extra config.
+The packages are public on npm, so installing them needs no token.
 
-The native package needs these peer packages in the app: `react-native-svg` (mascot, sparkline), `lucide-react-native` (icons), `react-native-safe-area-context` (notch and home bar; wrap the app in its `SafeAreaProvider`). For vibration, wrap the app in `HapticsProvider adapter={expoHaptics(Haptics)}` with `expo-haptics`; without it nothing vibrates. For toasts, wrap the app once in `ToastProvider`.
+### Work on the design system
 
-Native components so far (step 2.12): Button, IconButton, Text, Heading, Icon, Field, Input, Textarea, SearchBar, Checkbox, Radio, RadioTile, Switch, QuantityStepper, Chip, ChipGroup, Badge, Tag, StatusLabel, Avatar, Rating, RatingInput, Skeleton, Spinner, Progress, Divider, Sheet, Dialog, ActionSheet, Toast, Tabs, Accordion, Stack, Row, Screen, ScreenHeader, BottomTabBar, Price, PlantCard, NurseryCard, CartItem, OrderCard, OrderStatusLabel, OrderTimeline, StatCard, Sparkline, Banner, EmptyState, ErrorState, Mascot, MapFrame, MapMarker, AddressPanel. Not in the native package: bar and line charts, data table, header, footer, side menu, breadcrumb and pagination. Those are for computers and are web only. The phone preview page is https://design.nurserypanda.com/native.html.
+```bash
+pnpm install
+pnpm build    # regenerates packages/*/dist and the served copies in site/tokens and site/components
+pnpm test     # contrast in light and dark, Tailwind refuses off-system classes, types, PKR format, components
 
-Order states, their words and the step rules are one shared file (`tokens/commerce`), so the web and native timelines cannot disagree.
+pip install fonttools brotli uharfbuzz
+python3 build.py                        # style guide pages and logo SVGs
+python3 -m http.server -d site 8080     # preview at http://localhost:8080
+```
 
-The packages are public, so installing them needs no token.
+A part an app needs that is missing here is added here first, released, then used in the app. Apps never work around it.
+
+## Scripts and quality checks
+
+| Command            | What it does                                                            |
+| ------------------ | ----------------------------------------------------------------------- |
+| `pnpm build`       | Builds all three packages, the web component demo and the phone preview |
+| `pnpm test`        | Runs every package's tests                                              |
+| `python3 build.py` | Rebuilds the style guide pages and logo SVGs                            |
+
+CI (`.github/workflows/tokens.yml`, plus CircleCI) runs the build, fails if the served copies in `site/tokens` or `site/components` are stale, then runs the tests.
+
+## Deployment
+
+**Packages.** `@nurserypanda/tokens`, `@nurserypanda/web` and `@nurserypanda/native` are published to the public npm registry and always carry the same version. A release is a version bump in all three `package.json` files, merged to `main`. The `publish` workflow then builds, tests, checks the versions match, packs each package with pnpm (turning `workspace:*` into real versions) and publishes with npm. Versions already on npm are skipped. Publishing uses npm trusted publishing, so GitHub proves the repository and workflow to npm and no token is stored.
+
+**Style guide.** The `Dockerfile` serves `site/` with Nginx at [design.nurserypanda.com](https://design.nurserypanda.com). It is built from `main` on the team's Coolify server and deployed by hand after a merge.
