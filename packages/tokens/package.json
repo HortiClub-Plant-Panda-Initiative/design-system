@@ -1,6 +1,6 @@
 {
   "name": "@nurserypanda/tokens",
-  "version": "0.39.1",
+  "version": "0.40.0",
   "description": "Nursery Panda design tokens: CSS variables, Tailwind v4 theme and React Native theme, generated from one set of JSON files.",
   "type": "module",
   "license": "UNLICENSED",
