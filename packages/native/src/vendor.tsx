@@ -216,6 +216,8 @@ export interface NewOrderAlertProps {
   onReject: () => void;
   /** Opens the order without answering it. */
   onOpen: () => void;
+  /** True while the answer is being sent: Accept shows it is working and the other buttons stop. */
+  busy?: boolean | undefined;
 }
 
 /** The full-screen new order alert. The back gesture does not close it: the nursery has to accept, reject or open the order. The sound lives in the app, not here. */
@@ -230,6 +232,7 @@ export function NewOrderAlert({
   onAccept,
   onReject,
   onOpen,
+  busy = false,
 }: NewOrderAlertProps) {
   const theme = useNpTheme();
   const c = themes[theme.name].colors;
@@ -282,13 +285,13 @@ export function NewOrderAlert({
             ) : null}
           </View>
           <View style={{ gap: space["3"] }}>
-            <Button size="large" block onPress={onAccept}>
+            <Button size="large" block loading={busy} onPress={onAccept}>
               Accept
             </Button>
-            <Button size="large" block variant="secondary" onPress={onReject}>
+            <Button size="large" block variant="secondary" disabled={busy} onPress={onReject}>
               Reject
             </Button>
-            <Button block variant="secondary" onPress={onOpen}>
+            <Button block variant="secondary" disabled={busy} onPress={onOpen}>
               Open order
             </Button>
           </View>
