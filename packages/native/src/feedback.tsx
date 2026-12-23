@@ -1,5 +1,5 @@
 import { CircleAlert, CircleCheck, CircleQuestionMark, Info, TriangleAlert, WifiOff, X, type LucideIcon } from "lucide-react-native";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { SvgXml } from "react-native-svg";
 import { IconButton } from "./controls.js";
@@ -45,12 +45,21 @@ export interface LogoProps {
 /** The locked Nursery Panda logo (9 Dec 2026), the same drawing the websites show. Light or dark is chosen by the theme. */
 export function Logo({ variant = "lockup", height, label = "Nursery Panda" }: LogoProps) {
   const theme = useNpTheme();
+  const [room, setRoom] = useState<number | undefined>(undefined);
   const drawing = LOGO_DRAWINGS[`${variant === "emblem" ? "emblem-small" : "lockup-heritage"}-${theme.name}`];
   if (!drawing) return null;
-  const h = height ?? size.avatarLg * (variant === "emblem" ? 1 : 2);
-  const width = (drawing.width / drawing.height) * h;
+  const ratio = drawing.width / drawing.height;
+  const wanted = height ?? size.avatarLg * (variant === "emblem" ? 1 : 2);
+  // A wide lockup is shrunk to the room the screen gives it, so a 360 px phone shows the whole name, never a cropped one.
+  const h = room === undefined ? wanted : Math.min(wanted, room / ratio);
+  const width = ratio * h;
   return (
-    <View role="img" aria-label={label}>
+    <View
+      role="img"
+      aria-label={label}
+      style={{ alignSelf: "stretch", alignItems: "center" }}
+      onLayout={(e) => setRoom(Math.floor(e.nativeEvent.layout.width))}
+    >
       <SvgXml xml={drawing.xml} width={width} height={h} />
     </View>
   );
