@@ -113,7 +113,7 @@ export function VoiceBubble({ mine, playing, loading, error, progress, positionS
                 flex: 1,
                 height: size.control * bar * 0.8,
                 borderRadius: size.control,
-                backgroundColor: (index + 0.5) / bars.length <= progress ? c.action : c.border,
+                backgroundColor: (index + 0.5) / bars.length <= progress ? c.action : c.fgSubtle,
               }}
             />
           ))}
@@ -272,7 +272,7 @@ export function ChatComposer({ value, onChangeText, onSend, onAttach, placeholde
               <Icon icon={Paperclip} />
             </IconButton>
             <View style={{ flex: 1 }}>
-              <Input value={value} onChangeText={onChangeText} placeholder={placeholder} multiline maxLength={2000} accessibilityLabel="Message" editable={!disabled} />
+              <Input value={value} onChangeText={onChangeText} placeholder={placeholder} multiline maxLength={2000} accessibilityLabel="Message" editable={!disabled} style={{ minHeight: size.control }} />
             </View>
           </>
         )}
