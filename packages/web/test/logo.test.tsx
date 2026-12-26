@@ -44,6 +44,13 @@ describe("Logo", () => {
     for (const img of container.querySelectorAll(".np-logo img")) expect(img).toHaveAttribute("loading", "lazy");
   });
 
+  it("keeps the whole logo on phones when asked to", () => {
+    const { rerender } = render(<Logo href="/" full />);
+    expect(screen.getByRole("link")).toHaveClass("np-logo--full");
+    rerender(<Logo href="/" />);
+    expect(screen.getByRole("link")).not.toHaveClass("np-logo--full");
+  });
+
   it("looks for the drawings in /logo unless told otherwise", () => {
     const { container } = render(<Logo href="/" />);
     expect(container.querySelector(".np-logo__lockup img")).toHaveAttribute("src", "/logo/lockup-heritage-light.svg");

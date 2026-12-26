@@ -1818,6 +1818,9 @@ function LogoDemo() {
       <Row label="Logo (locked 9 Dec 2026): the panda seal, the name in the heritage swash with a sprout, and by HortiClub. Light and dark drawings, the page theme picks one. Below 1024 px the seal stands in for the whole logo.">
         <DemoLogo href="#logo" />
       </Row>
+      <Row label="full: the whole logo at every width, for a page with room for it, such as sign-in. It shrinks to fit a narrow phone.">
+        <Logo href="#logo" base="/logos/round2" full />
+      </Row>
       <Row label="Skip link: hidden until the keyboard reaches it. Press Tab at the top of the page to see it.">
         <Text variant="small" tone="muted">The first Tab press on any page shows it in the top left corner.</Text>
       </Row>
