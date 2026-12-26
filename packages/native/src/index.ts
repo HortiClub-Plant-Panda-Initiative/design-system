@@ -43,5 +43,5 @@ export type { ContactRowProps, DocumentState, DocumentTileProps, MessageBubblePr
 
 export { ActionTile, CategoryTile, CheckoutBar, HorizontalList, InfoPanel, ListRow, NurseryHero, OfferTile, OptionGroup, OptionRow, PlantTile, PromoCard, SegmentedControl, SelectField, ShopHeader, SummaryRow } from "./shop.js";
 export type { ActionTileProps, CategoryTileProps, CheckoutBarProps, HorizontalListProps, InfoPanelProps, ListRowProps, NurseryHeroProps, OfferTileProps, OptionGroupProps, OptionRowProps, PlantTileProps, PromoCardProps, SegmentedControlProps, SegmentedOption, SelectFieldProps, SelectOption, ShopHeaderProps, SummaryRowProps } from "./shop.js";
-export { GoogleMapsMark } from "./brand.js";
-export type { GoogleMapsMarkProps } from "./brand.js";
+export { GoogleMapsMark, GoogleMark } from "./brand.js";
+export type { GoogleMapsMarkProps, GoogleMarkProps } from "./brand.js";
