@@ -3510,6 +3510,19 @@ html::-webkit-scrollbar-thumb {
     display: inline-flex;
   }
 }
+/* A page with room, such as sign-in, keeps the whole logo on a phone. It shrinks to fit a narrow screen. */
+.np-logo--full {
+  max-width: 100%;
+}
+.np-logo--full .np-logo__lockup {
+  display: inline-flex;
+}
+.np-logo--full .np-logo__emblem {
+  display: none;
+}
+.np-logo--full .np-logo__img {
+  max-width: 100%;
+}
 .np-skip-link {
   position: absolute;
   top: var(--np-space-2);

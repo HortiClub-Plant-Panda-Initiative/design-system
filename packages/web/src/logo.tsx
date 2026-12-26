@@ -8,18 +8,20 @@ export type LogoProps<T extends ElementType = "a"> = {
   label?: string | undefined;
   /** Where the logo drawings are served from. Default "/logo". Copy them from node_modules/@nurserypanda/web/dist/logo. */
   base?: string | undefined;
+  /** Shows the whole logo at every width, for a page with room for it, such as sign-in. Default false. */
+  full?: boolean | undefined;
 } & Omit<ComponentPropsWithoutRef<T>, "as">;
 
 /**
  * The Nursery Panda logo as a link to the home page. This is the locked logo (9 Dec 2026): the two-leaf seal, the name in
  * the heritage swash with a sprout growing from the last letter, and "by HortiClub". Below 1024 px the seal alone stands in,
- * so the city and the cart fit in the first row. Both drawings come in light and dark, and the page theme shows one.
+ * so the city and the cart fit in the first row, unless `full` is set. Both drawings come in light and dark, and the page theme shows one.
  */
-export function Logo<T extends ElementType = "a">({ as, label = "Nursery Panda, home", base = "/logo", className, ...rest }: LogoProps<T>) {
+export function Logo<T extends ElementType = "a">({ as, label = "Nursery Panda, home", base = "/logo", full = false, className, ...rest }: LogoProps<T>) {
   const Tag: ElementType = as ?? "a";
   const dir = base.replace(/\/$/, "");
   return (
-    <Tag {...rest} aria-label={label} className={cx("np-logo", "np-ring", className)}>
+    <Tag {...rest} aria-label={label} className={cx("np-logo", full && "np-logo--full", "np-ring", className)}>
       <span className="np-logo__lockup" aria-hidden="true">
         <img className="np-logo__img np-logo__img--light" src={`${dir}/lockup-heritage-light.svg`} alt="" width={865} height={158} loading="lazy" decoding="async" />
         <img className="np-logo__img np-logo__img--dark" src={`${dir}/lockup-heritage-dark.svg`} alt="" width={865} height={158} loading="lazy" decoding="async" />
