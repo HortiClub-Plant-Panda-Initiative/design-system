@@ -63,8 +63,8 @@ export { Price, discountPercent } from "./price.js";
 export type { PriceProps } from "./price.js";
 export { CartItem, CategoryCard, NurseryCard, PlantCard } from "./cards.js";
 export type { CartItemProps, CategoryCardProps, NurseryCardProps, PlantCardProps, PlantVariant } from "./cards.js";
-export { AddressCard, ORDER_STATUS, OrderCard, OrderStatusLabel, OrderTimeline } from "./orders.js";
-export type { AddressCardProps, OrderCardProps, OrderStatus, OrderStatusInfo, OrderTimelineProps } from "./orders.js";
+export { AddressCard, ORDER_STATUS, DeliveryTimeline, OrderCard, OrderStatusLabel, OrderTimeline } from "./orders.js";
+export type { AddressCardProps, DeliveryTimelineProps, OrderCardProps, OrderStatus, OrderStatusInfo, OrderTimelineProps } from "./orders.js";
 
 export { Banner, EmptyState, ErrorState, Mascot } from "./feedback.js";
 export type { BannerProps, BannerTone, EmptyStateProps, ErrorKind, ErrorStateProps, MascotPose, MascotProps } from "./feedback.js";

@@ -446,3 +446,17 @@ describe("VoucherCard", () => {
     expect(onAction).not.toHaveBeenCalled();
   });
 });
+
+import { DeliveryTimeline } from "../src/index.js";
+
+describe("DeliveryTimeline", () => {
+  it("names the step that is now", () => {
+    render(<DeliveryTimeline stage="ON_THE_WAY" times={{ placed: "2:10 pm" }} />);
+    expect(screen.getByLabelText(/On the way, Now/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Order placed, Done, 2:10 pm/)).toBeInTheDocument();
+  });
+  it("ends a late order with a Late row and its note", () => {
+    render(<DeliveryTimeline stage="DELAYED" delayNote="New arrival: Friday 1 Jan" />);
+    expect(screen.getByLabelText(/Late, New arrival: Friday 1 Jan/)).toBeInTheDocument();
+  });
+});

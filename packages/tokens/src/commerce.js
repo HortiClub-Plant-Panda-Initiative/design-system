@@ -52,3 +52,36 @@ export function stepState(index, reached, status) {
   if (index === reached) return status === "delivered" ? "done" : "now";
   return "next";
 }
+
+/**
+ * The steps of a delivery inside two days. The backend names the stage; the app shows these six steps.
+ * DELAYED is not a step: it ends the list with a warning row, after the steps the order had reached.
+ */
+export const DELIVERY_FLOW = ["placed", "rider", "collecting", "on-the-way", "nearby", "delivered"];
+
+export const DELIVERY_STEP_LABEL = {
+  placed: "Order placed",
+  rider: "Rider assigned",
+  collecting: "Rider collects your plants",
+  "on-the-way": "On the way",
+  nearby: "Rider is nearby",
+  delivered: "Delivered",
+};
+
+/** Which step is now for each stage the backend sends. A stage the list does not know is treated as waiting for a rider. */
+const STAGE_NOW = { WAITING_FOR_RIDER: 1, RIDER_ASSIGNED: 2, COLLECTING_TODAY: 2, ON_THE_WAY: 3, NEARBY: 4, DELAYED: 1, DELIVERED: 5 };
+
+/** Which steps to draw and how far the order has got, for a delivery inside two days. */
+export function deliveryTimelineSteps(stage) {
+  const now = STAGE_NOW[stage] ?? 1;
+  const delivered = stage === "DELIVERED";
+  const delayed = stage === "DELAYED";
+  return { steps: DELIVERY_FLOW, reached: now, delivered, delayed };
+}
+
+/** done, now or next for the step at an index. A delayed order stops at its step and shows the delay below. */
+export function deliveryStepState(index, reached, delivered) {
+  if (index < reached) return "done";
+  if (index === reached) return delivered ? "done" : "now";
+  return "next";
+}
