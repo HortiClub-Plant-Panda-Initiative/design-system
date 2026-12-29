@@ -24,8 +24,8 @@ export type { AccordionItem, AccordionProps, ActionSheetAction, ActionSheetProps
 export { BottomTabBar, Row, Screen, ScreenHeader, Stack, usePullToRefresh } from "./shell.js";
 export type { BottomTabBarProps, PullToRefreshOptions, RowProps, ScreenHeaderProps, ScreenProps, StackProps, TabBarItem } from "./shell.js";
 
-export { CartBar, CartItem, LineItem, NurseryCard, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, StatCard, VoucherCard, discountPercent } from "./commerce.js";
-export type { CartBarProps, CartItemProps, LineItemProps, NurseryCardProps, OrderCardProps, OrderStatus, OrderTimelineProps, PlantCardProps, PlantVariant, PriceProps, StatCardProps, VoucherCardProps } from "./commerce.js";
+export { CartBar, CartItem, DeliveryTimeline, LineItem, NurseryCard, OrderCard, OrderStatusLabel, OrderTimeline, PlantCard, Price, StatCard, VoucherCard, discountPercent } from "./commerce.js";
+export type { CartBarProps, CartItemProps, DeliveryStage, DeliveryTimelineProps, LineItemProps, NurseryCardProps, OrderCardProps, OrderStatus, OrderTimelineProps, PlantCardProps, PlantVariant, PriceProps, StatCardProps, VoucherCardProps } from "./commerce.js";
 export { Banner, EmptyState, ErrorState, Logo, Mascot } from "./feedback.js";
 export type { BannerProps, BannerTone, EmptyStateProps, ErrorKind, ErrorStateProps, LogoProps, MascotPose, MascotProps } from "./feedback.js";
 export { AddressPanel, MapFrame, MapMarker } from "./map.js";

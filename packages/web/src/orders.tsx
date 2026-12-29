@@ -1,5 +1,5 @@
-import { ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@nurserypanda/tokens/commerce";
-import { Check, CircleCheck, House, Package, RotateCcw, ShoppingBag, Store, Truck, X, type LucideIcon } from "lucide-react";
+import { DELIVERY_STEP_LABEL, deliveryStepState, deliveryTimelineSteps, ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type DeliveryStage, type DeliveryStep, type OrderStatus } from "@nurserypanda/tokens/commerce";
+import { Bike, Check, CircleCheck, Navigation, TriangleAlert, House, Package, RotateCcw, ShoppingBag, Store, Truck, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { StatusLabel, Tag, type StatusTone } from "./badge.js";
 import { cx } from "./cx.js";
@@ -171,6 +171,59 @@ export function OrderTimeline({ status, times, details, layout = "vertical", pic
             <span className="np-timeline__label">{ORDER_STATUS_META[tail].label}</span>
             {times?.[tail] ? <span className="np-timeline__time">{times[tail]}</span> : null}
             {details?.[tail] ? <span className="np-timeline__time">{details[tail]}</span> : null}
+          </span>
+        </li>
+      ) : null}
+    </ol>
+  );
+}
+
+const DELIVERY_ICON: Record<DeliveryStep, LucideIcon> = { placed: ShoppingBag, rider: Bike, collecting: Package, "on-the-way": Truck, nearby: Navigation, delivered: House };
+
+export interface DeliveryTimelineProps {
+  /** The stage the backend sends for an order delivered inside two days. */
+  stage: DeliveryStage;
+  /** Time for a step that has happened, for example { placed: "2:10 pm" }. */
+  times?: Partial<Record<DeliveryStep, string>>;
+  /** A line under a step, for example the day under Delivered. */
+  details?: Partial<Record<DeliveryStep, string>>;
+  /** Written under the Late row when the stage is DELAYED, for example "New arrival: Friday 1 Jan". */
+  delayNote?: string;
+  label?: string;
+  className?: string | undefined;
+}
+
+/** How far a delivery inside two days has got. A late order keeps its steps and ends with a Late row, so colour never works alone. */
+export function DeliveryTimeline({ stage, times, details, delayNote, label = "Delivery progress", className }: DeliveryTimelineProps) {
+  const { steps, reached, delivered, delayed } = deliveryTimelineSteps(stage);
+  return (
+    <ol aria-label={label} className={cx("np-timeline", className)}>
+      {steps.map((step, i) => {
+        const state = delayed && i === reached ? "next" : deliveryStepState(i, reached, delivered);
+        const Icon = DELIVERY_ICON[step];
+        const spoken = state === "done" ? "Done" : state === "now" ? "Now" : "Next";
+        return (
+          <li key={step} className="np-timeline__step" data-state={state} {...(state === "now" ? { "aria-current": "step" as const } : {})}>
+            <span className="np-timeline__dot">{state === "done" ? <Check aria-hidden="true" /> : <Icon aria-hidden="true" />}</span>
+            <span className="np-timeline__text">
+              <span className="np-timeline__label">
+                {DELIVERY_STEP_LABEL[step]}
+                <span className="np-sr-only">, {spoken}</span>
+              </span>
+              {times?.[step] ? <span className="np-timeline__time">{times[step]}</span> : null}
+              {details?.[step] ? <span className="np-timeline__time">{details[step]}</span> : null}
+            </span>
+          </li>
+        );
+      })}
+      {delayed ? (
+        <li className="np-timeline__step" data-state="now" aria-current="step">
+          <span className="np-timeline__dot">
+            <TriangleAlert aria-hidden="true" />
+          </span>
+          <span className="np-timeline__text">
+            <span className="np-timeline__label">Late</span>
+            {delayNote ? <span className="np-timeline__time">{delayNote}</span> : null}
           </span>
         </li>
       ) : null}

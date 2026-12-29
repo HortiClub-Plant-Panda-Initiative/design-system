@@ -1,6 +1,6 @@
-import { discountPercent, ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type OrderStatus } from "@nurserypanda/tokens/commerce";
+import { DELIVERY_STEP_LABEL, deliveryStepState, deliveryTimelineSteps, discountPercent, ORDER_FLOW, ORDER_STATUS_META, ORDER_STEP_LABEL, stepState, timelineSteps, type DeliveryStage, type DeliveryStep, type OrderStatus } from "@nurserypanda/tokens/commerce";
 import { formatPrice } from "@nurserypanda/tokens/format";
-import { Check, ChevronDown, ChevronUp, CircleCheck, Clock, House, MapPin, Minus, Package, RotateCcw, ShoppingBag, Sprout, Trash, Truck, X, type LucideIcon } from "lucide-react-native";
+import { Bike, Check, ChevronDown, ChevronUp, CircleCheck, Clock, House, MapPin, Minus, Navigation, Package, RotateCcw, ShoppingBag, Sprout, Trash, TriangleAlert, Truck, X, type LucideIcon } from "lucide-react-native";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Image, View, type StyleProp, type ViewStyle } from "react-native";
 import { Button } from "./button.js";
@@ -13,7 +13,7 @@ import { Text } from "./text.js";
 import { useNpTheme } from "./theme.js";
 
 export { discountPercent };
-export type { OrderStatus };
+export type { DeliveryStage, OrderStatus };
 
 /* ---------------------------------------------------------------- Price */
 
@@ -440,6 +440,56 @@ export function OrderTimeline({ status, times, details, layout = "vertical", lab
               </Text>
               {!bar && it.time ? <Text variant="small" tone="muted">{it.time}</Text> : null}
               {!bar && it.detail ? <Text variant="small" tone="muted">{it.detail}</Text> : null}
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+const DELIVERY_ICON: Record<DeliveryStep, LucideIcon> = { placed: ShoppingBag, rider: Bike, collecting: Package, "on-the-way": Truck, nearby: Navigation, delivered: House };
+
+export interface DeliveryTimelineProps {
+  /** The stage the backend sends for an order delivered inside two days. */
+  stage: DeliveryStage;
+  /** Time for a step that has happened, for example { placed: "2:10 pm" }. */
+  times?: Partial<Record<DeliveryStep, string>> | undefined;
+  /** A line under a step, for example the day under Delivered. */
+  details?: Partial<Record<DeliveryStep, string>> | undefined;
+  /** Written under the Late row when the stage is DELAYED, for example "New arrival: Friday 1 Jan". */
+  delayNote?: string | undefined;
+  label?: string | undefined;
+}
+
+/** How far a delivery inside two days has got. A late order keeps its steps and ends with a Late row, so colour never works alone. */
+export function DeliveryTimeline({ stage, times, details, delayNote, label = "Delivery progress" }: DeliveryTimelineProps) {
+  const theme = useNpTheme();
+  const c = themes[theme.name].colors;
+  const { steps, reached, delivered, delayed } = deliveryTimelineSteps(stage);
+  const dot = size.avatar - space["2"];
+  const rows = steps.map((step, i) => ({ key: step as string, label: DELIVERY_STEP_LABEL[step], state: (delayed && i === reached ? "next" : deliveryStepState(i, reached, delivered)) as "done" | "now" | "next" | "late", icon: DELIVERY_ICON[step], time: times?.[step], detail: details?.[step] }));
+  const items = delayed ? [...rows, { key: "late", label: "Late", state: "late" as const, icon: TriangleAlert, time: undefined as string | undefined, detail: delayNote }] : rows;
+  return (
+    <View role="list" aria-label={label}>
+      {items.map((it, i) => {
+        const last = i === items.length - 1;
+        const fill = it.state === "done" ? c.action : it.state === "now" ? c.accent : it.state === "late" ? c.warningTint : c.surface;
+        const ink = it.state === "done" ? c.onAction : c.fg;
+        const Glyph = it.state === "done" ? Check : it.icon;
+        const spoken = it.state === "done" ? "Done" : it.state === "now" ? "Now" : it.state === "late" ? "" : "Next";
+        return (
+          <View key={it.key} role="listitem" accessible accessibilityLabel={[it.label, spoken, it.time, it.detail].filter(Boolean).join(", ")} style={{ flexDirection: "row", gap: space["3"] }}>
+            <View style={{ alignItems: "center" }}>
+              <View style={{ width: dot, height: dot, alignItems: "center", justifyContent: "center", ...sticker(theme.name, { radius: "round", shadow: "none", fill: "surface" }), backgroundColor: fill, borderStyle: it.state === "next" ? "dashed" : "solid" }}>
+                <Glyph size={size.iconSm} color={ink} strokeWidth={border.sticker} />
+              </View>
+              {!last ? <View style={{ width: border.sticker, flex: 1, minHeight: space["4"], backgroundColor: it.state === "done" ? c.action : c.line }} /> : null}
+            </View>
+            <View style={{ flex: 1, paddingBottom: last ? 0 : space["4"], paddingTop: space["1"] }}>
+              <Text variant="label" tone={it.state === "next" ? "muted" : "default"}>{it.label}</Text>
+              {it.time ? <Text variant="small" tone="muted">{it.time}</Text> : null}
+              {it.detail ? <Text variant="small" tone="muted">{it.detail}</Text> : null}
             </View>
           </View>
         );

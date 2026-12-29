@@ -23,3 +23,22 @@ describe("order timeline tail", () => {
     expect(ORDER_STATUS_META.returned.label).toBe("Returned");
   });
 });
+
+import { deliveryStepState, deliveryTimelineSteps } from "@nurserypanda/tokens/commerce";
+
+describe("delivery timeline", () => {
+  it("marks the step that is now for each stage", () => {
+    expect(deliveryTimelineSteps("WAITING_FOR_RIDER").reached).toBe(1);
+    expect(deliveryTimelineSteps("COLLECTING_TODAY").reached).toBe(2);
+    expect(deliveryTimelineSteps("NEARBY").reached).toBe(4);
+  });
+  it("finishes every step when delivered", () => {
+    const t = deliveryTimelineSteps("DELIVERED");
+    expect(t.steps.every((_, i) => deliveryStepState(i, t.reached, t.delivered) === "done")).toBe(true);
+  });
+  it("flags a late order without changing the steps", () => {
+    const t = deliveryTimelineSteps("DELAYED");
+    expect(t.delayed).toBe(true);
+    expect(t.steps).toHaveLength(6);
+  });
+});

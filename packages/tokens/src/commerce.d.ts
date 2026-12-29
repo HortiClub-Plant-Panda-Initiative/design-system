@@ -13,3 +13,10 @@ export declare function timelineSteps(
   times?: Partial<Record<OrderStatus, string>>,
 ): { steps: readonly OrderFlowStep[]; reached: number; cancelled: boolean; tail: OrderTail | null };
 export declare function stepState(index: number, reached: number, status: OrderStatus): StepState;
+
+export type DeliveryStage = "WAITING_FOR_RIDER" | "RIDER_ASSIGNED" | "COLLECTING_TODAY" | "ON_THE_WAY" | "NEARBY" | "DELAYED" | "DELIVERED";
+export type DeliveryStep = "placed" | "rider" | "collecting" | "on-the-way" | "nearby" | "delivered";
+export declare const DELIVERY_FLOW: readonly DeliveryStep[];
+export declare const DELIVERY_STEP_LABEL: Readonly<Record<DeliveryStep, string>>;
+export declare function deliveryTimelineSteps(stage: DeliveryStage | string): { steps: readonly DeliveryStep[]; reached: number; delivered: boolean; delayed: boolean };
+export declare function deliveryStepState(index: number, reached: number, delivered: boolean): StepState;
