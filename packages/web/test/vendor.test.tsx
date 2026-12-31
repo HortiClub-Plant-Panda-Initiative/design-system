@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Button, HoursEditor, twelveHour, ImageUpload, LedgerRow, NavRow, NewOrderAlert, PhotoGrid, StickyActionBar, VendorOrderCard, VendorPlantRow, type DayHours } from "../src/index.js";
+import { Button, Card, HoursEditor, twelveHour, ImageUpload, LedgerRow, NavRow, NewOrderAlert, PhotoGrid, StickyActionBar, VendorOrderCard, VendorPlantRow, type DayHours } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 const week = (): DayHours[] => Array.from({ length: 7 }, (_, i) => ({ open: i < 6, from: "09:00", to: i === 0 ? "17:00" : "18:00" }));
@@ -206,5 +206,23 @@ describe("PhotoGrid order", () => {
   it("has no Make cover without onReorder", () => {
     render(<PhotoGrid label="Photos" photos={photos} onAdd={() => {}} onRemove={() => {}} />);
     expect(screen.queryByRole("button", { name: "Make cover" })).toBeNull();
+  });
+});
+
+describe("Card", () => {
+  it("boxes its content, and the whole card can be a link", async () => {
+    const { container } = render(
+      <>
+        <Card>Cash you hold</Card>
+        <Card as="a" href="/deliveries/1" interactive>
+          Order 1001
+        </Card>
+      </>,
+    );
+    expect(screen.getByText("Cash you hold").closest(".np-card")).not.toBeNull();
+    const link = screen.getByRole("link", { name: "Order 1001" });
+    expect(link).toHaveAttribute("href", "/deliveries/1");
+    expect(link).toHaveClass("np-card--interactive");
+    expect(await a11yProblems(container)).toEqual([]);
   });
 });

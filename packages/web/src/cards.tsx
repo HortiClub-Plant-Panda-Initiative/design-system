@@ -1,5 +1,5 @@
 import { Bike, Check, Clock, Heart, Leaf, MapPin, Package, Sprout, Store, Trash } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from "react";
 import { Button, IconButton } from "./button.js";
 import { ChipGroup, ChipGroupItem } from "./chip.js";
 import { cx } from "./cx.js";
@@ -402,5 +402,23 @@ export function CartItem({ name, variant, href, image, unitPrice, quantity, onQu
         </IconButton>
       </div>
     </div>
+  );
+}
+
+export type CardProps<T extends ElementType = "div"> = {
+  /** What to render as. Pass a router link to make the whole card one link. Default: a div. */
+  as?: T;
+  /** Lifts the card on hover and focus. Set it on a card that opens something. */
+  interactive?: boolean | undefined;
+  children: ReactNode;
+} & Omit<ComponentPropsWithoutRef<T>, "as" | "children">;
+
+/** A plain boxed section with the sticker border. Put any content inside; the whole card can be a link with `as`. */
+export function Card<T extends ElementType = "div">({ as, interactive = false, children, className, ...rest }: CardProps<T>) {
+  const Tag: ElementType = as ?? "div";
+  return (
+    <Tag {...rest} className={cx("np-card", interactive && "np-card--interactive", className)}>
+      <div className="np-card__body">{children}</div>
+    </Tag>
   );
 }
