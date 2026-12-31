@@ -1,6 +1,7 @@
 import { Check, CheckCheck, CircleAlert, Clock, Lock, Mic, Paperclip, Pause, Play, Send, Trash, ChevronUp } from "lucide-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PanResponder, View, type LayoutChangeEvent } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconButton, Input } from "./controls.js";
 import { size, space, sticker, themes } from "./core.js";
 import { useHaptics } from "./haptics.js";
@@ -170,6 +171,7 @@ type Phase = "idle" | "holding" | "locked";
 export function ChatComposer({ value, onChangeText, onSend, onAttach, placeholder = "Write a message", sending, disabled, tray, recordingSeconds, onRecordStart, onRecordSend, onRecordCancel }: ChatComposerProps) {
   const theme = useNpTheme();
   const haptics = useHaptics();
+  const insets = useSafeAreaInsets();
   const [phase, setPhase] = useState<Phase>("idle");
   const [cancelling, setCancelling] = useState(false);
   const [hint, setHint] = useState(false);
@@ -238,7 +240,8 @@ export function ChatComposer({ value, onChangeText, onSend, onAttach, placeholde
   const recording = phase !== "idle";
   const dot = <View style={{ width: space["2"], height: space["2"], borderRadius: size.control, backgroundColor: c.danger }} />;
   return (
-    <View style={{ gap: space["2"], padding: space["3"] }}>
+    // The composer sits in a Screen footer, which owns its own bottom space: keep the message box above the phone's button or gesture bar.
+    <View style={{ gap: space["2"], padding: space["3"], paddingBottom: space["3"] + insets.bottom }}>
       {tray}
       {hint ? <Text variant="small" tone="muted">Hold the microphone to record. Let go to send.</Text> : null}
       {phase === "holding" ? (
