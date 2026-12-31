@@ -333,6 +333,20 @@ describe("Screen frame", () => {
     expect(within(frame).getByText("Content")).toBeInTheDocument();
   });
 
+  it("Screen keeps its last line clear of the navigation bar", () => {
+    const { container } = render(
+      <Screen header={<ScreenHeader title="Sign up" />}>
+        <p>Last line</p>
+      </Screen>,
+    );
+    const frame = container.firstElementChild as HTMLElement;
+    // The stub reports a 16 pt bottom inset. The padding sits on the outer frame, which holds only the keyboard view:
+    // if the header and content were the frame's own children, the padding would be on the keyboard view, and on
+    // Android that view replaces its bottom padding with the keyboard height (zero when closed).
+    expect(getComputedStyle(frame).paddingBottom).toBe("16px");
+    expect(frame.children).toHaveLength(1);
+  });
+
   it("ScreenHeader goes back and names the page", () => {
     const onBack = vi.fn();
     render(<ScreenHeader title="Checkout" onBack={onBack} actions={<Button>Help</Button>} />);
