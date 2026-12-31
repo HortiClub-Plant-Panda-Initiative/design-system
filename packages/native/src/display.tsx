@@ -323,11 +323,11 @@ export interface SkeletonScreenProps {
   label?: string | undefined;
 }
 
-/** A whole screen in grey, filling the width and starting under the header, for the first load of a list or a detail page. */
+/** A whole screen in grey, filling the width of the screen it sits in (the screen already pads), for the first load of a list or a detail page. */
 export function SkeletonScreen({ variant = "list", count, label = "Loading" }: SkeletonScreenProps) {
   const rows = count ?? (variant === "cards" ? 3 : 6);
   return (
-    <View role="status" aria-label={label} aria-busy style={{ flex: 1, alignSelf: "stretch", padding: space["4"], gap: space["4"] }}>
+    <View role="status" aria-label={label} aria-busy style={{ flex: 1, alignSelf: "stretch", gap: space["4"] }}>
       {variant === "list"
         ? Array.from({ length: rows }, (_, i) => (
             <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: space["3"] }}>
