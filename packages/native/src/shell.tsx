@@ -80,29 +80,31 @@ export function Screen({ children, header, footer, scroll = true, onRefresh, ref
   const refreshControl = usePullToRefresh({ refreshing, onRefresh: onRefresh ?? (() => {}) });
   const content = { paddingHorizontal: space[padding], paddingVertical: space["4"], gap: space[gap] };
   return (
-    // The keyboard never covers a field: on Android the screen shrinks above the keyboard and the focused field scrolls into
-    // view; on iOS the scroll view adds the keyboard's height as inset and scrolls to the field.
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "android" ? "padding" : undefined}
-      style={{ flex: 1, backgroundColor: c.bg, paddingTop: header ? 0 : insets.top, paddingBottom: footer ? 0 : insets.bottom }}
-    >
-      {header}
-      {scroll ? (
-        <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={content}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="interactive"
-          automaticallyAdjustKeyboardInsets
-          refreshControl={onRefresh ? refreshControl : undefined}
-        >
-          {children}
-        </ScrollView>
-      ) : (
-        <View style={[{ flex: 1 }, content]}>{children}</View>
-      )}
-      {footer}
-    </KeyboardAvoidingView>
+    // The safe areas sit on a plain frame, not on the KeyboardAvoidingView: on Android that view sets its own bottom
+    // padding (zero while the keyboard is closed) and would wipe out the navigation bar's height, so the last lines of
+    // a page ended up under the button bar. The keyboard never covers a field: on Android the screen shrinks above the
+    // keyboard and the focused field scrolls into view; on iOS the scroll view adds the keyboard's height as inset and
+    // scrolls to the field.
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: header ? 0 : insets.top, paddingBottom: footer ? 0 : insets.bottom }}>
+      <KeyboardAvoidingView behavior={Platform.OS === "android" ? "padding" : undefined} style={{ flex: 1 }}>
+        {header}
+        {scroll ? (
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={content}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+            automaticallyAdjustKeyboardInsets
+            refreshControl={onRefresh ? refreshControl : undefined}
+          >
+            {children}
+          </ScrollView>
+        ) : (
+          <View style={[{ flex: 1 }, content]}>{children}</View>
+        )}
+        {footer}
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
