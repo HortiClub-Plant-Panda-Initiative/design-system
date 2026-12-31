@@ -55,6 +55,7 @@ import {
   SearchBar,
   Sheet,
   Skeleton,
+  SkeletonScreen,
   Sparkline,
   Spinner,
   Stack,
@@ -267,6 +268,7 @@ function Loading() {
       <Skeleton lines={3} />
       <Row gap="3"><Skeleton shape="circle" /><View style={{ flex: 1 }}><Skeleton shape="text" lines={2} /></View></Row>
       <Skeleton shape="block" />
+      <SkeletonScreen variant="list" count={3} />
       <Row gap="4"><Spinner size="sm" /><Spinner /><Spinner size="lg" label="Loading orders" /></Row>
       <Progress label="Upload photo" value={64} showValue />
       <Progress label="Finding a rider" />

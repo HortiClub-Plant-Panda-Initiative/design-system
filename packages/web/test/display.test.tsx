@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Avatar, Badge, Chip, ChipGroup, ChipGroupItem, ChipLink, ChipLinkList, Divider, initials, Progress, Rating, RatingInput, Skeleton, Spinner, StatusLabel, Tag } from "../src/index.js";
+import { Avatar, Badge, Chip, ChipGroup, ChipGroupItem, ChipLink, ChipLinkList, Divider, initials, Progress, Rating, RatingInput, Skeleton, SkeletonPage, Spinner, StatusLabel, Tag } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 describe("Chip", () => {
@@ -317,5 +317,20 @@ describe("Progress", () => {
   it("clamps values", () => {
     const { container } = render(<Progress value={250} label="Too far" />);
     expect(container.querySelector<HTMLElement>(".np-progress__bar")?.style.transform).toBe("translateX(-0%)");
+  });
+});
+
+describe("SkeletonPage", () => {
+  it("announces one status and hides the grey shapes", async () => {
+    const { container } = render(<SkeletonPage variant="shell" label="Loading the page" />);
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByText("Loading the page")).toBeInTheDocument();
+    expect(container.querySelector(".np-skeleton-page__menu")).not.toBeNull();
+    expect(await a11yProblems(container)).toEqual([]);
+  });
+  it.each(["list", "cards", "detail", "form"] as const)("draws the %s page", async (variant) => {
+    const { container } = render(<SkeletonPage variant={variant} />);
+    expect(container.querySelectorAll(".np-skeleton").length).toBeGreaterThan(2);
+    expect(await a11yProblems(container)).toEqual([]);
   });
 });
