@@ -61,8 +61,8 @@ export { Container, Grid, Stack } from "./layout.js";
 export type { ContainerProps, GridProps, SpaceKey, StackProps } from "./layout.js";
 export { Price, discountPercent } from "./price.js";
 export type { PriceProps } from "./price.js";
-export { CartItem, CategoryCard, NurseryCard, PlantCard } from "./cards.js";
-export type { CartItemProps, CategoryCardProps, NurseryCardProps, PlantCardProps, PlantVariant } from "./cards.js";
+export { Card, CartItem, CategoryCard, NurseryCard, PlantCard } from "./cards.js";
+export type { CardProps, CartItemProps, CategoryCardProps, NurseryCardProps, PlantCardProps, PlantVariant } from "./cards.js";
 export { AddressCard, ORDER_STATUS, DeliveryTimeline, OrderCard, OrderStatusLabel, OrderTimeline } from "./orders.js";
 export type { AddressCardProps, DeliveryTimelineProps, OrderCardProps, OrderStatus, OrderStatusInfo, OrderTimelineProps } from "./orders.js";
 
