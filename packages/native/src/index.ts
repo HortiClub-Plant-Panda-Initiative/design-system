@@ -17,8 +17,8 @@ export type { IconProps, IconSize } from "./icon.js";
 
 export { Checkbox, Chip, ChipGroup, ChipGroupItem, Field, Form, IconButton, Input, PasswordInput, QuantityStepper, Radio, RadioGroup, RadioTile, SearchBar, Switch, Textarea, ThemeModePicker } from "./controls.js";
 export type { CheckboxProps, ChipGroupMultipleProps, ChipGroupProps, ChipGroupSingleProps, ChipGroupItemProps, ChipProps, FieldProps, FormProps, IconButtonProps, InputProps, PasswordInputProps, QuantityStepperProps, RadioGroupProps, RadioProps, RadioTileProps, SearchBarProps, SwitchProps, ThemeModePickerProps } from "./controls.js";
-export { Avatar, Badge, Divider, Progress, Rating, RatingInput, Skeleton, Spinner, StatusLabel, Tag, initialsOf } from "./display.js";
-export type { AvatarProps, BadgeProps, ProgressProps, RatingInputProps, RatingProps, SkeletonProps, SpinnerProps, StatusLabelProps, TagProps } from "./display.js";
+export { Avatar, Badge, Divider, Progress, Rating, RatingInput, Skeleton, SkeletonScreen, Spinner, StatusLabel, Tag, initialsOf } from "./display.js";
+export type { AvatarProps, BadgeProps, ProgressProps, RatingInputProps, RatingProps, SkeletonProps, SkeletonScreenProps, SpinnerProps, StatusLabelProps, TagProps } from "./display.js";
 export { Accordion, ActionSheet, Dialog, Sheet, Tabs, ToastProvider, useToast } from "./overlay.js";
 export type { AccordionItem, AccordionProps, ActionSheetAction, ActionSheetProps, DialogProps, SheetProps, TabItem, TabsProps, ToastOptions, ToastProviderProps } from "./overlay.js";
 export { BottomTabBar, Row, Screen, ScreenHeader, Stack, usePullToRefresh } from "./shell.js";

@@ -102,6 +102,7 @@ import {
   type OptionGroupData,
   PlantRow,
   Skeleton,
+  SkeletonPage,
   TopStrip,
   Sparkline,
   Spinner,
@@ -567,6 +568,14 @@ function Loading() {
         <div className="demo-card" aria-busy="true">
           <Skeleton shape="row" />
           <Skeleton shape="row" lines={3} />
+        </div>
+      </Row>
+      <Row label="Skeleton page: a list page, and the whole app shell for the first load">
+        <div className="demo-card">
+          <SkeletonPage variant="list" />
+        </div>
+        <div className="demo-card" style={{ minHeight: "24rem" }}>
+          <SkeletonPage variant="shell" />
         </div>
       </Row>
       <Row label="Spinner: small, medium, large">

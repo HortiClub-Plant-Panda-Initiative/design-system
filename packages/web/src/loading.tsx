@@ -51,6 +51,76 @@ export function Skeleton({ shape = "block", lines = 1, size = "md", className, s
   return <span aria-hidden="true" style={style} className={cx("np-skeleton", `np-skeleton--${shape}`, shape === "circle" && `np-skeleton--${size}`, className)} />;
 }
 
+export interface SkeletonPageProps {
+  /** shell: menu, top bar and a page. list: a title and rows. cards: a title and a grid of cards. detail: a title, a summary and sections. form: a title and fields. */
+  variant?: "shell" | "list" | "cards" | "detail" | "form";
+  /** Read out by screen readers. */
+  label?: string | undefined;
+  className?: string | undefined;
+}
+
+function PageBody({ variant }: { variant: "list" | "cards" | "detail" | "form" }) {
+  return (
+    <div className={cx("np-skeleton-page__body", `np-skeleton-page__body--${variant}`)}>
+      <div className="np-skeleton-page__title">
+        <Skeleton shape="text" lines={1} className="np-skeleton-page__heading" />
+        <Skeleton shape="text" lines={1} className="np-skeleton-page__sub" />
+      </div>
+      {variant === "list" ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} shape="row" />) : null}
+      {variant === "cards" ? (
+        <div className="np-skeleton-page__grid">
+          {Array.from({ length: 6 }, (_, i) => (
+            <Skeleton key={i} shape="card" />
+          ))}
+        </div>
+      ) : null}
+      {variant === "detail" ? (
+        <>
+          <Skeleton shape="block" className="np-skeleton-page__summary" />
+          <Skeleton shape="text" lines={4} />
+          <Skeleton shape="row" />
+          <Skeleton shape="row" />
+        </>
+      ) : null}
+      {variant === "form" ? Array.from({ length: 4 }, (_, i) => <Skeleton key={i} shape="block" />) : null}
+    </div>
+  );
+}
+
+/** A whole page in grey, centred in its column and the same width as the real page, for the first load and for route changes. */
+export function SkeletonPage({ variant = "list", label = "Loading", className }: SkeletonPageProps) {
+  if (variant === "shell") {
+    return (
+      <div role="status" aria-busy="true" className={cx("np-skeleton-page np-skeleton-page--shell", className)}>
+        <aside className="np-skeleton-page__menu" aria-hidden="true">
+          <Skeleton shape="block" className="np-skeleton-page__logo" />
+          {Array.from({ length: 7 }, (_, i) => (
+            <Skeleton key={i} shape="text" lines={1} />
+          ))}
+        </aside>
+        <div className="np-skeleton-page__main">
+          <div className="np-skeleton-page__bar" aria-hidden="true">
+            <Skeleton shape="circle" size="sm" />
+            <Skeleton shape="circle" size="md" />
+          </div>
+          <div aria-hidden="true">
+            <PageBody variant="list" />
+          </div>
+        </div>
+        <span className="np-sr-only">{label}</span>
+      </div>
+    );
+  }
+  return (
+    <div role="status" aria-busy="true" className={cx("np-skeleton-page", className)}>
+      <div aria-hidden="true">
+        <PageBody variant={variant} />
+      </div>
+      <span className="np-sr-only">{label}</span>
+    </div>
+  );
+}
+
 export interface SpinnerProps {
   size?: "sm" | "md" | "lg";
   /** Read out by screen readers. */

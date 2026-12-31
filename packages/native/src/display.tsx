@@ -314,6 +314,58 @@ export function Skeleton({ shape = "text", lines = 3, size: s = "md", height = s
   );
 }
 
+export interface SkeletonScreenProps {
+  /** list: rows with a picture. cards: big photo cards. detail: a photo, a summary and lines. form: a title and fields. */
+  variant?: "list" | "cards" | "detail" | "form" | undefined;
+  /** How many rows or cards to draw. Default 6 for a list, 3 for cards. */
+  count?: number | undefined;
+  /** Read out by screen readers. */
+  label?: string | undefined;
+}
+
+/** A whole screen in grey, filling the width and starting under the header, for the first load of a list or a detail page. */
+export function SkeletonScreen({ variant = "list", count, label = "Loading" }: SkeletonScreenProps) {
+  const rows = count ?? (variant === "cards" ? 3 : 6);
+  return (
+    <View role="status" aria-label={label} aria-busy style={{ flex: 1, alignSelf: "stretch", padding: space["4"], gap: space["4"] }}>
+      {variant === "list"
+        ? Array.from({ length: rows }, (_, i) => (
+            <View key={i} style={{ flexDirection: "row", alignItems: "center", gap: space["3"] }}>
+              <Skeleton shape="circle" size="lg" />
+              <View style={{ flex: 1 }}>
+                <Skeleton shape="text" lines={2} />
+              </View>
+            </View>
+          ))
+        : null}
+      {variant === "cards"
+        ? Array.from({ length: rows }, (_, i) => (
+            <View key={i} style={{ gap: space["3"] }}>
+              <Skeleton shape="block" height={size.row * 3} />
+              <Skeleton shape="text" lines={2} />
+            </View>
+          ))
+        : null}
+      {variant === "detail" ? (
+        <>
+          <Skeleton shape="block" height={size.row * 4} />
+          <Skeleton shape="text" lines={2} />
+          <Skeleton shape="block" />
+          <Skeleton shape="text" lines={4} />
+        </>
+      ) : null}
+      {variant === "form" ? (
+        <>
+          <Skeleton shape="text" lines={1} />
+          {Array.from({ length: 4 }, (_, i) => (
+            <Skeleton key={i} shape="block" height={size.row} />
+          ))}
+        </>
+      ) : null}
+    </View>
+  );
+}
+
 const spin = { sm: size.iconSm, md: size.iconLg, lg: size.avatarLg } as const;
 
 export interface SpinnerProps {

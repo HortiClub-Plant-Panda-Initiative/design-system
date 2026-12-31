@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { Plus } from "lucide-react-native";
 import { describe, expect, it, vi } from "vitest";
-import { Avatar, Badge, Divider, Icon, Progress, Rating, RatingInput, Skeleton, Spinner, StatusLabel, Tag, initialsOf } from "../src/index.js";
+import { Avatar, Badge, Divider, Icon, Progress, Rating, RatingInput, Skeleton, SkeletonScreen, Spinner, StatusLabel, Tag, initialsOf } from "../src/index.js";
 import { a11yProblems } from "./a11y.js";
 
 describe("Badge", () => {
@@ -114,6 +114,12 @@ describe("Divider, Skeleton, Spinner, Progress", () => {
     const { container } = render(<Skeleton lines={4} />);
     expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
     expect(container.firstElementChild?.children).toHaveLength(4);
+  });
+
+  it("SkeletonScreen is one named status with the rows asked for", () => {
+    render(<SkeletonScreen variant="list" count={4} label="Loading orders" />);
+    const status = screen.getByRole("status", { name: "Loading orders" });
+    expect(status.children).toHaveLength(4);
   });
 
   it("Spinner is a named progress indicator", () => {
